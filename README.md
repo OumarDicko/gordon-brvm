@@ -55,3 +55,9 @@ Le modèle principal prend environ deux minutes, la chaîne complète environ 25
 - Bêtas sectoriels, primes de risque : fichiers annuels d'Aswath Damodaran, gardés tels quels dans `reproduction/damo/`.
 - Coût d'impact : les deux coefficients de la formule sont une donnée d'entrée, estimée sur des carnets d'ordres privés qui ne sont pas publiés.
 - Taux sans risque : Banque centrale européenne. Produit intérieur brut : Banque mondiale.
+
+## Licence
+
+- **Code** : licence MIT (`LICENSE`).
+- **Papier et données de l'auteur** : Creative Commons Attribution 4.0 (`LICENSE-PAPIER-DONNEES.md`), avec la citation à reprendre.
+- **Exclus** : les fichiers d'Aswath Damodaran et les données d'autres sources, qui gardent leurs propres conditions.
