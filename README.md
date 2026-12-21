@@ -2,13 +2,13 @@
 
 Code et données du papier SANKORE (Oumar Dicko, décembre 2026). Le papier applique le modèle de Gordon de la même façon aux sociétés de la BRVM qui versent un dividende, de janvier 2015 à novembre 2026, et mesure l'information qu'il apporte sur les rendements des douze mois suivants.
 
-Le papier compilé est dans `papier/Gordon_BRVM_v24.pdf` (version 24).
+Le papier compilé est dans `papier/Gordon_BRVM.pdf`.
 
 ## Organisation
 
 | Dossier | Contenu |
 |---|---|
-| `papier/` | Source LaTeX du papier (`gordon_brvm_v24_xelatex.tex`, `corps.tex`, `annexes.tex`), figures (`fig/`, `figA/`) et scripts qui les produisent à partir des fichiers de calcul (`figures_texte.py`, `figures_annexes.py`) |
+| `papier/` | Source LaTeX du papier (`gordon_brvm_xelatex.tex`, `corps.tex`, `annexes.tex`), figures (`fig/`, `figA/`) et scripts qui les produisent à partir des fichiers de calcul (`figures_texte.py`, `figures_annexes.py`) |
 | `brvm_ddm/` | Références des sociétés (pays, banque ou non, secteur de Damodaran, nombre d'actions) et lecture datée des comptes |
 | `donnees/` | Un classeur, `donnees_papier.xlsx` : une feuille par table (comptes par document avec leur emplacement dans le PDF, dates de publication, éléments non courants, totaux reconstitués, part du groupe de Sonatel, Oragroup et ETI) et une feuille `lisez_moi` qui décrit chacune |
 | `moteur_papier/` | Le moteur de valorisation : `lancer_base.py` produit les valorisations mensuelles d'une version du modèle |
@@ -36,7 +36,7 @@ cd moteur_papier && python dividende_eco.py && cd ..
 python contre_calcul/audit.py                 # contre-calcul indépendant : refait les portefeuilles et vérifie l'égalité avec calculs_papier (écart < 1e-10)
 python contre_calcul/extensions/tests.py
 for s in seuils_de_sortie tirages_et_attribution titres_retrouves titres_retrouves_cote variantes_du_modele plus_fortes_hausses prevision_dividende part_distribuee_et_avril_juin documents_sans_date parts_des_familles toute_la_cote rang_du_premier dividende_reel_sur_cours parties_seules ablation ajout_des_parties annees_retirees bas_du_classement composition_du_bas regle_du_quinzieme top10_contre_cote elements_non_courants controle_ddmst; do python verification/$s.py; done
-cd papier && python figures_texte.py && python figures_annexes.py && xelatex gordon_brvm_v24_xelatex.tex
+cd papier && python figures_texte.py && python figures_annexes.py && xelatex gordon_brvm_xelatex.tex
 ```
 
 Le modèle principal prend environ deux minutes, la chaîne complète environ 25 minutes.

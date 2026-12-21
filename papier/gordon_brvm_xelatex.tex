@@ -1,10 +1,7 @@
 % Compiler avec pdfLaTeX (ou XeLaTeX en adaptant fontspec/polyglossia)
 \documentclass[11pt,a4paper]{article}
 \usepackage[margin=2.6cm]{geometry}
-\usepackage[utf8]{inputenc}
-\usepackage[T1]{fontenc}
-\usepackage{mathpazo}
-\usepackage[english,french]{babel}
+\usepackage{fontspec}\setmainfont{TeX Gyre Pagella}\usepackage{polyglossia}\setmainlanguage{french}\setotherlanguage{english}
 \usepackage{microtype}
 \usepackage{graphicx}
 \usepackage{float}
@@ -26,7 +23,7 @@
 \vspace{0.6em}
 {\large Classement des actions, source de l'information et usage pratique,\\ janvier 2015 -- novembre 2026\par}
 \vspace{1em}
-Oumar Dicko\\ SANKORE\\ décembre 2026 · version 24
+Oumar Dicko\\ SANKORE\\ décembre 2026
 \end{center}
 
 \section*{Résumé}

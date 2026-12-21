@@ -1,4 +1,4 @@
-# D'où vient chaque chiffre du papier v24
+# D'où vient chaque chiffre du papier
 
 Tous les chiffres viennent des fichiers du dépôt, base des états financiers **b419** (20/12/2026). Aucun script du papier ne lit de fichier hors du dépôt. Lancer les scripts depuis la racine du dépôt, dans cet ordre :
 
@@ -16,7 +16,7 @@ cd moteur_papier && python dividende_eco.py && cd ..
 python contre_calcul/audit.py                 # contre-calcul indépendant : refait les portefeuilles et vérifie l'égalité avec calculs_papier (écart < 1e-10)
 python contre_calcul/extensions/tests.py
 for s in seuils_de_sortie tirages_et_attribution titres_retrouves titres_retrouves_cote variantes_du_modele plus_fortes_hausses prevision_dividende part_distribuee_et_avril_juin documents_sans_date parts_des_familles toute_la_cote rang_du_premier dividende_reel_sur_cours parties_seules ablation ajout_des_parties annees_retirees bas_du_classement composition_du_bas regle_du_quinzieme top10_contre_cote elements_non_courants controle_ddmst; do python verification/$s.py; done
-cd papier && python figures_texte.py && python figures_annexes.py && xelatex gordon_brvm_v24_xelatex.tex
+cd papier && python figures_texte.py && python figures_annexes.py && xelatex gordon_brvm_xelatex.tex
 ```
 
 La ligne `richesse_v8.csv` recrée, avant `audit.py`, le fichier lu par le contre-calcul (une colonne par portefeuille). Durée totale : environ 25 minutes.
@@ -58,7 +58,7 @@ Les feuilles de `donnees/donnees_papier.xlsx` sont préparées une fois par `out
 | Contrôle contre le fichier ddmst.xls de Damodaran (15 valorisations, section 3) | `verification/controle_ddmst.py` → `controle_ddmst.csv` (fichier de Damodaran dans `reproduction/damo/ddmst.xls`, recalculé par LibreOffice) |
 | Figures du texte et des annexes | `papier/figures_texte.py`, `papier/figures_annexes.py`, qui lisent les fichiers ci-dessus (aucune valeur écrite en dur) |
 
-## Corrections de la v24, après le troisième audit de ChatGPT (21/12/2026)
+## Corrections faites après le troisième audit de ChatGPT (21/12/2026)
 
 - Valorisations sans date propre : 112 et non 100. Un rapport du groupe BOA sert à plusieurs banques ; `verification/documents_sans_date.py` identifie maintenant chaque cas par société, exercice et document (12 mois de BOA Mali manquaient). Corrélation 0,12 (t = 1,995), avance de 1,91 point.
 - Annexe B.6 : le rang moyen au hasard vaut 50 × (N+1)/N, soit 51,57 en moyenne, et non 50. Écarts refaits par `verification/composition_du_bas.py`. Les parts par tiers (77,13 % et 53,26 %) sont obtenues avec pandas 3 ; avec pandas 2.3.3, les ex aequo tombent autrement (75,58 % pour la première).
@@ -69,7 +69,7 @@ Les feuilles de `donnees/donnees_papier.xlsx` sont préparées une fois par `out
 ## Relance complète et contrôle de chaque chiffre du papier (21/12/2026), v23
 
 - Toute la chaîne ci-dessus relancée sur une copie : résultats identiques à ceux du dépôt (écart relatif < 10⁻¹¹).
-- Chiffres du papier corrigés parce qu'ils ne suivaient pas les sorties : sources des bêtas sur les 4 684 valorisations (94,43 % et 5,57 %), années où Gordon fait mieux que le hasard (sept sur onze), au moins quatre gagnants sur toute la cote au hasard (21), corrélation sans les valorisations sans date propre (0,12 ; effectif corrigé ensuite, voir v24), valorisations ajoutées (467), places manquées (60,84 % et 45,65 %), cas des plus fortes hausses (annexe F.1).
+- Chiffres du papier corrigés parce qu'ils ne suivaient pas les sorties : sources des bêtas sur les 4 684 valorisations (94,43 % et 5,57 %), années où Gordon fait mieux que le hasard (sept sur onze), au moins quatre gagnants sur toute la cote au hasard (21), corrélation sans les valorisations sans date propre (0,12 ; effectif corrigé ensuite, voir ci-dessus), valorisations ajoutées (467), places manquées (60,84 % et 45,65 %), cas des plus fortes hausses (annexe F.1).
 - Coût d'impact : les t de `calculs_papier/calc_v8b.py` comptent maintenant le premier mois, comme les autres (0,68, 0,53 et 0,42).
 
 ## Contrôles faits le 21/12/2026 (v23, après les audits de ChatGPT et de Claude Science)

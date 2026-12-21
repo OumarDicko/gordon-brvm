@@ -6,7 +6,7 @@ Le papier (texte, figures et PDF du dossier `papier/`), les notices et les donn�
 
 Vous pouvez les partager et les adapter, y compris pour un usage commercial, à condition de citer l'auteur, de donner le lien vers la licence et d'indiquer les modifications.
 
-Citation : Oumar Dicko, *Le modèle de Gordon apporte-t-il de l'information à la BRVM ?*, SANKORE, version 24, décembre 2026, https://github.com/OumarDicko/gordon-brvm
+Citation : Oumar Dicko, *Le modèle de Gordon apporte-t-il de l'information à la BRVM ?*, SANKORE, décembre 2026, https://github.com/OumarDicko/gordon-brvm
 
 ## Ce que cette licence ne couvre pas
 
