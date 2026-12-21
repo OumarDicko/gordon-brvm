@@ -20,6 +20,14 @@ ann=lambda w: w.iloc[-1]**(12/len(w))-1
 def tr(v,regle,frais=FRAIS):
     S={c:strategie(v,regle,c,frais=frais) for c in CAL}; W=pd.DataFrame({c:(1+S[c]['serie']).cumprod() for c in CAL}).dropna().mean(axis=1)
     return W,S
+def risque(w, rf):
+    # La richesse initiale vaut 1 avant le premier rendement mensuel.
+    x = w / w.shift(1, fill_value=1.0) - 1
+    vol = x.std() * np.sqrt(12)
+    exces = x - rf.loc[x.index] / 12
+    perte = (w / w.cummax().clip(lower=1.0) - 1).min()
+    return vol, exces.mean() * 12 / vol, perte
+
 OUT={}
 G=charge(F_PRINC); v=pivot(G); rf=G.groupby('m').rf.median()
 etape("1/7 corrélation de rang à 12 mois")
@@ -32,12 +40,12 @@ etape("2/7 portefeuilles après frais (trois tranches)")
 W={}; S={}
 for nom,regle in [('top10_s15','top 10 s15'),('top10','top 10'),('tiers1','tiers 1'),('tiers2','tiers 2'),('tiers3','tiers 3'),('univers','univers')]:
     W[nom],S[nom]=tr(v,regle)
-    x=W[nom].pct_change().dropna(); vol=x.std()*np.sqrt(12); ex=x-(rf.reindex(x.index).ffill()/12).values
-    OUT.update({f'{nom}_rendement':ann(W[nom]),f'{nom}_vol':vol,f'{nom}_sharpe':ex.mean()*12/vol,f'{nom}_perte_max':(W[nom]/W[nom].cummax()-1).min(),
+    vol, sharpe, perte = risque(W[nom], rf)
+    OUT.update({f'{nom}_rendement':ann(W[nom]),f'{nom}_vol':vol,f'{nom}_sharpe':sharpe,f'{nom}_perte_max':perte,
                 f'{nom}_rotation':np.mean([S[nom][c]['rotation'] for c in CAL])})
     print('   ',nom,round(ann(W[nom])*100,2),flush=True)
 for c in CAL: OUT[f'top10_s15_cal_{c}']=S['top10_s15'][c]['net']
-R_=pd.concat([pd.DataFrame({k:[1.0] for k in W},index=pd.PeriodIndex([str(MOIS[0])],freq='M')),pd.DataFrame(W)]).pct_change().dropna()   # 21/12/2026 : le premier mois compte (143 rendements)
+R_=pd.concat([pd.DataFrame({k:[1.0] for k in W},index=pd.PeriodIndex([str(MOIS[0])],freq='M')),pd.DataFrame(W)]).pct_change().dropna()   # 21/12/2026 : le premier mois compte (142 rendements)
 for a,b in [('top10_s15','univers'),('top10','univers'),('tiers1','tiers3'),('top10_s15','top10')]:
     mu,se=nw(R_[a]-R_[b],3); OUT[f'{a}-{b}']=ann(W[a])-ann(W[b]); OUT[f't {a}-{b}']=mu/se
 pd.to_pickle(pd.DataFrame(W),'richesse_v8.pkl')
@@ -66,13 +74,9 @@ for c in CAL:
             el=eligibles(v,m)
             if len(el)>=10: part.append(np.mean([banque(t) for t in el.index[:10]]))
 OUT['part_banques_top10']=float(np.mean(part)); OUT['part_banques_titres']=float(np.mean([banque(t) for t in v.columns]))
-etape("7/7 BRVM Composite")
-try:
-    ix=pd.read_parquet(RACINE+'/reproduction/hf_prix/data/boc_indices.parquet'); print(ix.columns.tolist()[:10])
-except Exception as e: print('   indice non trouvé :',e)
 json.dump({k:(float(x) if isinstance(x,(np.floating,float,int,np.integer)) else x) for k,x in OUT.items()},open('chiffres_v8.json','w'),indent=1,ensure_ascii=False)
 for k,x in OUT.items(): print(f'{k}: {round(x*100,2) if isinstance(x,float) and abs(x)<5 and not k.startswith(("t ","IC","titres_mois","eligibles")) and "sharpe" not in k else x}')
-etape("8/8 contributions par titre de l'univers éligible (même calcul)")
+etape("7/7 contributions par titre de l'univers éligible (même calcul)")
 C=sum(S['univers'][c]['contrib'].fillna(0) for c in CAL)/3; tu=C.sum().sort_values(ascending=False); tu=tu[tu!=0]; cu=tu.cumsum()/tu.sum()
 OUT.update(univers_titres=len(tu),univers_perdants=int((tu<0).sum()),univers_part_5=cu.iloc[4],univers_part_10=cu.iloc[9])
 json.dump({k:(float(x) if isinstance(x,(np.floating,float,int,np.integer)) else x) for k,x in OUT.items()},open('chiffres_v8.json','w'),indent=1,ensure_ascii=False)

@@ -76,7 +76,7 @@ Les feuilles de `donnees/donnees_papier.xlsx` sont préparées une fois par `out
 
 - Éditions de Damodaran : `reproduction/damo/dates_editions.py` lit la date de mise à jour écrite dans chaque fichier ; une édition ne sert qu'à partir de la fin du mois de cette date (avant : un an trop tôt). `reproduction/macro/construire_macro.py` refait les primes mensuelles et vérifie qu'aucune édition ne sert avant sa mise à jour ; `reproduction/macro/extraire_primes.py` retrouve chaque prime dans son fichier.
 - Le test commence en janvier 2015 (4 684 valorisations, rendements de février 2015 à novembre 2026) : avant, Damodaran ne donne pas de prime pour la Côte d'Ivoire et six autres pays sans note.
-- Gagnants retrouvés, rang du premier, top 10 contre la cote : le classement porte sur toutes les sociétés valorisées à la date. Statistiques t du papier sur les 142 rendements mensuels, premier mois compris.
+- Pour les gagnants retrouvés et le rang du premier, le classement couvre toutes les sociétés valorisées à la date. Pour le top 10 contre la cote, les deux extrémités du classement exigent cinq séances avec échange. La médiane couvre toute la cote. Ce test accepte onze rendements mensuels sur douze, tandis que les corrélations exigent les douze (4 237 observations sur 131 mois). Les tests de rendement des portefeuilles incluent le premier des 142 mois.
 - Scripts renommés d'après leur résultat ; `papier_v8` → `calculs_papier`, `audit_v10` → `contre_calcul`.
 
 ## Contrôles faits le 20/12/2026 (v22, base b419)

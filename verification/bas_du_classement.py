@@ -1,5 +1,6 @@
 """Le bas du classement : les titres classés en dernier rapportent-ils moins que le hasard une fois retirés les cas que la comptabilité n'explique pas ?
-Groupes de cinq selon le potentiel ; rang futur = rang centile du rendement à douze mois (100 = meilleur, 50 = hasard).
+Cinq groupes selon le potentiel ; rang futur = rang centile du rendement à douze mois (100 = meilleur, hasard = 50 × (N+1)/N pour N titres).
+Diagnostic exploratoire limité aux résultats disponibles dans moteur.RN. Une donnée manquante ne déclenche pas de retrait.
 Cas retirés (résultat net part du groupe par exercice, celui du dernier exercice publié à la date) :
   saut : le résultat a plus que doublé, ou a été divisé par deux ou plus, ou a changé de signe par rapport à l'exercice précédent ;
   instable : écart-type de la croissance annuelle du résultat sur les cinq derniers exercices (trois au moins) dans le tiers le plus haut des titres du mois ;
@@ -8,6 +9,7 @@ import sys, os; sys.path.insert(0, os.path.dirname(__file__)); sys.path.insert(0
 from outils_calcul import charger, _nwvar
 import numpy as np, pandas as pd
 print('chargement du moteur (résultats par exercice)…', flush=True); import moteur; RN = moteur.RN
+print(f"Couverture partielle du diagnostic : {len(RN)} couples société-exercice pour {len({t for t, _ in RN})} sociétés.")
 print('chargement des valorisations…', flush=True); e = charger(); S, R, G = e["S"], e["R"], e["G"]
 EX = G.set_index(['m', 'ticker']).exercice
 def rn(t, y): return RN.get((t, int(y)))
@@ -43,6 +45,9 @@ for c in ['saut', 'instable', 'cours_sans_explication']: ligne('sans ' + c, D[~D
 ligne('sans saut ni instable', D[~D.saut & ~D.instable])
 ligne('sans aucun des trois', D[~D.saut & ~D.instable & ~D.cours_sans_explication])
 print('part des cas par groupe (%) :'); print((100 * D.groupby('groupe')[['saut', 'instable', 'cours_sans_explication']].mean()).round(1).to_string())
+# La référence reste celle du classement complet du mois, même après retrait.
+effectif = D.groupby('m').size()
+hasard = 50 * (effectif + 1) / effectif
 for lab, X in [('tous', D), ('sans saut ni instable', D[~D.saut & ~D.instable])]:
-    x = X[X.groupe == 5].groupby('m').rang_futur.mean() - 50; x = x.dropna().values
-    print(f"groupe 5 moins 50, {lab} : {x.mean():.2f} (t = {x.mean() / np.sqrt(_nwvar(x, 11) / len(x)):.2f})")
+    x = X[X.groupe == 5].groupby('m').rang_futur.mean() - hasard; x = x.dropna().values
+    print(f"groupe 5 moins hasard, {lab} : {x.mean():.2f} (t = {x.mean() / np.sqrt(_nwvar(x, 11) / len(x)):.2f})")

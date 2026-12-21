@@ -36,7 +36,9 @@ cd moteur_papier && python dividende_eco.py && cd ..
 python contre_calcul/audit.py                 # contre-calcul indépendant : refait les portefeuilles et vérifie l'égalité avec calculs_papier (écart < 1e-10)
 python contre_calcul/extensions/tests.py
 for s in seuils_de_sortie tirages_et_attribution titres_retrouves titres_retrouves_cote variantes_du_modele plus_fortes_hausses prevision_dividende part_distribuee_et_avril_juin documents_sans_date parts_des_familles toute_la_cote rang_du_premier dividende_reel_sur_cours parties_seules ablation ajout_des_parties annees_retirees bas_du_classement composition_du_bas regle_du_quinzieme top10_contre_cote elements_non_courants controle_ddmst; do python verification/$s.py; done
-cd papier && python figures_texte.py && python figures_annexes.py && xelatex gordon_brvm_xelatex.tex
+cd papier && python figures_texte.py && python figures_annexes.py
+# Deux passes pour résoudre les renvois, puis mise à jour du PDF diffusé.
+xelatex -halt-on-error gordon_brvm_xelatex.tex && xelatex -halt-on-error gordon_brvm_xelatex.tex && cp gordon_brvm_xelatex.pdf Gordon_BRVM.pdf
 ```
 
 Le modèle principal prend environ deux minutes, la chaîne complète environ 25 minutes.

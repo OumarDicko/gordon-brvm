@@ -10,7 +10,7 @@ RACINE=_os.environ.get('BRVM_DDM') or _racine_depot()
 """Rôle économique du dividende, base propre (13/12/2026) :
 1. stabilité de la part distribuée, banques contre autres sociétés ;
 2. banques : fonds propres / crédits à la clientèle et part distribuée ;
-3. prévision du dividende suivant : modèle principal (dernier résultat courant x part distribuée médiane) contre dernier dividende."""
+3. prévision du dividende suivant : modèle principal (BPA x part distribuée médiane x (1 + croissance)) contre dernier dividende."""
 import sys, numpy as np, pandas as pd, time
 t0=time.time(); sys.argv=['x','analyse','{}']
 src=open(RACINE+'/moteur_papier/lancer_base.py').read().split('titres = sorted')[0]
@@ -63,21 +63,17 @@ print(f"   fonds propres élevés : {B[B.fp_credits>=B.groupby('exercice').fp_cr
       f"années où les élevés distribuent plus : {S2.plus_eleve.sum()}/{len(S2)}",flush=True)
 
 print("8/8 prévision du dividende suivant",flush=True)
-pr=[]
-for t,g in A.groupby('ticker'):
-    g=g.set_index('exercice')
-    for y in g.index:
-        if y+1 not in g.index or g.loc[y,'div']<=0 or g.loc[y+1,'div']<=0 or not g.loc[y,'rn']>0: continue
-        pays=g.loc[y-4:y,'payout'].dropna()
-        if not len(pays): continue
-        mod=g.loc[y,'rn']*pays.median(); der=g.loc[y,'div']; vrai=g.loc[y+1,'div']
-        pr.append(dict(ticker=t,exercice=y,banque=g.loc[y,'banque'],err_modele=abs(mod/vrai-1),err_dernier=abs(der/vrai-1)))
-Q=pd.DataFrame(pr); S3=[]
+# Même prévision datée que dans le papier, acomptes compris.
+sys.path.insert(0, _os.path.join(RACINE, 'verification'))
+from prevision_dividende import previsions
+Q = previsions(RACINE).rename(columns={'err_naif': 'err_dernier'})
+S3 = []
 for b,g in Q.groupby('banque'):
-    w=g.groupby('exercice').apply(lambda x:(x.err_dernier.median()<x.err_modele.median())); 
+    erreurs = g.groupby('exercice')[['err_dernier', 'err_modele']].median()
+    w = erreurs.err_dernier < erreurs.err_modele
     S3.append(dict(groupe='banques' if b else 'autres sociétés',paires=len(g),ecart_median_modele=round(g.err_modele.median()*100,2),
         ecart_median_dernier_div=round(g.err_dernier.median()*100,2),annees_dernier_meilleur=f'{int(w.sum())}/{len(w)}'))
 S3=pd.DataFrame(S3); print(S3.to_string(index=False))
 with pd.ExcelWriter('dividende_eco.xlsx') as x:
-    S1.to_excel(x,'stabilite',index=False); S2.to_excel(x,'banques_fonds_propres',index=False); S3.to_excel(x,'prevision',index=False)
+    S1.to_excel(x,sheet_name='stabilite',index=False); S2.to_excel(x,sheet_name='banques_fonds_propres',index=False); S3.to_excel(x,sheet_name='prevision',index=False)
 A.to_csv('dividende_eco_donnees.csv',index=False); Q.to_csv('dividende_eco_prevision.csv',index=False)

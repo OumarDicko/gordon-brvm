@@ -10,7 +10,10 @@ NOM = {'bj': 'Benin', 'bf': 'Burkina Faso', 'ci': "Cote d'Ivoire", 'gw': 'Guinea
        'cm': 'Cameroon', 'cv': 'Cape Verde', 'cd': 'Congo (Democratic Republic of)', 'cg': 'Congo (Republic of)',
        'ga': 'Gabon', 'ke': 'Kenya', 'mz': 'Mozambique', 'rw': 'Rwanda', 'tz': 'Tanzania', 'ug': 'Uganda',
        'zm': 'Zambia', 'gm': 'Gambia', 'lr': 'Liberia', 'mw': 'Malawi', 'zw': 'Zimbabwe'}
-def _n(s): return unicodedata.normalize('NFKD', str(s)).encode('ascii', 'ignore').decode().strip().lower()
+def _n(s):
+    nom = unicodedata.normalize('NFKD', str(s)).encode('ascii', 'ignore').decode().strip().lower()
+    # Variante du libellé de la RDC dans l'édition 2013.
+    return 'congo (democratic republic of)' if nom == 'democratic republic of congo' else nom
 def extraire(f):
     """Renvoie (prime mature, {pays: (source, note ou score PRS, écart de défaut, prime pays)})."""
     x = pd.ExcelFile(f); E = pd.read_excel(f, sheet_name='ERPs by country', header=None)
@@ -45,9 +48,11 @@ if __name__ == '__main__':
         for fic, g in T.groupby('fichier'):
             erp, o = extraire(os.path.join(DAMO, fic))
             for _, r in g[g.methode.str.startswith('Damodaran')].iterrows():
-                v = o.get((r.pays, r.source))
+                # En juillet 2015, « absent » concerne la notation, la prime vient de la feuille PRS.
+                source = 'PRS' if r.source == 'absent' and 'feuille PRS' in r.methode else r.source
+                v = o.get((r.pays, source))
                 if v is None and r.source == 'PRS': nl += 1; continue
                 n += 1
-                if v is None or abs(v[2] - r.crp) > 1e-9: bad += 1; print('  ÉCART', tab, fic, r.pays, r.source, r.crp, v)
+                if v is None or pd.isna(v[2]) or pd.isna(r.crp) or abs(v[2] - r.crp) > 1e-9: bad += 1; print('  ÉCART', tab, fic, r.pays, r.source, r.crp, v)
             print(f'{tab} {fic}: contrôlé', flush=True)
         print(f'{tab}: {n} primes contrôlées, {bad} écarts, {nl} primes PRS dans une mise en page non lue')

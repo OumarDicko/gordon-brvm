@@ -50,7 +50,7 @@ Hammar, S. (2014), « Value and small firm premiums in the South African market 
 
 Cette annexe dit d'où vient chaque chiffre utilisé par le modèle et ce que nous retirons du résultat net.
 
-\apar{A1}{A.1}{Vérification des comptes.}Chaque ligne des états porte un code commun à tous les plans comptables (SYSCOHADA de 1998 et révisé, plans bancaires de 1996 et révisé, IFRS), qui dit à quel poste elle correspond. Chaque total imprimé est recalculé à partir de ses lignes, ce qui fait ressortir une erreur de saisie, sauf si deux erreurs se compensent.
+\apar{A1}{A.1}{Vérification des comptes.}Chaque ligne des états porte un code commun à tous les plans comptables (SYSCOHADA de 1998 et révisé, plans bancaires de 1996 et révisé, IFRS), qui dit à quel poste elle correspond. Nous recalculons chaque total imprimé à partir de ses lignes. Ce contrôle détecte les incohérences arithmétiques. Des erreurs qui se compensent ou un poste mal classé peuvent lui échapper.
 
 \apar{A2}{A.2}{Résultat courant.}Un bénéfice gonflé par la vente d'un immeuble ferait paraître la société bon marché une seule année. Nous retirons donc, avant impôt, les éléments qui ne se répètent pas, repérés par leur code (tableau~\ref{tab:noncourants}). L'annexe~F.2 montre le modèle sans ce retrait.
 
@@ -78,9 +78,9 @@ Gains ou pertes nets sur actifs immobilisés & Plan bancaire révisé, quatorze 
 
 \apar{A6}{A.6}{Dividendes.}Notre base des dividendes, avec la date d'annonce, qui fixe à partir de quand un dividende est connu. Faute de date d'annonce, le calcul retient la date de détachement. Les dividendes sont nets de l'impôt retenu à la source : les rendements comptent donc les dividendes nets, et la part distribuée rapporte un dividende net à un résultat avant cet impôt. Le taux de distribution est borné exercice par exercice avant de prendre la médiane.
 
-\apar{A7}{A.7}{Dates de publication.}Un compte n'est utilisé qu'à partir de sa date de publication. Pour 112 valorisations sur 4\,684, le document n'a pas de date propre et nous prenons la première date connue pour l'exercice. Sans ces 112 valorisations, la corrélation passe à 0,12 ($t=1{,}995$) et le portefeuille principal rapporte 18,26\,\% par an, contre 16,34\,\% pour l'univers.
+\apar{A7}{A.7}{Dates de publication.}Un compte n'est utilisé qu'à partir de sa date de publication. Pour 112 valorisations sur 4\,684, le document du dernier exercice retenu n'a pas de date propre. Nous utilisons la première date connue pour cet exercice. Le test exclut ces seules valorisations. Il conserve les dates imputées des exercices antérieurs qui entrent dans la part distribuée médiane sur cinq ans. Sans ces 112 valorisations, la corrélation passe à 0,12 ($t=1{,}995$) et le portefeuille principal rapporte 18,26\,\% par an, contre 16,34\,\% pour l'univers.
 
-{\footnotesize\setlength{\tabcolsep}{3pt}
+{\footnotesize\renewcommand{\arraystretch}{1.07}\setlength{\tabcolsep}{3pt}
 \begin{longtable}{llllll}
 \caption{Sociétés valorisées, secteur de Damodaran retenu pour le bêta, famille de secteurs utilisée en section 7 et nombre de mois valorisés. CI : Côte d'Ivoire.}\label{tab:societes}\\
 \toprule
@@ -378,7 +378,7 @@ Risque & Bénéfice / cours & $+0{,}01$ & 0,44\\
  & Part distribuée & $+0{,}04$ & 1,11\\
  & Bénéfice / cours et part distribuée & $+0{,}03$ & 0,84\\\bottomrule
 \end{tabular}
-\caption{Changement moyen de la corrélation de rang à douze mois quand on ajoute une partie de l'équation (3), sur les mêmes 4\,684 valorisations et 131 mois ; $t$ de Newey et West à 11 retards. Script \texttt{verification/ajout\_des\_parties.py}.}\label{tab:apport}
+\caption{Changement moyen de la corrélation de rang à douze mois quand on ajoute une partie de l'équation (3), sur les mêmes 4\,237 observations réparties sur 131 mois ; $t$ de Newey et West à 11 retards. Script \texttt{verification/ajout\_des\_parties.py}.}\label{tab:apport}
 \end{table}
 
 \apar{D4}{D.4}{Les titres communs.}Deux portefeuilles de dix titres à parts égales qui ont six titres en commun ont 40\,\% du capital à déplacer pour passer de l'un à l'autre, $\frac12\sum_i|w^{\text{Gordon}}_i-w^{B/P}_i|$. Les portefeuilles de Gordon et du bénéfice sur cours ont en moyenne 6,29 titres en commun et 36,27\,\% du capital à déplacer.
@@ -461,4 +461,5 @@ Résultat courant (modèle principal) & 4\,684 & 0,13 & $+3{,}23$ & 1,13 & $+2{,
 \caption{Modèle de Gordon selon le bénéfice utilisé. Écart de rendement annuel de chaque portefeuille avec l'univers du modèle principal, après frais, en points de pourcentage.}\label{tab:retraitement}
 \end{table}
 
-\apar{F3}{F.3}{La date de publication.}Fin avril, de 2015 à 2025, la corrélation atteint 0,13 chez les sociétés qui ont déjà publié les comptes de l'exercice précédent, et $-0{,}05$ chez les autres. Il y a 127 observations de retardataires, dont 115 classées à la fois fin avril et fin juin. Pour ces 115, la corrélation passe de $-0{,}05$ fin avril à 0,17 fin juin ; 90 d'entre elles utilisent alors les comptes de l'exercice précédent. Des comptes plus récents semblent donc rendre le classement plus utile. Cette comparaison est exploratoire : les sociétés sans date connue en sont exclues.
+\begin{minipage}{\linewidth}\apar{F3}{F.3}{La date de publication.}Fin avril, de 2015 à 2025, la corrélation atteint 0,13 chez les sociétés qui ont déjà publié les comptes de l'exercice précédent, et $-0{,}05$ chez les autres. Il y a 127 observations de retardataires, dont 115 classées à la fois fin avril et fin juin. Pour ces 115, la corrélation passe de $-0{,}05$ fin avril à 0,17 fin juin ; 90 d'entre elles utilisent alors les comptes de l'exercice précédent. Des comptes plus récents semblent donc rendre le classement plus utile. Cette comparaison est exploratoire : les sociétés sans date connue en sont exclues.
+\end{minipage}
