@@ -1,0 +1,218 @@
+\section{La question}
+
+Le modèle de Gordon (1962) estime la valeur d'une action par les dividendes qu'elle versera, en supposant qu'ils croissent à un rythme constant. C'est la version la plus simple des modèles d'actualisation des dividendes présentés par Aswath Damodaran. Damodaran ne l'applique pas à toutes les sociétés. Il choisit le modèle selon la politique de distribution et la structure financière de chacune, et réserve le modèle des dividendes aux sociétés qui distribuent à peu près ce qu'elles peuvent distribuer.
+
+Cette étude ne reproduit pas sa démarche. Elle pose une question plus étroite. Appliqué de la même façon à toutes les sociétés cotées, le modèle de Gordon apporte-t-il de l'information sur les rendements futurs des actions de la BRVM, et d'où vient cette information ? Un seul modèle pour toutes les sociétés rend le test simple à reproduire, mais il juge mal les sociétés qui distribuent peu par rapport à leur bénéfice.
+
+Le classement renseigne sur les rendements à douze mois. À l'intérieur des familles de secteurs, le lien reste positif en moyenne, mais il n'est plus significatif. Le portefeuille qui en découle fait mieux que l'univers, mais cette avance n'est pas significative au sens défini en section~4 et dépend des choix de calcul : avec le résultat net complet, elle tombe à 1,88 point par an, et avec le coût d'impact d'un portefeuille de 10 millions de francs CFA, à 2,22 points. Pour comprendre pourquoi, il faut séparer trois questions. Le modèle prévoit-il le dividende suivant ? Le cours se rapproche-t-il de l'estimation initiale ? La préférence pour certaines familles de secteurs suffit-elle à expliquer le résultat ?
+
+\textbf{Repères.} Basu (1977) étudie les rendements selon le rapport cours sur bénéfice. Hammar (2014) examine plusieurs multiples à Johannesburg. Nous isolons le bénéfice rapporté au cours dans la formule de Gordon pour mesurer ce que la distribution et le risque changent au classement. Fama et French (2007) distinguent la croissance des fondamentaux et la variation des multiples. Nous reprenons cette distinction en suivant séparément le cours et la valeur calculée.
+
+\section{Données}
+
+\textbf{Cours, dividendes et opérations sur le capital.} Les cours de clôture et les volumes viennent des bulletins officiels de la cote de la BRVM. Les dividendes, avec leur date de détachement et leur date d'annonce, et les fractionnements et attributions gratuites d'actions viennent de nos bases publiques, où chaque ligne renvoie au document officiel qui la prouve. Les rendements mensuels comprennent les dividendes.
+
+\textbf{Comptes.} Le résultat net, les fonds propres et le chiffre d'affaires viennent de notre base des états financiers des sociétés cotées, exercices 2013 à 2025. Chaque montant y est lu sur le document publié, et chaque total des états est recalculé et vérifié, quel que soit le plan comptable de la société.\footnote{Annexe~\hyperref[an:A1]{A.1} : comment chaque ligne des états est codée et chaque total recalculé.} Quand une société publie des comptes consolidés, nous prenons le résultat et les fonds propres part du groupe, sinon ses comptes sociaux. Un total que la société n'imprime pas, comme les fonds propres de certaines banques, est reconstitué à partir de ses postes imprimés.
+
+\textbf{Résultat courant.} Le modèle utilise le résultat courant, c'est-à-dire le résultat net sans les éléments qui ne se répètent pas, comme la vente d'une activité, une restructuration ou la plus-value sur un immeuble cédé. Ces éléments sont retirés avant impôt.\footnote{Annexe~\hyperref[an:A2]{A.2}, tableau~\ref{tab:noncourants} : la liste des éléments retirés par plan comptable. Annexe~\hyperref[an:F2]{F.2} : le modèle avec le résultat net complet.}
+
+\textbf{Dates de publication.} Nous utilisons les dates de la BRVM, des bulletins officiels de la cote et de la presse financière. Pour 112 valorisations, seule la première date de publication connue pour l'exercice a pu être retenue. Leur exclusion change peu la corrélation du classement, 0,12 au lieu de 0,13, mais la fait passer juste sous le seuil de significativité défini en section~4 ($t=1{,}995$). Elle réduit l'avance du portefeuille principal à 1,91 point par an.\footnote{Annexe~\hyperref[an:A7]{A.7} : le calcul refait sans les 112 valorisations dont le document n'a pas de date propre.} Chaque mois, nous privilégions les comptes consolidés déjà publiés, puis les comptes sociaux. Chaque montant provient de la dernière version disponible qui le contient. Seuls les comptes annuels sont utilisés.
+
+\textbf{Paramètres.} Le taux sans risque $r_f$ est le taux à dix ans des obligations d'État de la zone euro notées AAA publié par la Banque centrale européenne, en fin de mois, le franc CFA étant arrimé à l'euro. La prime de risque d'un marché mature, les primes de risque des pays et les bêtas sectoriels viennent des fichiers que Damodaran publie chaque année, dans l'édition disponible le mois du calcul.\footnote{Annexes~\hyperref[an:A3]{A.3} à \hyperref[an:A6]{A.6} et tableau~\ref{tab:societes} : le secteur attribué à chaque société et les autres données qui ne viennent pas de la base des états financiers.}
+
+\textbf{Univers.} Une société est valorisée un mois donné si elle a un cours, un bêta, un résultat courant positif au dernier exercice publié et au moins un dividende connu sur ses cinq derniers exercices. De janvier 2015 à novembre 2026, cela donne 4\,684 valorisations de 44 sociétés, 34 en médiane chaque mois. Pour constituer un portefeuille, nous ne gardons chaque mois que les titres échangés lors d'au moins cinq séances. L'ensemble de ces titres, à poids égaux, forme l'univers éligible qui sert de référence. Les portefeuilles sont constitués à partir de fin janvier 2015, et leurs rendements sont mesurés de février 2015 à novembre 2026. Le test commence en janvier 2015 : avant cette date, Damodaran ne publie pas de prime de risque pour plusieurs pays de l'UEMOA sans note souveraine, dont la Côte d'Ivoire. La dernière clôture retenue est celle du 27 novembre 2026. Sauf indication contraire, les rendements nets incluent les commissions et excluent le coût d'impact. Trois ensembles reviennent dans le papier : les sociétés valorisées (34 en médiane chaque mois) ; l'univers éligible, c'est-à-dire celles qui sont aussi échangées au moins cinq séances dans le mois (32 en moyenne), qui sert de référence aux portefeuilles ; et toute la cote, valorisée ou non (42 actions en moyenne), qui sert de repère.
+
+\section{Le modèle}
+
+\textbf{Valeur.} La valeur par action est
+\begin{equation}
+V=\frac{BPA\times d\times(1+g)}{k_e-g},
+\end{equation}
+où $BPA$ est le dernier résultat courant publié divisé par le nombre d'actions, $d$ la part distribuée, $g$ la croissance stable et $k_e$ le coût des fonds propres. La part distribuée est la médiane, sur les cinq derniers exercices au plus, du dividende de l'exercice divisé par son résultat courant, bornée entre 0 et 100\,\%. Seuls les exercices dont le dividende est connu à la date du calcul comptent. Damodaran recommande une croissance stable qui ne dépasse pas le taux sans risque, et nous retenons $g=r_f$. Le potentiel d'un titre est $V/P-1$, où $P$ est le dernier cours du mois.
+
+\textbf{Coût des fonds propres.} Il suit la formule de Damodaran,
+\begin{equation}
+k_e=r_f+\beta\,(ERP+CRP),
+\end{equation}
+où $ERP$ est la prime de risque d'un marché mature et $CRP$ la prime de risque du pays. Pour un groupe présent dans plusieurs pays, la prime pays est la moyenne des primes de ses pays, pondérée par leur produit intérieur brut. Le bêta est le bêta sectoriel mondial publié par Damodaran, recalculé avec l'endettement et le taux d'impôt de la société, sauf pour les banques, qui reçoivent directement le bêta de leur secteur. Ce bêta sectoriel sert dans 94,43\,\% des valorisations. Pour 5,57\,\%, le bêta vient d'une régression sur cinq ans des rendements mensuels du titre sur ceux du marché ; sans 24 mois de cours, le titre n'est pas valorisé. Les régressions concernent surtout Servair et SMB, qui n'ont pas de secteur adapté, et quelques mois de trois autres sociétés.
+
+\textbf{Ce que classe le modèle.} Avec $g=r_f$, le dénominateur devient $k_e-g=\beta(ERP+CRP)$ : le taux sans risque disparaît du dénominateur. Par exemple, avec $r_f=3\,\%$, $\beta=0{,}8$, $ERP=4{,}5\,\%$ et $CRP=5\,\%$, le coût des fonds propres vaut $k_e=3\,\%+0{,}8\times9{,}5\,\%=10{,}6\,\%$, et $k_e-g=10{,}6\,\%-3\,\%=7{,}6\,\%=0{,}8\times9{,}5\,\%$. Il reste le facteur $1+r_f$, le même pour tous les titres un mois donné, qui ne change donc pas le classement. Classer les titres par $V/P$ revient à les classer par
+\begin{equation}
+\frac{V}{P}=\frac{BPA}{P}\times d\times\frac{1+r_f}{\beta\,(ERP+CRP)}.
+\end{equation}
+Le classement combine donc trois choses, le bénéfice rapporté au cours, la part distribuée et le risque, mesuré par l'écart entre le coût des fonds propres et la croissance. À bénéfice et distribution égaux, une société moins risquée paraît plus sous-évaluée. La section~6 mesure ce que chacune de ces trois parties apporte.
+
+\textbf{Contrôle.} Les calculs reproduisent le fichier ddmst.xls de Damodaran. Sur 15 valorisations saisies dans son fichier, nos valeurs sont identiques aux siennes, au milliardième de franc CFA près.
+
+\section{Le classement prédit-il les rendements ?}
+
+\textbf{Corrélation.} À chaque fin de mois, nous comparons le rang donné par le potentiel au rang du rendement total des douze mois suivants. La corrélation de Spearman va de $-1$ (classements inversés) à 1 (classements identiques). Sur les 131 mois observables, elle vaut 0,13 en moyenne et elle est positive dans 70,23\,\% des mois. Sur une échelle de $-1$ à 1, 0,13 paraît faible, mais un classement n'a pas besoin d'être exact pour être utile : pour des prévisions de rendement, Grinold et Kahn (2000) jugent 0,10 très bon et 0,15 l'un des meilleurs niveaux. Concrètement, le titre classé premier finit premier sur les douze mois suivants dans 8,40\,\% des mois, contre 3,13\,\% au hasard, soit une chance sur le nombre de sociétés classées, environ 32, mais aussi dans le dernier quart dans 32,06\,\% des mois, contre 25,98\,\% au hasard : le classement fait pencher la balance, il ne désigne pas de gagnant sûr.\footnote{Annexe~\hyperref[an:B1]{B.1} : un exemple de corrélation sur cinq titres, les repères de Grinold et Kahn, et le rang final des titres classés premiers.} L'intervalle de confiance à 95\,\% de la corrélation moyenne va de 0,01 à 0,24, compte tenu du chevauchement des rendements. La corrélation dépend beaucoup de deux années : sans les départs de 2016, elle vaut 0,08 ($t=1{,}65$), sans ceux de 2022, 0,10 ($t=1{,}72$), et sans les deux, 0,05 ($t=1{,}13$). Elle reste positive, mais n'est plus significative.\footnote{Annexe~\hyperref[an:B4]{B.4}, tableau~\ref{tab:annees} : la corrélation sans 2016, sans 2022 et par année de départ.}\footnote{Annexe~\hyperref[an:B2]{B.2} : ce qu'est le chevauchement des rendements et comment l'intervalle de confiance en tient compte (Newey et West).} Nos 131 mesures, qui se chevauchent, apportent à peu près autant d'information que 18 mesures indépendantes, d'où un intervalle large. La statistique $t$ compare un résultat à son incertitude : elle dit combien de fois il dépasse sa marge d'incertitude, ici $t=2{,}16$. Un résultat est dit \emph{significatif} quand $t$ dépasse 2 en valeur absolue : si le modèle n'apportait rien, un écart aussi grand n'apparaîtrait par hasard qu'environ une fois sur vingt (5\,\%). Un résultat non significatif n'est pas nul : il n'est pas assez sûr pour exclure le hasard.
+
+\textbf{Combien de futurs gagnants retrouve-t-on ?} Chaque mois, nous croisons les dix premiers du modèle avec les dix meilleurs rendements des douze mois suivants parmi les sociétés valorisées. Sur 131 classements, Gordon retrouve 3,92 titres sur dix, contre 3,13 attendus au hasard, soit 25,06\,\% de plus ($t=2{,}44$). Le hasard se calcule ainsi : avec 31 sociétés, une liste de dix tirée au hasard contient un futur gagnant donné dix fois sur 31, et donc en moyenne $10\times10/31\approx3{,}2$ des dix futurs gagnants. Refait chaque mois avec le nombre réel de sociétés, ce calcul donne 3,13 en moyenne. Il en retrouve au moins quatre à 81 reprises, contre environ 50 au hasard. L'avance moyenne se retrouve dans sept des onze années de départ.\footnote{Annexe~\hyperref[an:B3]{B.3}, figure~\ref{fig:a_titres} : le détail année par année, et le même calcul sur toute la cote.} Si l'on cherche les dix meilleurs rendements dans toute la cote, et non parmi les seules sociétés valorisées, Gordon en retrouve 2,79 contre 2,34 au hasard, soit 19,12\,\% de plus, une avance relative du même ordre que parmi les sociétés valorisées, et au moins quatre à 40 reprises contre environ 21 au hasard ; l'écart moyen n'est pas significatif ($t=1{,}19$). En moyenne, 3,01 des dix meilleurs sont alors des sociétés que le modèle ne valorise pas, et qu'il ne peut donc pas choisir.
+
+\textbf{Plus de bonnes actions, moins de mauvaises ?} Chaque mois, nous comparons aussi le rendement des douze mois suivants de chacun des dix premiers titres du modèle à la médiane de toute la cote, sociétés valorisées ou non (44 actions en médiane), sur 131 mois. Ne pas classer une société est aussi un choix : la référence comprend donc les sociétés que le modèle écarte. 60,47\,\% des dix premiers font mieux que cette médiane, contre 49,69\,\% au hasard ($t=3{,}19$). Seuls 22,31\,\% tombent dans le tiers des plus faibles rendements de la cote, contre 32,27\,\% au hasard ($t=-4{,}95$), et 39,55\,\% dans le tiers des plus forts, contre 32,27\,\% ($t=1{,}65$, non significatif). Les dix derniers du classement font l'inverse : 45,80\,\% seulement battent la médiane. Le top 10 du modèle contient donc plus souvent que le hasard de bonnes actions, et surtout moins souvent de mauvaises.\footnote{Le calcul est dans \texttt{verification/top10\_contre\_cote.py}. Les rendements à douze mois se chevauchent, et les statistiques $t$ tiennent compte de ce chevauchement (Newey et West, onze retards, annexe~\hyperref[an:B2]{B.2}). Le hasard est calculé chaque mois sur toute la cote, avec la même règle, ex aequo compris. Les titres que le modèle ne classe pas battent la médiane dans 45,59\,\% des cas.}
+
+\textbf{Les trois tiers.} Chaque trimestre, nous coupons les titres éligibles en trois tiers, du plus sous-évalué au plus surévalué, et suivons chaque tiers à poids égaux, après frais (figure~\ref{fig:tiers}). Comme pour tous les portefeuilles du papier, le capital est coupé en trois tranches, rééquilibrées à des mois différents pour ne dépendre d'aucun calendrier (section~5).
+
+\begin{figure}[H]\centering
+\includegraphics[width=0.92\textwidth]{fig/f1.pdf}
+\caption{Portefeuilles à poids égaux, rééquilibrés chaque trimestre en trois tranches, après frais, janvier 2015 -- novembre 2026, échelle logarithmique, où chaque graduation double la richesse.}\label{fig:tiers}
+\end{figure}
+
+Le tiers le plus sous-évalué rapporte 18,89\,\% par an, le tiers du milieu 10,49\,\% et le tiers le plus surévalué 10,96\,\%. En 2015, le tiers du milieu prend de l'avance (70,65\,\% contre 26,20\,\% pour le tiers sous-évalué), puis la perd : fin 2020, les deux sont presque au même niveau, et le tiers surévalué est déjà en retard. L'écart se creuse ensuite en faveur du tiers sous-évalué. Le tiers surévalué subit aussi la plus forte perte maximale, 70,68\,\% de son point haut à son point bas, contre 49,32\,\% pour le tiers sous-évalué. L'écart entre le premier et le dernier tiers, 7,94 points par an, n'est pas significatif, et le tiers sous-évalué ne fait mieux que le tiers surévalué que huit années sur douze. Le classement sépare surtout le haut du reste, car le tiers du milieu et le tiers surévalué rapportent presque autant.
+
+\textbf{Deux portefeuilles.} Pour passer du classement à un portefeuille, nous réunissons à poids égaux les dix titres éligibles au plus fort potentiel. Dans le portefeuille principal, un titre déjà détenu n'est vendu que s'il sort des quinze premiers, ce qui limite les achats et les ventes, donc les frais. Dans la variante stricte, il est vendu dès qu'il sort des dix premiers. La section~5 détaille ces deux règles. Le modèle principal est toujours le même, et seuls ces deux portefeuilles en changent l'usage.
+
+\textbf{Sélection ou hasard ?} Nous tirons 1\,000 portefeuilles de dix titres au hasard parmi les titres éligibles, rééquilibrés en mars, juin, septembre et décembre, et les comparons aux deux portefeuilles calculés de la même façon (figure~\ref{fig:tirages}). Ce calcul n'utilise qu'un calendrier et ne compte pas les frais, car un tirage au hasard change presque tout son portefeuille à chaque trimestre.
+
+\begin{figure}[H]\centering
+\includegraphics[width=0.85\textwidth]{fig/f2.pdf}
+\caption{Rendement annuel avant frais, rééquilibrage en mars, juin, septembre et décembre, janvier 2015 -- novembre 2026.}\label{fig:tirages}
+\end{figure}
+
+Sur ce calendrier unique, et non en trois tranches comme dans la section~5, le portefeuille principal rapporte 19,10\,\% avant frais et la variante stricte 24,34\,\%. Le premier bat 705 tirages sur 1\,000, la seconde 988. La médiane des tirages atteint 17,21\,\%. Tous traversent les mêmes années boursières. Cette comparaison mesure ce qu'une sélection aléatoire aurait donné durant ces années.\footnote{Annexe~\hyperref[an:B5]{B.5}, tableau~\ref{tab:hasard} : comment les 1\,000 portefeuilles sont tirés, et leur rendement, leur volatilité et leur perte maximale.} Le portefeuille principal en bat encore 699 si l'on exige à la fois un meilleur rendement et un meilleur rendement par unité de volatilité, c'est-à-dire le rendement annuel divisé par la volatilité. Sa volatilité est plus faible que celle de 827 tirages.
+
+\section{Que rapporte un portefeuille fondé sur ce classement ?}
+
+\textbf{La règle.} Chaque trimestre, le portefeuille principal garde les titres déjà détenus qui sont encore parmi les quinze premiers au potentiel, puis complète jusqu'à dix avec les titres éligibles les mieux classés, à poids égaux. Cette règle a été fixée avant le calcul des rendements, au vu de la rotation de la variante stricte, pour limiter les frais. Elle n'est qu'une proposition : elle n'est ni la plus rentable ni la plus efficace, et la variante stricte comme le maintien jusqu'au douzième rang rapportent davantage (annexe~\hyperref[an:C1]{C.1}). Les frais sont de 1,26\,\% du montant à l'achat et à la vente, ce qu'a facturé notre société de gestion et d'intermédiation sur un ordre de 2026, commission et autres frais compris.
+
+Le résultat d'un rééquilibrage trimestriel dépend du mois choisi, 17,29\,\% par an en mars, juin, septembre et décembre, 21,44\,\% en janvier, avril, juillet et octobre, 17,60\,\% en février, mai, août et novembre. Pour ne dépendre d'aucun calendrier, le capital est coupé en trois tranches, chacune rééquilibrée selon l'un des trois. Sauf mention contraire, les chiffres de cette section portent sur ce portefeuille à trois tranches.
+
+\textbf{Rendement.} Sur les trois tranches, le portefeuille principal rapporte 18,95\,\% par an après frais et l'univers éligible 16,08\,\%. L'avance atteint 2,86 points annualisés (figure~\ref{fig:frais}). Cette avance n'est pas significative ($t=0{,}87$). Retirer n'importe laquelle des 44 sociétés laisse l'avance positive.\footnote{Annexe~\hyperref[an:C5]{C.5}, figure~\ref{fig:a_retraits} : l'avance après retrait de chaque société, l'une après l'autre.} À titre de repère, l'ensemble de la cote, pris à parts égales avec les mêmes règles et les mêmes frais, rapporte 18,99\,\% par an.\footnote{Annexe~\hyperref[an:C2]{C.2} : comment l'ensemble de la cote est construit, et pourquoi il rapporte plus que l'univers.}
+
+\begin{figure}[H]\centering
+\includegraphics[width=0.85\textwidth]{fig/f3.pdf}
+\caption{Rendements annuels, trois tranches, janvier 2015 -- novembre 2026.}\label{fig:frais}
+\end{figure}
+
+Avant frais, le portefeuille principal rapporte 20,80\,\% et l'univers 17,25\,\%. La différence atteint 3,55 points, et les frais en reprennent un peu plus au portefeuille principal (1,85 point) qu'à l'univers (1,17 point), parce qu'il échange chaque année l'équivalent de 60,78\,\% de son portefeuille, contre 39,61\,\% pour l'univers. Sur la même période, l'indice BRVM Composite, qui ne compte pas les dividendes, progresse de 5,27\,\% par an.
+
+\textbf{Pourquoi la règle de sortie compte.} La variante stricte rapporte 19,31\,\% par an. Sa rotation annuelle atteint 103,86\,\% : elle remplace chaque année l'équivalent de tout son portefeuille, et un peu plus, contre 60,78\,\% pour le portefeuille principal. Le retard du principal sur la variante stricte passe de 1,70 point avant frais à 0,36 point après frais. Les commissions économisées compensent donc la plus grande partie de cet écart. L'écart net n'est pas significatif ($t=-0{,}30$).
+
+\textbf{Risque.} La volatilité et la perte maximale donnent deux lectures différentes du risque (figure~\ref{fig:risque}).
+
+\begin{figure}[H]\centering
+\includegraphics[width=0.85\textwidth]{fig/f4.pdf}
+\caption{Trois tranches après frais. La volatilité est calculée sur les 142 rendements mensuels.}\label{fig:risque}
+\end{figure}
+
+Le portefeuille principal est aussi volatil que l'univers, 19,58\,\% contre 19,59\,\%. Sa perte maximale est plus faible, 41,28\,\% contre 58,87\,\%. Son ratio de Sharpe atteint 0,93 contre 0,81 pour l'univers.\footnote{Annexe~\hyperref[an:C3]{C.3}, tableau~\ref{tab:risque} : ce que mesurent le rendement par unité de volatilité et le ratio de Sharpe, avec un exemple.}
+
+\textbf{Année par année.} Le portefeuille principal fait mieux que l'univers huit années sur douze, avec un écart médian de 4,37 points (figure~\ref{fig:annuel}).\footnote{Annexe~\hyperref[an:C3]{C.3}, tableau~\ref{tab:annuel} : le rendement de chaque année, portefeuille par portefeuille.}
+
+\begin{figure}[H]\centering
+\includegraphics[width=0.85\textwidth]{fig/f5.pdf}
+\caption{Écart en points de pourcentage, trois tranches, 2015 -- 2026.}\label{fig:annuel}
+\end{figure}
+
+Le retard le plus marqué, en 2021, atteint 21,84 points. De 2021 à novembre 2026, le portefeuille principal devance l'univers quatre années sur six. La corrélation du classement reste positive en moyenne sur chacune de deux sous-périodes.\footnote{Annexe~\hyperref[an:B4]{B.4}, figure~\ref{fig:a_glissante} : la corrélation sur deux sous-périodes et sur trois ans glissants.}
+
+\textbf{Peu de titres font le résultat.} En douze ans, 26 titres passent par le portefeuille principal (figure~\ref{fig:contrib}).
+
+\begin{figure}[H]\centering
+\includegraphics[width=0.85\textwidth]{fig/f6.pdf}
+\caption{Titres classés par contribution, trois tranches, janvier 2015 -- novembre 2026.}\label{fig:contrib}
+\end{figure}
+
+Les cinq premiers titres apportent 54,53\,\% du gain (BOA Côte d'Ivoire, Sitab, SIB, Bolloré Transport \& Logistics Côte d'Ivoire, BOA Bénin), les dix premiers 87,21\,\%. Le portefeuille principal est bien plus concentré que l'univers, où les cinq premiers des 44 titres n'apportent que 25,79\,\% du gain et les dix premiers 44,40\,\%, ce qui tient en partie à ses dix titres contre une trentaine. Les onze banques passées par le portefeuille apportent 53,70\,\% du gain. Trois titres y perdent de l'argent, CIE, PALM CI et BOA Mali, et retirent ensemble 8,24\,\% du gain. C'est à peu près la même proportion de titres perdants que dans l'univers, 5 sur 44.
+
+\textbf{Applicabilité.} Un ordre fait bouger le cours sur un marché peu liquide. Nous estimons ce coût d'impact sur les carnets d'ordres de quinze séances d'octobre et novembre 2026 (46 titres), par une relation entre le coût et la taille de l'ordre rapportée à la valeur échangée moyenne par jour.\footnote{Annexe~\hyperref[an:C6]{C.6} : la mesure du coût sur les carnets d'ordres, sa formule et un exemple chiffré.} Avec 10 millions de francs CFA, l'avance du portefeuille principal sur l'univers passe à 2,22 points par an. Avec 50 millions, elle est de 1,71 point, et avec 100 millions de 1,37 point. La taille des ordres est ici calculée sur le capital de départ ; si elle suit le capital accumulé, l'avance tombe à 2,00, 1,35 et 0,94 point. Aucun de ces écarts n'est significatif (tableau~\ref{tab:impact}). Une exécution à la clôture de la séance suivante donne presque le même résultat.\footnote{Annexe~\hyperref[an:C7]{C.7} : le calcul avec une exécution à la clôture de la séance suivante, et les jours sans échange.}
+
+\section{D'où vient l'information ?}
+
+\textbf{Le cours et la valeur évoluent-ils ensemble ?} Une action achetée en dessous de sa valeur estimée peut voir sa décote se réduire de deux façons : le cours monte, ou l'estimation baisse. Pour le portefeuille principal, la valeur calculée bouge peu ($-0{,}63$ point par an), et le rendement avant frais de 20,80\,\% vient surtout du reste du cours (15,43 points) et des dividendes (5,38 points). Le reste du cours est le mouvement du cours que la variation de la valeur calculée n'explique pas. Par exemple, un titre acheté 1\,000 pour une valeur de 1\,300, qui cote 1\,150 un an plus tard pour une valeur de 1\,350, gagne 15 points de cours : 3,85 viennent de la hausse de la valeur, 11,15 du reste du cours. Pour le tiers le plus surévalué, la valeur calculée monte fortement mais le cours ne suit pas, d'où un reste du cours très négatif ($-37{,}37$ points par an).\footnote{Annexe~\hyperref[an:D1]{D.1} : comment le rendement est partagé entre le cours, la valeur calculée et les dividendes, avec un exemple chiffré.} Ce partage ne permet pas, à lui seul, d'attribuer la hausse à une correction des prix par le marché.
+
+\textbf{Le cours se rapproche-t-il de la valeur de départ ?} Pour le vérifier, nous gardons la valeur initiale fixe. Pour chaque titre de la tranche rééquilibrée, nous observons le cours trois, six et douze mois plus tard, même si le titre a quitté le portefeuille. Une révision du bénéfice ou du risque ne peut donc pas déplacer la cible.\footnote{Annexe~\hyperref[an:D2]{D.2} : quand un cours est dit plus proche de sa valeur, avec un exemple.}
+
+\begin{figure}[H]\centering
+\includegraphics[width=0.85\textwidth]{fig/f8.pdf}
+\caption{Distance à la valeur initiale, hors dividendes, sur les observations disposant d'un cours à l'horizon considéré.}\label{fig:distance}
+\end{figure}
+
+À douze mois, le cours est plus proche de la valeur initiale dans 719 des 1\,310 observations du portefeuille principal (54,89\,\%), contre 50,43\,\% dans l'univers. Lorsque le cours de départ est inférieur à la valeur estimée, les proportions atteignent 59,03\,\% et 53,20\,\%. Une hausse générale favorise mécaniquement les titres initialement décotés : si tous les cours montent, un titre sous sa valeur s'en rapproche et un titre au-dessus s'en éloigne, sans que le modèle y soit pour rien. Ces fréquences décrivent les trajectoires observées sans établir que la valeur de Gordon est la juste valeur.
+
+\textbf{Ce que chaque partie apporte.} L'équation (3) multiplie trois parties : le bénéfice rapporté au cours, la part distribuée et le risque, $(1+r_f)/(k_e-g)$. Nous classons les titres avec chacune des sept combinaisons possibles de ces parties, sur les mêmes 4\,684 valorisations et aux mêmes dates, et construisons à chaque fois le portefeuille principal (tableau~\ref{tab:ablation}).
+
+\begin{table}[H]\small\centering
+\setlength{\tabcolsep}{3.6pt}
+\begin{tabular}{lccc rrr rr}
+\toprule
+& Bénéfice & Part & & \multicolumn{3}{c}{Portefeuille principal} & \multicolumn{2}{c}{Corrélation}\\
+\cmidrule(lr){5-7}\cmidrule(lr){8-9}
+Version & / cours & distribuée & Risque & Rendement & Écart & $t$ & Moyenne & $t$\\
+\midrule
+\textbf{Modèle principal} & $\checkmark$ & $\checkmark$ & $\checkmark$ & \textbf{18,95\,\%} & \textbf{+2,86} & \textbf{0,87} & \textbf{0,13} & \textbf{2,16}\\
+Sans la part distribuée & $\checkmark$ & & $\checkmark$ & 22,63\,\% & +6,55 & 2,15 & 0,15 & 2,22\\
+Sans le risque & $\checkmark$ & $\checkmark$ &  & 20,22\,\% & +4,14 & 1,41 & 0,10 & 2,15\\
+Bénéfice / cours seul & $\checkmark$ & &  & 20,23\,\% & +4,15 & 1,44 & 0,14 & 2,23\\
+\midrule
+Risque seul &  & & $\checkmark$ & 17,25\,\% & +1,17 & 0,35 & 0,05 & 0,80\\
+Sans le bénéfice &  & $\checkmark$ & $\checkmark$ & 10,43\,\% & $-5{,}65$ & $-1{,}79$ & $-0{,}07$ & $-1{,}76$\\
+Part distribuée seule &  & $\checkmark$ &  & 12,34\,\% & $-3{,}74$ & $-0{,}97$ & $-0{,}10$ & $-3{,}18$\\
+\bottomrule
+\end{tabular}
+\caption{Les sept combinaisons des trois parties de l'équation (3), sur les mêmes 4\,684 valorisations. Risque : $(1+r_f)/(k_e-g)=(1+r_f)/[\beta(ERP+CRP)]$, où $k_e-g$ est le coût des fonds propres diminué de la croissance. Rendement net annuel du portefeuille principal, trois tranches, après frais, janvier 2015 -- novembre 2026. Écart en points par an avec l'univers éligible (16,08\,\%). Corrélation de rang moyenne entre le classement et le rendement des douze mois suivants, 131 mois. Statistiques $t$ de Newey et West : à partir de 2, le résultat est significatif.}\label{tab:ablation}
+\end{table}
+
+Toutes les versions qui contiennent le bénéfice rapporté au cours font mieux que l'univers. Sans lui, seul le risque fait un peu mieux (+1,17 point, non significatif), et les versions avec la part distribuée font moins bien. Le bénéfice rapporté au cours porte donc l'information. À côté du bénéfice, nous ne détectons d'apport ni du risque (la corrélation passe de 0,14 à 0,15, $t=0{,}44$) ni de la part distribuée ($-0{,}04$, $t=-1{,}41$). Seule, la part distribuée a une corrélation négative ($-0{,}10$). Ces écarts entre versions restent incertains. Le modèle principal et le bénéfice seul ne se distinguent pas (1,29 point d'écart, en faveur du bénéfice seul), et les tests qui mettent les trois parties ensemble ne parviennent pas à les séparer,\footnote{Annexe~\hyperref[an:D3]{D.3} : ce que le classement de Gordon ajoute au bénéfice rapporté au cours (Fama et MacBeth).} mais les versions déplacent environ 36\,\% du portefeuille et changent les résultats par famille de secteurs (section~7). Enfin, en ajoutant les 467 valorisations de sociétés sans dividende connu, que la part distribuée empêche de classer, la version sans part distribuée atteint une corrélation de 0,16 et rapporte 23,32\,\% par an.
+
+\textbf{Les mêmes titres ?} Les deux portefeuilles fondés sur la formule complète et sur le seul bénéfice rapporté au cours ont en moyenne 6,29 titres en commun par tranche. Pour passer de l'un à l'autre, il faudrait réaffecter en moyenne 36,27\,\% du capital.\footnote{Annexe~\hyperref[an:D4]{D.4} : comment se mesure la part du capital à réaffecter, avec un exemple.} Les deux classements choisissent donc en partie des sociétés différentes.
+
+\textbf{Le modèle prévoit-il le prochain dividende mieux que le dernier dividende versé ?} Nous comparons au dividende suivant la prévision du modèle, $BPA\times d\times(1+g)$, et le dernier dividende connu. Lorsque la société verse un dividende deux années de suite, l'erreur médiane du modèle atteint 21,48\,\% chez les banques et 25,32\,\% ailleurs. Reconduire le dernier dividende donne des erreurs de 17,41\,\% et 20,00\,\%. Cette règle simple fait mieux dix années sur douze chez les banques comme ailleurs (tableau~\ref{tab:prevision}). Ce test ne couvre pas les interruptions de dividende.
+
+\textbf{Une distribution cohérente avec la croissance.} En croissance stable, Damodaran relie la part distribuée à la rentabilité des fonds propres, $d=1-g/ROE$ (Damodaran, 2012). Avec la faible croissance supposée ici, cette part est proche de 100\,\% pour la plupart des sociétés, et le classement qui en résulte retient en grande partie les mêmes titres que la version sans la part distribuée (99 décisions sur 141).\footnote{Annexe~\hyperref[an:D6]{D.6} : la part distribuée tirée de la croissance et de la rentabilité des fonds propres, $d=1-g/ROE$.} Le modèle principal conserve la distribution historique.
+
+\section{Où le modèle marche-t-il ?}
+
+\textbf{Le classement à l'intérieur des familles.} Les secteurs de Damodaran sont trop petits pour mesurer le classement secteur par secteur, puisqu'hormis les banques aucun ne compte plus de trois sociétés. Nous regroupons donc les sociétés en quatre familles de secteurs\footnote{Tableau~\ref{tab:societes}, annexe~A : la famille de chaque société.} et mesurons la corrélation de rang à l'intérieur de chacune (figure~\ref{fig:familles}).
+
+\begin{figure}[H]\centering
+\includegraphics[width=0.85\textwidth]{fig/f10.pdf}
+\caption{Chaque mois où la famille compte au moins quatre titres valorisés, janvier 2015 -- novembre 2025. Trois classements : le modèle principal, le bénéfice rapporté au cours seul, et la version sans le risque (bénéfice rapporté au cours multiplié par la part distribuée).}\label{fig:familles}
+\end{figure}
+
+Au sein des familles de secteurs, la corrélation moyenne des rangs atteint 0,07. Elle s'établit à 0,14 dans l'industrie, la distribution et les services et à 0,11 dans les banques et la finance. Dans cette dernière famille, le lien n'est pas significatif ($t=1{,}33$) : avec une quinzaine de banques seulement, la corrélation varie davantage d'un mois à l'autre, et 0,11 ne suffit pas à exclure le hasard. Le classement renseigne peu sur les rendements futurs dans l'agro-industrie ($-0{,}05$) et dans l'énergie, les télécoms et l'eau ($-0{,}05$). Dans cette dernière famille, retirer la distribution et le risque de la formule porte la corrélation à 0,15.
+
+\textbf{L'avance vient-elle des banques ?} Les banques et sociétés financières représentent en moyenne 53,75\,\% du portefeuille principal et 34,25\,\% de l'univers. L'avance viendrait-elle simplement de ce penchant ?
+
+
+
+Reprendre les poids du portefeuille principal et acheter tous les titres de chaque famille à parts égales donne 15,63\,\% par an, contre 16,08\,\% pour l'univers. Le penchant seul ne rapporte donc rien.
+
+Dans l'autre sens, imposer à la variante stricte les parts de familles de l'univers change peu son rendement (19,86\,\% contre 19,31\,\%), et limiter seulement la place des banques à leur poids dans l'univers le porte à 18,81\,\%. Pour le portefeuille principal, imposer les parts de l'univers réduit le rendement à 17,20\,\%, soit 1,12 point de plus que l'univers seulement, mais la règle de vente au-delà du quinzième rang s'applique alors famille par famille, ce qui change aussi le portefeuille (tableau~\ref{tab:quotas}).
+
+L'essentiel de l'avance vient des titres détenus au sein de chaque famille (3,45 points par an avant frais). Le poids donné aux différentes familles n'y ajoute que 0,10 point.\footnote{Annexe~\hyperref[an:E3]{E.3} : comment l'avance se partage entre le poids des familles et le choix des titres, avec un exemple chiffré.}
+
+\textbf{Le dividende des banques.} La part distribuée varie avec la capitalisation des banques. Chaque année de 2013 à 2025, les banques qui ont le plus de fonds propres par rapport à leurs crédits à la clientèle distribuent davantage que les autres, 58,98\,\% de leur bénéfice en médiane contre 45,73\,\%.\footnote{Annexe~\hyperref[an:E4]{E.4}, figure~\ref{fig:a_banques} : la part distribuée des banques selon leurs fonds propres, année par année.} Les banques, dans leur ensemble, changent aussi leur part distribuée moins brutalement que les autres sociétés : elle varie de plus de 20 points d'une année à l'autre dans 17,65\,\% des cas, contre 28,27\,\%.
+
+\section{Ce qu'un investisseur peut en faire}
+
+\textbf{Trier avant d'analyser.} Le classement se trompe souvent sur un titre pris seul. Il repère mieux que le hasard les titres du haut du classement. En bas, il mélange des titres qui finissent mal, dans l'industrie et les banques, et des sociétés qu'il pénalise à tort, celles qui distribuent peu et l'agro-industrie.\footnote{Annexe~\hyperref[an:B6]{B.6}, tableau~\ref{tab:bas}.} Il sert à choisir les sociétés à analyser en profondeur.
+
+\textbf{Départager à l'intérieur d'une famille.} Le classement reste valable en moyenne quand on compare des sociétés de la même famille de secteurs. C'est net dans l'industrie, la distribution et les services, moins dans les banques, et pas dans les deux familles du point suivant. Entre quelques sociétés comparables, il aide à départager.
+
+\textbf{Tenir compte du secteur.} Le classement distingue mal les rendements futurs dans l'agro-industrie et dans la famille énergie, télécoms et eau. Pour l'agro-industrie, Damodaran recommande de normaliser le bénéfice des sociétés cycliques sur le cycle des prix (Damodaran, 2009). Pour l'énergie, les télécoms et l'eau, nous n'avons pas d'explication, alors que Damodaran présente les services publics réglementés comme un cas adapté au modèle des dividendes (Damodaran, 2012).
+
+\textbf{Garder un œil critique.} Le modèle voit mal certaines situations, comme les sociétés qui distribuent peu par rapport à leur bénéfice ou celles qui sortent d'une perte. Il ne remplace pas l'analyse de la société.
+
+\textbf{Limiter les mouvements.} Le franchissement du dixième rang suffit à déclencher une vente dans la variante stricte. Le maintien d'un titre jusqu'au quinzième rang réduit les transactions et les commissions dans l'échantillon.
+
+\section{Ce que le modèle ne voit pas}
+
+Parmi les sociétés valorisées, sur 131 mois et dix places par mois, 60,84\,\% des places parmi les dix meilleurs rendements à douze mois reviennent à des titres absents des dix premiers de Gordon, et 45,65\,\% à des titres classés au-delà du quinzième rang. Une faible distribution et les sociétés cycliques expliquent une partie de ces manques. Les sociétés que le modèle ne valorise pas, le plus souvent parce qu'elles sortent d'une perte ou n'ont pas de dividende connu, fournissent en plus, en moyenne, 3,01 des dix meilleurs rendements de toute la cote. S'ajoutent enfin des limites propres au portefeuille.
+
+\textbf{Une faible distribution.} Le modèle est appliqué de la même façon à toutes les sociétés. Les sociétés qui ne versent pas de dividende ne sont pas valorisées, et celles qui distribuent peu par rapport à leur bénéfice sont jugées chères. Ecobank Transnational en est l'exemple. Fin 2025, son bénéfice courant représente plus du tiers de son cours, mais elle distribue 11,87\,\% de son bénéfice. Le modèle la classe 27\textsuperscript{e} et son action rapporte 122,38\,\% en 2026, dividendes compris. Dans la version sans la part distribuée, elle est classée première.
+
+\textbf{Les redressements.} Une société en perte au dernier exercice publié ne peut pas être valorisée. Avec les sociétés sans dividende connu et quelques cas sans bêta, ces sociétés fournissent en moyenne 3,01 des dix meilleurs rendements à douze mois de la cote.\footnote{Annexe~\hyperref[an:B3]{B.3} : le calcul des futurs gagnants retrouvés sur toute la cote.} Or plusieurs des plus fortes hausses sont des sociétés qui sortent d'une perte, comme Nestlé Côte d'Ivoire, dont l'action rapporte 1\,480,70\,\% en 2021, dividendes compris, après une perte en 2019. Sur les cinq plus fortes hausses de chaque année, soit 60 cas de 2015 à 2026, le portefeuille principal en a détenu 20 à un moment de l'année.\footnote{Annexe~\hyperref[an:F1]{F.1}, figure~\ref{fig:a_hausses} : les cinq plus fortes hausses de chaque année, et celles que le portefeuille détenait.}
+
+\textbf{Les sociétés cycliques.} Le dernier bénéfice de SAPH, SOGB et PALM CI peut refléter un pic ou un creux des prix des matières premières, d'où l'intérêt de normaliser les bénéfices sur le cycle (Damodaran, 2009, p.~7--8). Lorsqu'on retire ces trois sociétés de la sélection et de l'univers de référence, le rendement annuel net du portefeuille passe de 18,95\,\% à 21,51\,\% et celui de l'univers de 16,08\,\% à 16,54\,\%. L'avance passe ainsi de 2,86 à 4,97 points par an.
+
+\textbf{Concentration, capital et calcul.} Cinq titres expliquent plus de la moitié du gain du portefeuille principal (figure~\ref{fig:contrib}). Les banques y sont surreprésentées. L'avance n'est pas significative, et le coût d'impact d'un portefeuille de 10 millions de francs CFA ou plus la réduit encore. Elle dépend aussi du retraitement du résultat : avec le résultat net complet, elle tombe à 1,88 point par an.
+
+\textbf{Autres limites.} Le modèle n'utilise que les comptes annuels. Fin avril, il classe moins bien les sociétés qui n'ont pas encore publié leurs comptes de l'exercice précédent.\footnote{Annexe~\hyperref[an:F3]{F.3} : la corrélation fin avril et fin juin, selon que la société a déjà publié ou non.} Pour les sociétés en IFRS, la totalité des autres produits et charges opérationnels est retirée du résultat net, ce qui peut écarter des éléments récurrents, et le retrait avant impôt peut surestimer l'ajustement. Enfin, $g=r_f$ donne la même croissance à toutes les sociétés, et le ROE historique peut s'écarter de la rentabilité des nouveaux investissements. Pour les banques, une distribution soutenable dépend aussi du capital réglementaire requis.
+
+\section{Conclusion}
+
+À la BRVM, parmi les sociétés qu'il valorise, les dix premiers titres de Gordon comprennent en moyenne près de quatre des dix meilleurs rendements de l'année suivante, contre un peu plus de trois au hasard. Sur toute la cote, l'écart est plus faible et n'est pas significatif, car une partie des meilleurs rendements vient de sociétés que le modèle ne valorise pas. Sans 2016, l'année la plus favorable, ils en retrouvent encore 3,66 contre 3,07. La corrélation des rangs reste positive en moyenne à l'intérieur des familles de secteurs. Elle est la plus nette dans l'industrie, la distribution et les services.
+
+Le bénéfice rapporté au cours conserve à lui seul une grande partie de l'information. À côté de lui, nous ne détectons d'apport ni du risque ni de la part distribuée. La distribution et le risque changent toutefois environ 37\,\% des titres retenus et ce que le classement voit dans chaque famille de secteurs. Avec la règle de maintien jusqu'au quinzième rang, le portefeuille de Gordon rapporte 18,95\,\% par an après commissions, contre 16,08\,\% pour l'univers éligible, un écart qui n'est pas significatif. Ces résultats justifient l'usage du classement pour une première sélection. Ils ne démontrent ni la précision des valeurs intrinsèques calculées ni la supériorité de Gordon sur les autres modèles de valorisation.

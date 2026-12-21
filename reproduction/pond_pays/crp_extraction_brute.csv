@@ -1,0 +1,461 @@
+fichier,edition,sert_des_fin,pays,erp_mature,source,notation,crp,methode
+ctryprem13.xls,2014-01,2014-01-31,bj,0.05,notation,B2,0.0825,Damodaran - notation
+ctryprem13.xls,2014-01,2014-01-31,bf,0.05,notation,B2,0.0825,Damodaran - notation
+ctryprem13.xls,2014-01,2014-01-31,cm,0.05,notation,B2,0.0825,Damodaran - notation
+ctryprem13.xls,2014-01,2014-01-31,cv,0.05,notation,B2,0.0825,Damodaran - notation
+ctryprem13.xls,2014-01,2014-01-31,cd,0.05,notation,B3,0.0975,Damodaran - notation
+ctryprem13.xls,2014-01,2014-01-31,ga,0.05,notation,Ba3,0.0539999999999999,Damodaran - notation
+ctryprem13.xls,2014-01,2014-01-31,gh,0.05,notation,B1,0.0675,Damodaran - notation
+ctryprem13.xls,2014-01,2014-01-31,ke,0.05,notation,B1,0.0675,Damodaran - notation
+ctryprem13.xls,2014-01,2014-01-31,mz,0.05,notation,B1,0.0675,Damodaran - notation
+ctryprem13.xls,2014-01,2014-01-31,ng,0.05,notation,Ba3,0.0539999999999999,Damodaran - notation
+ctryprem13.xls,2014-01,2014-01-31,rw,0.05,notation,B2,0.0825,Damodaran - notation
+ctryprem13.xls,2014-01,2014-01-31,sn,0.05,notation,B1,0.0675,Damodaran - notation
+ctryprem13.xls,2014-01,2014-01-31,ug,0.05,notation,B1,0.0675,Damodaran - notation
+ctryprem13.xls,2014-01,2014-01-31,zm,0.05,notation,B1,0.0675,Damodaran - notation
+ctryprem14.xls,2015-01,2015-01-31,bf,0.0575,notation,B3,0.0975,Damodaran - notation
+ctryprem14.xls,2015-01,2015-01-31,cm,0.0575,notation,B2,0.0825,Damodaran - notation
+ctryprem14.xls,2015-01,2015-01-31,cv,0.0575,notation,B2,0.0825,Damodaran - notation
+ctryprem14.xls,2015-01,2015-01-31,cd,0.0575,notation,B3,0.0975,Damodaran - notation
+ctryprem14.xls,2015-01,2015-01-31,cg,0.0575,notation,Ba3,0.0539999999999999,Damodaran - notation
+ctryprem14.xls,2015-01,2015-01-31,ci,0.0575,notation,B1,0.0675,Damodaran - notation
+ctryprem14.xls,2015-01,2015-01-31,ga,0.0575,notation,Ba3,0.0539999999999999,Damodaran - notation
+ctryprem14.xls,2015-01,2015-01-31,gh,0.0575,notation,B2,0.0825,Damodaran - notation
+ctryprem14.xls,2015-01,2015-01-31,ke,0.0575,notation,B1,0.0675,Damodaran - notation
+ctryprem14.xls,2015-01,2015-01-31,mz,0.0575,notation,B1,0.0675,Damodaran - notation
+ctryprem14.xls,2015-01,2015-01-31,ng,0.0575,notation,Ba3,0.0539999999999999,Damodaran - notation
+ctryprem14.xls,2015-01,2015-01-31,rw,0.0575,notation,B2,0.0825,Damodaran - notation
+ctryprem14.xls,2015-01,2015-01-31,sn,0.0575,notation,B1,0.0675,Damodaran - notation
+ctryprem14.xls,2015-01,2015-01-31,ug,0.0575,notation,B1,0.0675,Damodaran - notation
+ctryprem14.xls,2015-01,2015-01-31,zm,0.0575,notation,B1,0.0675,Damodaran - notation
+ctryprem14.xls,2015-01,2015-01-31,ne,0.0575,PRS,,0.0825,propre - ERP de groupe PRS Damodaran moins ERP mature
+ctryprem14.xls,2015-01,2015-01-31,tg,0.0575,PRS,,0.0825,propre - ERP de groupe PRS Damodaran moins ERP mature
+ctryprem14.xls,2015-01,2015-01-31,sl,0.0575,PRS,,0.056,propre - ERP de groupe PRS Damodaran moins ERP mature
+ctryprem14.xls,2015-01,2015-01-31,gw,0.0575,PRS,,0.0607499999999999,propre - ERP de groupe PRS Damodaran moins ERP mature
+ctryprem15.xls,2016-07,2016-07-31,bf,0.0625,notation,B3,0.10206,Damodaran - notation
+ctryprem15.xls,2016-07,2016-07-31,cm,0.0625,notation,B2,0.08638,Damodaran - notation
+ctryprem15.xls,2016-07,2016-07-31,cv,0.0625,notation,B2,0.08638,Damodaran - notation
+ctryprem15.xls,2016-07,2016-07-31,cd,0.0625,notation,B3,0.10206,Damodaran - notation
+ctryprem15.xls,2016-07,2016-07-31,cg,0.0625,notation,B2,0.08638,Damodaran - notation
+ctryprem15.xls,2016-07,2016-07-31,ci,0.0625,notation,Ba3,0.0565599999999999,Damodaran - notation
+ctryprem15.xls,2016-07,2016-07-31,ga,0.0625,notation,B1,0.0707,Damodaran - notation
+ctryprem15.xls,2016-07,2016-07-31,gh,0.0625,notation,B3,0.10206,Damodaran - notation
+ctryprem15.xls,2016-07,2016-07-31,ke,0.0625,notation,B1,0.0707,Damodaran - notation
+ctryprem15.xls,2016-07,2016-07-31,mz,0.0625,notation,Caa1,0.1177399999999999,Damodaran - notation
+ctryprem15.xls,2016-07,2016-07-31,ng,0.0625,notation,B1,0.0707,Damodaran - notation
+ctryprem15.xls,2016-07,2016-07-31,rw,0.0625,notation,B1,0.0707,Damodaran - notation
+ctryprem15.xls,2016-07,2016-07-31,sn,0.0625,notation,B1,0.0707,Damodaran - notation
+ctryprem15.xls,2016-07,2016-07-31,ug,0.0625,notation,B1,0.0707,Damodaran - notation
+ctryprem15.xls,2016-07,2016-07-31,zm,0.0625,notation,B3,0.10206,Damodaran - notation
+ctryprem15.xls,2016-07,2016-07-31,gm,0.0625,PRS,,0.0747428571428571,Damodaran - ERP final feuille PRS moins ERP mature
+ctryprem15.xls,2016-07,2016-07-31,gn,0.0625,PRS,,0.1375,Damodaran - ERP final feuille PRS moins ERP mature
+ctryprem15.xls,2016-07,2016-07-31,gw,0.0625,PRS,,0.0623333333333333,Damodaran - ERP final feuille PRS moins ERP mature
+ctryprem15.xls,2016-07,2016-07-31,lr,0.0625,PRS,,0.1099,Damodaran - ERP final feuille PRS moins ERP mature
+ctryprem15.xls,2016-07,2016-07-31,mw,0.0625,PRS,,0.1099,Damodaran - ERP final feuille PRS moins ERP mature
+ctryprem15.xls,2016-07,2016-07-31,ml,0.0625,PRS,,0.0764923076923076,Damodaran - ERP final feuille PRS moins ERP mature
+ctryprem15.xls,2016-07,2016-07-31,ne,0.0625,PRS,,0.1099,Damodaran - ERP final feuille PRS moins ERP mature
+ctryprem15.xls,2016-07,2016-07-31,sl,0.0625,PRS,,0.1036199999999999,Damodaran - ERP final feuille PRS moins ERP mature
+ctryprem15.xls,2016-07,2016-07-31,tz,0.0625,PRS,,0.0764923076923076,Damodaran - ERP final feuille PRS moins ERP mature
+ctryprem15.xls,2016-07,2016-07-31,tg,0.0625,PRS,,0.0747428571428571,Damodaran - ERP final feuille PRS moins ERP mature
+ctryprem15.xls,2016-07,2016-07-31,zw,0.0625,PRS,,0.1099,Damodaran - ERP final feuille PRS moins ERP mature
+ctrypremJuly15.xls,2015-07,2015-07-31,bf,0.0581,notation,B3,0.0975,Damodaran - notation
+ctrypremJuly15.xls,2015-07,2015-07-31,cm,0.0581,notation,B2,0.0825,Damodaran - notation
+ctrypremJuly15.xls,2015-07,2015-07-31,cv,0.0581,notation,B2,0.0825,Damodaran - notation
+ctrypremJuly15.xls,2015-07,2015-07-31,cd,0.0581,notation,B3,0.0975,Damodaran - notation
+ctrypremJuly15.xls,2015-07,2015-07-31,cg,0.0581,notation,Ba3,0.0539999999999999,Damodaran - notation
+ctrypremJuly15.xls,2015-07,2015-07-31,ci,0.0581,notation,B1,0.0675,Damodaran - notation
+ctrypremJuly15.xls,2015-07,2015-07-31,ga,0.0581,notation,Ba3,0.0539999999999999,Damodaran - notation
+ctrypremJuly15.xls,2015-07,2015-07-31,gh,0.0581,notation,B3,0.0975,Damodaran - notation
+ctrypremJuly15.xls,2015-07,2015-07-31,ke,0.0581,notation,B1,0.0675,Damodaran - notation
+ctrypremJuly15.xls,2015-07,2015-07-31,mz,0.0581,notation,B1,0.0675,Damodaran - notation
+ctrypremJuly15.xls,2015-07,2015-07-31,ng,0.0581,notation,Ba3,0.0539999999999999,Damodaran - notation
+ctrypremJuly15.xls,2015-07,2015-07-31,rw,0.0581,notation,B2,0.0825,Damodaran - notation
+ctrypremJuly15.xls,2015-07,2015-07-31,sn,0.0581,notation,B1,0.0675,Damodaran - notation
+ctrypremJuly15.xls,2015-07,2015-07-31,ug,0.0581,notation,B1,0.0675,Damodaran - notation
+ctrypremJuly15.xls,2015-07,2015-07-31,zm,0.0581,notation,B1,0.0675,Damodaran - notation
+ctrypremJuly15.xls,2015-07,2015-07-31,gm,0.0581,PRS,,0.07375,Damodaran - ERP final feuille PRS moins ERP mature
+ctrypremJuly15.xls,2015-07,2015-07-31,gn,0.0581,PRS,,0.0914,Damodaran - ERP final feuille PRS moins ERP mature
+ctrypremJuly15.xls,2015-07,2015-07-31,gw,0.0581,PRS,,0.0788,Damodaran - ERP final feuille PRS moins ERP mature
+ctrypremJuly15.xls,2015-07,2015-07-31,lr,0.0581,PRS,,0.1669,Damodaran - ERP final feuille PRS moins ERP mature
+ctrypremJuly15.xls,2015-07,2015-07-31,mw,0.0581,PRS,,0.08275,Damodaran - ERP final feuille PRS moins ERP mature
+ctrypremJuly15.xls,2015-07,2015-07-31,ml,0.0581,PRS,,0.0788,Damodaran - ERP final feuille PRS moins ERP mature
+ctrypremJuly15.xls,2015-07,2015-07-31,ne,0.0581,PRS,,0.0914,Damodaran - ERP final feuille PRS moins ERP mature
+ctrypremJuly15.xls,2015-07,2015-07-31,sl,0.0581,PRS,,0.0788,Damodaran - ERP final feuille PRS moins ERP mature
+ctrypremJuly15.xls,2015-07,2015-07-31,tz,0.0581,PRS,,0.08275,Damodaran - ERP final feuille PRS moins ERP mature
+ctrypremJuly15.xls,2015-07,2015-07-31,tg,0.0581,PRS,,0.07375,Damodaran - ERP final feuille PRS moins ERP mature
+ctrypremJuly15.xls,2015-07,2015-07-31,zw,0.0581,PRS,,0.0914,Damodaran - ERP final feuille PRS moins ERP mature
+ctryprem16.xls,2017-01,2017-01-31,bf,0.0569,notation,B3,0.09246009595142,Damodaran - notation
+ctryprem16.xls,2017-01,2017-01-31,cm,0.0569,notation,B2,0.0782256012903831,Damodaran - notation
+ctryprem16.xls,2017-01,2017-01-31,cv,0.0569,notation,B2,0.0782256012903831,Damodaran - notation
+ctryprem16.xls,2017-01,2017-01-31,cd,0.0569,notation,B3,0.09246009595142,Damodaran - notation
+ctryprem16.xls,2017-01,2017-01-31,cg,0.0569,notation,B3,0.09246009595142,Damodaran - notation
+ctryprem16.xls,2017-01,2017-01-31,ci,0.0569,notation,Ba3,0.0511672375653489,Damodaran - notation
+ctryprem16.xls,2017-01,2017-01-31,ga,0.0569,notation,B1,0.0639911066293461,Damodaran - notation
+ctryprem16.xls,2017-01,2017-01-31,gh,0.0569,notation,B3,0.09246009595142,Damodaran - notation
+ctryprem16.xls,2017-01,2017-01-31,ke,0.0569,notation,B1,0.0639911066293461,Damodaran - notation
+ctryprem16.xls,2017-01,2017-01-31,mz,0.0569,notation,Caa3,0.1420884692290893,Damodaran - notation
+ctryprem16.xls,2017-01,2017-01-31,ng,0.0569,notation,B1,0.0639911066293461,Damodaran - notation
+ctryprem16.xls,2017-01,2017-01-31,rw,0.0569,notation,B2,0.0782256012903831,Damodaran - notation
+ctryprem16.xls,2017-01,2017-01-31,sn,0.0569,notation,B1,0.0639911066293461,Damodaran - notation
+ctryprem16.xls,2017-01,2017-01-31,ug,0.0569,notation,B2,0.0782256012903831,Damodaran - notation
+ctryprem16.xls,2017-01,2017-01-31,zm,0.0569,notation,B3,0.09246009595142,Damodaran - notation
+ctryprem16.xls,2017-01,2017-01-31,gm,0.0569,PRS,,0.0749999999999999,Damodaran - ERP final feuille PRS moins ERP mature
+ctryprem16.xls,2017-01,2017-01-31,gn,0.0569,PRS,,0.125,Damodaran - ERP final feuille PRS moins ERP mature
+ctryprem16.xls,2017-01,2017-01-31,gw,0.0569,PRS,,0.0625,Damodaran - ERP final feuille PRS moins ERP mature
+ctryprem16.xls,2017-01,2017-01-31,lr,0.0569,PRS,,0.125,Damodaran - ERP final feuille PRS moins ERP mature
+ctryprem16.xls,2017-01,2017-01-31,mw,0.0569,PRS,,0.1049999999999999,Damodaran - ERP final feuille PRS moins ERP mature
+ctryprem16.xls,2017-01,2017-01-31,ml,0.0569,PRS,,0.07,Damodaran - ERP final feuille PRS moins ERP mature
+ctryprem16.xls,2017-01,2017-01-31,ne,0.0569,PRS,,0.125,Damodaran - ERP final feuille PRS moins ERP mature
+ctryprem16.xls,2017-01,2017-01-31,sl,0.0569,PRS,,0.1049999999999999,Damodaran - ERP final feuille PRS moins ERP mature
+ctryprem16.xls,2017-01,2017-01-31,tz,0.0569,PRS,,0.0625,Damodaran - ERP final feuille PRS moins ERP mature
+ctryprem16.xls,2017-01,2017-01-31,tg,0.0569,PRS,,0.0749999999999999,Damodaran - ERP final feuille PRS moins ERP mature
+ctryprem16.xls,2017-01,2017-01-31,zw,0.0569,PRS,,0.125,Damodaran - ERP final feuille PRS moins ERP mature
+ctryprem17.xls,2018-01,2018-01-31,bf,0.0508,notation,B2,0.0634416437394602,Damodaran - notation
+ctryprem17.xls,2018-01,2018-01-31,cm,0.0508,notation,B2,0.0634416437394602,Damodaran - notation
+ctryprem17.xls,2018-01,2018-01-31,cv,0.0508,notation,B2,0.0634416437394602,Damodaran - notation
+ctryprem17.xls,2018-01,2018-01-31,cd,0.0508,notation,B3,0.0749859428461488,Damodaran - notation
+ctryprem17.xls,2018-01,2018-01-31,cg,0.0508,notation,Caa2,0.1037946892655431,Damodaran - notation
+ctryprem17.xls,2018-01,2018-01-31,ci,0.0508,notation,Ba3,0.0414970751672862,Damodaran - notation
+ctryprem17.xls,2018-01,2018-01-31,ga,0.0508,notation,B3,0.0749859428461488,Damodaran - notation
+ctryprem17.xls,2018-01,2018-01-31,gh,0.0508,notation,B3,0.0749859428461488,Damodaran - notation
+ctryprem17.xls,2018-01,2018-01-31,ke,0.0508,notation,B1,0.0518973446327715,Damodaran - notation
+ctryprem17.xls,2018-01,2018-01-31,mz,0.0508,notation,Caa3,0.1152349856775769,Damodaran - notation
+ctryprem17.xls,2018-01,2018-01-31,ng,0.0508,notation,B2,0.0634416437394602,Damodaran - notation
+ctryprem17.xls,2018-01,2018-01-31,rw,0.0508,notation,B2,0.0634416437394602,Damodaran - notation
+ctryprem17.xls,2018-01,2018-01-31,sn,0.0508,notation,Ba3,0.0414970751672862,Damodaran - notation
+ctryprem17.xls,2018-01,2018-01-31,ug,0.0508,notation,B2,0.0634416437394602,Damodaran - notation
+ctryprem17.xls,2018-01,2018-01-31,zm,0.0508,notation,B3,0.0749859428461488,Damodaran - notation
+ctryprem17.xls,2018-01,2018-01-31,gm,0.0508,PRS,,0.103775138113432,Damodaran - ERP final feuille PRS moins ERP mature
+ctryprem17.xls,2018-01,2018-01-31,gn,0.0508,PRS,,0.103775138113432,Damodaran - ERP final feuille PRS moins ERP mature
+ctryprem17.xls,2018-01,2018-01-31,gw,0.0508,PRS,,0.0749924345846794,Damodaran - ERP final feuille PRS moins ERP mature
+ctryprem17.xls,2018-01,2018-01-31,lr,0.0508,PRS,,0.1382918958608032,Damodaran - ERP final feuille PRS moins ERP mature
+ctryprem17.xls,2018-01,2018-01-31,mw,0.0508,PRS,,0.0864605430219168,Damodaran - ERP final feuille PRS moins ERP mature
+ctryprem17.xls,2018-01,2018-01-31,ml,0.0508,PRS,,0.0864605430219168,Damodaran - ERP final feuille PRS moins ERP mature
+ctryprem17.xls,2018-01,2018-01-31,ne,0.0508,PRS,,0.1382918958608032,Damodaran - ERP final feuille PRS moins ERP mature
+ctryprem17.xls,2018-01,2018-01-31,sl,0.0508,PRS,,0.1382918958608032,Damodaran - ERP final feuille PRS moins ERP mature
+ctryprem17.xls,2018-01,2018-01-31,tz,0.0508,PRS,,0.0749924345846794,Damodaran - ERP final feuille PRS moins ERP mature
+ctryprem17.xls,2018-01,2018-01-31,tg,0.0508,PRS,,0.0864605430219168,Damodaran - ERP final feuille PRS moins ERP mature
+ctryprem17.xls,2018-01,2018-01-31,zw,0.0508,PRS,,0.103775138113432,Damodaran - ERP final feuille PRS moins ERP mature
+ctryprem18.xls,2019-01,2019-01-31,bj,0.0596,notation,B1,0.0624825841038317,Damodaran - notation
+ctryprem18.xls,2019-01,2019-01-31,bf,0.0596,notation,B2,0.0763815156379505,Damodaran - notation
+ctryprem18.xls,2019-01,2019-01-31,cm,0.0596,notation,B2,0.0763815156379505,Damodaran - notation
+ctryprem18.xls,2019-01,2019-01-31,cv,0.0596,notation,B2,0.0763815156379505,Damodaran - notation
+ctryprem18.xls,2019-01,2019-01-31,cd,0.0596,notation,B3,0.0902804471720694,Damodaran - notation
+ctryprem18.xls,2019-01,2019-01-31,cg,0.0596,notation,Caa2,0.1249651682076634,Damodaran - notation
+ctryprem18.xls,2019-01,2019-01-31,ci,0.0596,notation,Ba3,0.049961024163184,Damodaran - notation
+ctryprem18.xls,2019-01,2019-01-31,ga,0.0596,notation,Caa1,0.1040541631067818,Damodaran - notation
+ctryprem18.xls,2019-01,2019-01-31,gh,0.0596,notation,B3,0.0902804471720694,Damodaran - notation
+ctryprem18.xls,2019-01,2019-01-31,ke,0.0596,notation,B2,0.0763815156379505,Damodaran - notation
+ctryprem18.xls,2019-01,2019-01-31,mz,0.0596,notation,Caa3,0.1387388841423758,Damodaran - notation
+ctryprem18.xls,2019-01,2019-01-31,ng,0.0596,notation,B2,0.0763815156379505,Damodaran - notation
+ctryprem18.xls,2019-01,2019-01-31,rw,0.0596,notation,B2,0.0763815156379505,Damodaran - notation
+ctryprem18.xls,2019-01,2019-01-31,sn,0.0596,notation,Ba3,0.049961024163184,Damodaran - notation
+ctryprem18.xls,2019-01,2019-01-31,tz,0.0596,notation,B1,0.0624825841038317,Damodaran - notation
+ctryprem18.xls,2019-01,2019-01-31,ug,0.0596,notation,B2,0.0763815156379505,Damodaran - notation
+ctryprem18.xls,2019-01,2019-01-31,zm,0.0596,notation,Caa1,0.1040541631067818,Damodaran - notation
+ctryprem18.xls,2019-01,2019-01-31,gm,0.0596,PRS,,0.0902804471720694,Damodaran - ERP final feuille PRS moins ERP mature
+ctryprem18.xls,2019-01,2019-01-31,gn,0.0596,PRS,,0.1665367472106135,Damodaran - ERP final feuille PRS moins ERP mature
+ctryprem18.xls,2019-01,2019-01-31,gw,0.0596,PRS,,0.1040541631067818,Damodaran - ERP final feuille PRS moins ERP mature
+ctryprem18.xls,2019-01,2019-01-31,lr,0.0596,PRS,,0.1665367472106135,Damodaran - ERP final feuille PRS moins ERP mature
+ctryprem18.xls,2019-01,2019-01-31,mw,0.0596,PRS,,0.1040541631067818,Damodaran - ERP final feuille PRS moins ERP mature
+ctryprem18.xls,2019-01,2019-01-31,ml,0.0596,PRS,,0.1040541631067818,Damodaran - ERP final feuille PRS moins ERP mature
+ctryprem18.xls,2019-01,2019-01-31,ne,0.0596,PRS,,0.1665367472106135,Damodaran - ERP final feuille PRS moins ERP mature
+ctryprem18.xls,2019-01,2019-01-31,sl,0.0596,PRS,,0.1665367472106135,Damodaran - ERP final feuille PRS moins ERP mature
+ctryprem18.xls,2019-01,2019-01-31,tg,0.0596,PRS,,0.1040541631067818,Damodaran - ERP final feuille PRS moins ERP mature
+ctryprem18.xls,2019-01,2019-01-31,zw,0.0596,PRS,,0.1249651682076634,Damodaran - ERP final feuille PRS moins ERP mature
+ctrypremJuly18.xlsx,2018-07,2018-07-31,bf,0.0537,notation,B2,0.0777505690008842,Damodaran - notation
+ctrypremJuly18.xlsx,2018-07,2018-07-31,cm,0.0537,notation,B2,0.0777505690008842,Damodaran - notation
+ctrypremJuly18.xlsx,2018-07,2018-07-31,cv,0.0537,notation,B2,0.0777505690008842,Damodaran - notation
+ctrypremJuly18.xlsx,2018-07,2018-07-31,cd,0.0537,notation,B3,0.0918986233600615,Damodaran - notation
+ctrypremJuly18.xlsx,2018-07,2018-07-31,cg,0.0537,notation,Caa2,0.1272050292834139,Damodaran - notation
+ctrypremJuly18.xlsx,2018-07,2018-07-31,ci,0.0537,notation,Ba3,0.0508565197235292,Damodaran - notation
+ctrypremJuly18.xlsx,2018-07,2018-07-31,ga,0.0537,notation,Caa1,0.105919217770057,Damodaran - notation
+ctrypremJuly18.xlsx,2018-07,2018-07-31,gh,0.0537,notation,B3,0.0918986233600615,Damodaran - notation
+ctrypremJuly18.xlsx,2018-07,2018-07-31,ke,0.0537,notation,B2,0.0777505690008842,Damodaran - notation
+ctrypremJuly18.xlsx,2018-07,2018-07-31,mz,0.0537,notation,Caa3,0.1412256236934094,Damodaran - notation
+ctrypremJuly18.xlsx,2018-07,2018-07-31,ng,0.0537,notation,B2,0.0777505690008842,Damodaran - notation
+ctrypremJuly18.xlsx,2018-07,2018-07-31,rw,0.0537,notation,B2,0.0777505690008842,Damodaran - notation
+ctrypremJuly18.xlsx,2018-07,2018-07-31,sn,0.0537,notation,Ba3,0.0508565197235292,Damodaran - notation
+ctrypremJuly18.xlsx,2018-07,2018-07-31,tz,0.0537,notation,B1,0.0636025146417069,Damodaran - notation
+ctrypremJuly18.xlsx,2018-07,2018-07-31,ug,0.0537,notation,B2,0.0777505690008842,Damodaran - notation
+ctrypremJuly18.xlsx,2018-07,2018-07-31,zm,0.0537,notation,B3,0.0918986233600615,Damodaran - notation
+ctrypremJuly18.xlsx,2018-07,2018-07-31,gm,0.0537,PRS,,0.105919217770057,Damodaran - ERP final feuille PRS moins ERP mature
+ctrypremJuly18.xlsx,2018-07,2018-07-31,gn,0.0537,PRS,,0.1412256236934094,Damodaran - ERP final feuille PRS moins ERP mature
+ctrypremJuly18.xlsx,2018-07,2018-07-31,gw,0.0537,PRS,,0.0777505690008842,Damodaran - ERP final feuille PRS moins ERP mature
+ctrypremJuly18.xlsx,2018-07,2018-07-31,lr,0.0537,PRS,,0.1412256236934094,Damodaran - ERP final feuille PRS moins ERP mature
+ctrypremJuly18.xlsx,2018-07,2018-07-31,mw,0.0537,PRS,,0.105919217770057,Damodaran - ERP final feuille PRS moins ERP mature
+ctrypremJuly18.xlsx,2018-07,2018-07-31,ml,0.0537,PRS,,0.105919217770057,Damodaran - ERP final feuille PRS moins ERP mature
+ctrypremJuly18.xlsx,2018-07,2018-07-31,ne,0.0537,PRS,,0.169521732411764,Damodaran - ERP final feuille PRS moins ERP mature
+ctrypremJuly18.xlsx,2018-07,2018-07-31,sl,0.0537,PRS,,0.169521732411764,Damodaran - ERP final feuille PRS moins ERP mature
+ctrypremJuly18.xlsx,2018-07,2018-07-31,tg,0.0537,PRS,,0.105919217770057,Damodaran - ERP final feuille PRS moins ERP mature
+ctrypremJuly18.xlsx,2018-07,2018-07-31,zw,0.0537,PRS,,0.105919217770057,Damodaran - ERP final feuille PRS moins ERP mature
+ctryprem19.xls,2020-01,2020-01-31,bj,0.052,notation,B2,0.0542742968871081,Damodaran - notation
+ctryprem19.xls,2020-01,2020-01-31,bf,0.052,notation,B2,0.0542742968871081,Damodaran - notation
+ctryprem19.xls,2020-01,2020-01-31,cm,0.052,notation,B2,0.0542742968871081,Damodaran - notation
+ctryprem19.xls,2020-01,2020-01-31,cv,0.052,notation,B2,0.0542742968871081,Damodaran - notation
+ctryprem19.xls,2020-01,2020-01-31,cd,0.052,notation,Caa1,0.0739376077265359,Damodaran - notation
+ctryprem19.xls,2020-01,2020-01-31,cg,0.052,notation,Caa2,0.0887963086775967,Damodaran - notation
+ctryprem19.xls,2020-01,2020-01-31,ci,0.052,notation,Ba3,0.0355007286196002,Damodaran - notation
+ctryprem19.xls,2020-01,2020-01-31,ga,0.052,notation,Caa1,0.0739376077265359,Damodaran - notation
+ctryprem19.xls,2020-01,2020-01-31,gh,0.052,notation,B3,0.064150439435418,Damodaran - notation
+ctryprem19.xls,2020-01,2020-01-31,ke,0.052,notation,B2,0.0542742968871081,Damodaran - notation
+ctryprem19.xls,2020-01,2020-01-31,ml,0.052,notation,B3,0.064150439435418,Damodaran - notation
+ctryprem19.xls,2020-01,2020-01-31,mz,0.052,notation,Caa2,0.0887963086775967,Damodaran - notation
+ctryprem19.xls,2020-01,2020-01-31,ne,0.052,notation,B3,0.064150439435418,Damodaran - notation
+ctryprem19.xls,2020-01,2020-01-31,ng,0.052,notation,B2,0.0542742968871081,Damodaran - notation
+ctryprem19.xls,2020-01,2020-01-31,rw,0.052,notation,B2,0.0542742968871081,Damodaran - notation
+ctryprem19.xls,2020-01,2020-01-31,sn,0.052,notation,Ba3,0.0355007286196002,Damodaran - notation
+ctryprem19.xls,2020-01,2020-01-31,tz,0.052,notation,B1,0.0443981543387983,Damodaran - notation
+ctryprem19.xls,2020-01,2020-01-31,tg,0.052,notation,B3,0.064150439435418,Damodaran - notation
+ctryprem19.xls,2020-01,2020-01-31,ug,0.052,notation,B2,0.0542742968871081,Damodaran - notation
+ctryprem19.xls,2020-01,2020-01-31,zm,0.052,notation,Caa2,0.0887963086775967,Damodaran - notation
+ctryprem19.xls,2020-01,2020-01-31,gm,0.052,PRS,,0.064150439435418,Damodaran - ERP final feuille PRS moins ERP mature
+ctryprem19.xls,2020-01,2020-01-31,gn,0.052,PRS,,0.0985834769687145,Damodaran - ERP final feuille PRS moins ERP mature
+ctryprem19.xls,2020-01,2020-01-31,gw,0.052,PRS,,0.064150439435418,Damodaran - ERP final feuille PRS moins ERP mature
+ctryprem19.xls,2020-01,2020-01-31,lr,0.052,PRS,,0.1651414938301547,Damodaran - ERP final feuille PRS moins ERP mature
+ctryprem19.xls,2020-01,2020-01-31,mw,0.052,PRS,,0.064150439435418,Damodaran - ERP final feuille PRS moins ERP mature
+ctryprem19.xls,2020-01,2020-01-31,sl,0.052,PRS,,0.0985834769687145,Damodaran - ERP final feuille PRS moins ERP mature
+ctryprem19.xls,2020-01,2020-01-31,zw,0.052,PRS,,0.1183357620653342,Damodaran - ERP final feuille PRS moins ERP mature
+ctrypremJuly19.xlsx,2019-07,2019-07-31,bj,0.0567,notation,B2,0.062047668895279975,Damodaran - notation
+ctrypremJuly19.xlsx,2019-07,2019-07-31,bf,0.0567,notation,B2,0.062047668895279975,Damodaran - notation
+ctrypremJuly19.xlsx,2019-07,2019-07-31,cm,0.0567,notation,B2,0.062047668895279975,Damodaran - notation
+ctrypremJuly19.xlsx,2019-07,2019-07-31,cv,0.0567,notation,B2,0.062047668895279975,Damodaran - notation
+ctrypremJuly19.xlsx,2019-07,2019-07-31,cd,0.0567,notation,Caa1,0.08452723418356994,Damodaran - notation
+ctrypremJuly19.xlsx,2019-07,2019-07-31,cg,0.0567,notation,Caa2,0.10151405501227775,Damodaran - notation
+ctrypremJuly19.xlsx,2019-07,2019-07-31,ci,0.0567,notation,Ba3,0.040585278506912646,Damodaran - notation
+ctrypremJuly19.xlsx,2019-07,2019-07-31,ga,0.0567,notation,Caa1,0.08452723418356994,Damodaran - notation
+ctrypremJuly19.xlsx,2019-07,2019-07-31,gh,0.0567,notation,B3,0.07333831028442109,Damodaran - notation
+ctrypremJuly19.xlsx,2019-07,2019-07-31,ke,0.0567,notation,B2,0.062047668895279975,Damodaran - notation
+ctrypremJuly19.xlsx,2019-07,2019-07-31,ml,0.0567,notation,B3,0.07333831028442109,Damodaran - notation
+ctrypremJuly19.xlsx,2019-07,2019-07-31,mz,0.0567,notation,Caa3,0.11270297891142658,Damodaran - notation
+ctrypremJuly19.xlsx,2019-07,2019-07-31,ng,0.0567,notation,B2,0.062047668895279975,Damodaran - notation
+ctrypremJuly19.xlsx,2019-07,2019-07-31,rw,0.0567,notation,B2,0.062047668895279975,Damodaran - notation
+ctrypremJuly19.xlsx,2019-07,2019-07-31,sn,0.0567,notation,Ba3,0.040585278506912646,Damodaran - notation
+ctrypremJuly19.xlsx,2019-07,2019-07-31,tz,0.0567,notation,B1,0.05075702750613888,Damodaran - notation
+ctrypremJuly19.xlsx,2019-07,2019-07-31,tg,0.0567,notation,B3,0.07333831028442109,Damodaran - notation
+ctrypremJuly19.xlsx,2019-07,2019-07-31,ug,0.0567,notation,B2,0.062047668895279975,Damodaran - notation
+ctrypremJuly19.xlsx,2019-07,2019-07-31,zm,0.0567,notation,Caa2,0.10151405501227775,Damodaran - notation
+ctrypremJuly19.xlsx,2019-07,2019-07-31,gm,0.0567,PRS,,0.062047668895279975,Damodaran - ERP final feuille PRS moins ERP mature
+ctrypremJuly19.xlsx,2019-07,2019-07-31,gn,0.0567,PRS,,0.10151405501227775,Damodaran - ERP final feuille PRS moins ERP mature
+ctrypremJuly19.xlsx,2019-07,2019-07-31,gw,0.0567,PRS,,0.07333831028442109,Damodaran - ERP final feuille PRS moins ERP mature
+ctrypremJuly19.xlsx,2019-07,2019-07-31,lr,0.0567,PRS,,0.1352842616897088,Damodaran - ERP final feuille PRS moins ERP mature
+ctrypremJuly19.xlsx,2019-07,2019-07-31,mw,0.0567,PRS,,0.08452723418356994,Damodaran - ERP final feuille PRS moins ERP mature
+ctrypremJuly19.xlsx,2019-07,2019-07-31,ne,0.0567,PRS,,0.1352842616897088,Damodaran - ERP final feuille PRS moins ERP mature
+ctrypremJuly19.xlsx,2019-07,2019-07-31,sl,0.0567,PRS,,0.10151405501227775,Damodaran - ERP final feuille PRS moins ERP mature
+ctrypremJuly19.xlsx,2019-07,2019-07-31,zw,0.0567,PRS,,0.1352842616897088,Damodaran - ERP final feuille PRS moins ERP mature
+ctryprem20.xls,2021-01,2021-01-31,bj,0.0472,notation,B2,0.0532973954269199,Damodaran - notation
+ctryprem20.xls,2021-01,2021-01-31,bf,0.0472,notation,B2,0.0532973954269199,Damodaran - notation
+ctryprem20.xls,2021-01,2021-01-31,cm,0.0472,notation,B2,0.0532973954269199,Damodaran - notation
+ctryprem20.xls,2021-01,2021-01-31,cv,0.0472,notation,B2,0.0532973954269199,Damodaran - notation
+ctryprem20.xls,2021-01,2021-01-31,cd,0.0472,notation,Caa1,0.0726067796717549,Damodaran - notation
+ctryprem20.xls,2021-01,2021-01-31,cg,0.0472,notation,Caa2,0.0871980338296165,Damodaran - notation
+ctryprem20.xls,2021-01,2021-01-31,ci,0.0472,notation,Ba3,0.0348617389759689,Damodaran - notation
+ctryprem20.xls,2021-01,2021-01-31,ga,0.0472,notation,Caa1,0.0726067796717549,Damodaran - notation
+ctryprem20.xls,2021-01,2021-01-31,gh,0.0472,notation,B3,0.0629957739390316,Damodaran - notation
+ctryprem20.xls,2021-01,2021-01-31,ke,0.0472,notation,B2,0.0532973954269199,Damodaran - notation
+ctryprem20.xls,2021-01,2021-01-31,ml,0.0472,notation,Caa1,0.0726067796717549,Damodaran - notation
+ctryprem20.xls,2021-01,2021-01-31,mz,0.0472,notation,Caa2,0.0871980338296165,Damodaran - notation
+ctryprem20.xls,2021-01,2021-01-31,ne,0.0472,notation,B3,0.0629957739390316,Damodaran - notation
+ctryprem20.xls,2021-01,2021-01-31,ng,0.0472,notation,B2,0.0532973954269199,Damodaran - notation
+ctryprem20.xls,2021-01,2021-01-31,rw,0.0472,notation,B2,0.0532973954269199,Damodaran - notation
+ctryprem20.xls,2021-01,2021-01-31,sn,0.0472,notation,Ba3,0.0348617389759689,Damodaran - notation
+ctryprem20.xls,2021-01,2021-01-31,tz,0.0472,notation,B2,0.0532973954269199,Damodaran - notation
+ctryprem20.xls,2021-01,2021-01-31,tg,0.0472,notation,B3,0.0629957739390316,Damodaran - notation
+ctryprem20.xls,2021-01,2021-01-31,ug,0.0472,notation,B2,0.0532973954269199,Damodaran - notation
+ctryprem20.xls,2021-01,2021-01-31,zm,0.0472,notation,Ca,0.1162057965865631,Damodaran - notation
+ctryprem20.xls,2021-01,2021-01-31,gm,0.0472,PRS,,0.0629957739390316,Damodaran - ERP final feuille PRS moins ERP mature
+ctryprem20.xls,2021-01,2021-01-31,gn,0.0472,PRS,,0.1162057965865631,Damodaran - ERP final feuille PRS moins ERP mature
+ctryprem20.xls,2021-01,2021-01-31,gw,0.0472,PRS,,0.0726067796717549,Damodaran - ERP final feuille PRS moins ERP mature
+ctryprem20.xls,2021-01,2021-01-31,lr,0.0472,PRS,,0.1162057965865631,Damodaran - ERP final feuille PRS moins ERP mature
+ctryprem20.xls,2021-01,2021-01-31,mw,0.0472,PRS,,0.0871980338296166,Damodaran - ERP final feuille PRS moins ERP mature
+ctryprem20.xls,2021-01,2021-01-31,sl,0.0472,PRS,,0.0871980338296166,Damodaran - ERP final feuille PRS moins ERP mature
+ctryprem20.xls,2021-01,2021-01-31,zw,0.0472,PRS,,0.1162057965865631,Damodaran - ERP final feuille PRS moins ERP mature
+ctryprem21.xlsx,2022-01,2022-01-31,bj,0.0424,notation,B1,0.0445189765970471,Damodaran - notation
+ctryprem21.xlsx,2022-01,2022-01-31,bf,0.0424,notation,B2,0.054421995439276,Damodaran - notation
+ctryprem21.xlsx,2022-01,2022-01-31,cm,0.0424,notation,B2,0.054421995439276,Damodaran - notation
+ctryprem21.xlsx,2022-01,2022-01-31,cv,0.0424,notation,B3,0.0643250142815049,Damodaran - notation
+ctryprem21.xlsx,2022-01,2022-01-31,cd,0.0424,notation,Caa1,0.0741388167377679,Damodaran - notation
+ctryprem21.xlsx,2022-01,2022-01-31,cg,0.0424,notation,Caa2,0.0890379531940943,Damodaran - notation
+ctryprem21.xlsx,2022-01,2022-01-31,ci,0.0424,notation,Ba3,0.0355973380004445,Damodaran - notation
+ctryprem21.xlsx,2022-01,2022-01-31,ga,0.0424,notation,Caa1,0.0741388167377679,Damodaran - notation
+ctryprem21.xlsx,2022-01,2022-01-31,gh,0.0424,notation,B3,0.0643250142815049,Damodaran - notation
+ctryprem21.xlsx,2022-01,2022-01-31,ke,0.0424,notation,B2,0.054421995439276,Damodaran - notation
+ctryprem21.xlsx,2022-01,2022-01-31,ml,0.0424,notation,Caa1,0.0741388167377679,Damodaran - notation
+ctryprem21.xlsx,2022-01,2022-01-31,mz,0.0424,notation,Caa2,0.0890379531940943,Damodaran - notation
+ctryprem21.xlsx,2022-01,2022-01-31,ne,0.0424,notation,B3,0.0643250142815049,Damodaran - notation
+ctryprem21.xlsx,2022-01,2022-01-31,ng,0.0424,notation,B2,0.054421995439276,Damodaran - notation
+ctryprem21.xlsx,2022-01,2022-01-31,rw,0.0424,notation,B2,0.054421995439276,Damodaran - notation
+ctryprem21.xlsx,2022-01,2022-01-31,sn,0.0424,notation,Ba3,0.0355973380004445,Damodaran - notation
+ctryprem21.xlsx,2022-01,2022-01-31,tz,0.0424,notation,B2,0.054421995439276,Damodaran - notation
+ctryprem21.xlsx,2022-01,2022-01-31,tg,0.0424,notation,B3,0.0643250142815049,Damodaran - notation
+ctryprem21.xlsx,2022-01,2022-01-31,ug,0.0424,notation,B2,0.054421995439276,Damodaran - notation
+ctryprem21.xlsx,2022-01,2022-01-31,zm,0.0424,notation,Ca,0.118657793334815,Damodaran - notation
+ctryprem21.xlsx,2022-01,2022-01-31,gm,0.0424,PRS,,0.054421995439276,Damodaran - ERP final feuille PRS moins ERP mature
+ctryprem21.xlsx,2022-01,2022-01-31,gn,0.0424,PRS,,0.0890379531940943,Damodaran - ERP final feuille PRS moins ERP mature
+ctryprem21.xlsx,2022-01,2022-01-31,gw,0.0424,PRS,,0.0643250142815049,Damodaran - ERP final feuille PRS moins ERP mature
+ctryprem21.xlsx,2022-01,2022-01-31,lr,0.0424,PRS,,0.0890379531940943,Damodaran - ERP final feuille PRS moins ERP mature
+ctryprem21.xlsx,2022-01,2022-01-31,mw,0.0424,PRS,,0.0890379531940943,Damodaran - ERP final feuille PRS moins ERP mature
+ctryprem21.xlsx,2022-01,2022-01-31,sl,0.0424,PRS,,0.0988517556503572,Damodaran - ERP final feuille PRS moins ERP mature
+ctryprem21.xlsx,2022-01,2022-01-31,zw,0.0424,PRS,,0.0741388167377679,Damodaran - ERP final feuille PRS moins ERP mature
+ctryprem22.xlsx,2023-01,2023-01-31,bj,0.0594,notation,B1,0.0776946793289228,Damodaran - notation
+ctryprem22.xlsx,2023-01,2023-01-31,bf,0.0594,notation,Caa1,0.1294235128246809,Damodaran - notation
+ctryprem22.xlsx,2023-01,2023-01-31,cm,0.0594,notation,B2,0.0949376238275089,Damodaran - notation
+ctryprem22.xlsx,2023-01,2023-01-31,cv,0.0594,notation,B3,0.1121805683260949,Damodaran - notation
+ctryprem22.xlsx,2023-01,2023-01-31,cd,0.0594,notation,B3,0.1121805683260949,Damodaran - notation
+ctryprem22.xlsx,2023-01,2023-01-31,cg,0.0594,notation,Caa2,0.1553893586578457,Damodaran - notation
+ctryprem22.xlsx,2023-01,2023-01-31,ci,0.0594,notation,Ba3,0.0620746001949096,Damodaran - notation
+ctryprem22.xlsx,2023-01,2023-01-31,ga,0.0594,notation,Caa1,0.1294235128246809,Damodaran - notation
+ctryprem22.xlsx,2023-01,2023-01-31,gh,0.0594,notation,Ca,0.2071181921536038,Damodaran - notation
+ctryprem22.xlsx,2023-01,2023-01-31,ke,0.0594,notation,B2,0.0949376238275089,Damodaran - notation
+ctryprem22.xlsx,2023-01,2023-01-31,ml,0.0594,notation,Caa2,0.1553893586578457,Damodaran - notation
+ctryprem22.xlsx,2023-01,2023-01-31,mz,0.0594,notation,Caa2,0.1553893586578457,Damodaran - notation
+ctryprem22.xlsx,2023-01,2023-01-31,ne,0.0594,notation,B3,0.1121805683260949,Damodaran - notation
+ctryprem22.xlsx,2023-01,2023-01-31,ng,0.0594,notation,B3,0.1121805683260949,Damodaran - notation
+ctryprem22.xlsx,2023-01,2023-01-31,rw,0.0594,notation,B2,0.0949376238275089,Damodaran - notation
+ctryprem22.xlsx,2023-01,2023-01-31,sn,0.0594,notation,Ba3,0.0620746001949096,Damodaran - notation
+ctryprem22.xlsx,2023-01,2023-01-31,tz,0.0594,notation,B2,0.0949376238275089,Damodaran - notation
+ctryprem22.xlsx,2023-01,2023-01-31,tg,0.0594,notation,B3,0.1121805683260949,Damodaran - notation
+ctryprem22.xlsx,2023-01,2023-01-31,ug,0.0594,notation,B2,0.0949376238275089,Damodaran - notation
+ctryprem22.xlsx,2023-01,2023-01-31,zm,0.0594,notation,Ca,0.2071181921536038,Damodaran - notation
+ctryprem22.xlsx,2023-01,2023-01-31,gm,0.0594,PRS,,0.0949376238275089,Damodaran - ERP final feuille PRS moins ERP mature
+ctryprem22.xlsx,2023-01,2023-01-31,gn,0.0594,PRS,,0.1553893586578457,Damodaran - ERP final feuille PRS moins ERP mature
+ctryprem22.xlsx,2023-01,2023-01-31,gw,0.0594,PRS,,0.1121805683260949,Damodaran - ERP final feuille PRS moins ERP mature
+ctryprem22.xlsx,2023-01,2023-01-31,lr,0.0594,PRS,,0.1553893586578457,Damodaran - ERP final feuille PRS moins ERP mature
+ctryprem22.xlsx,2023-01,2023-01-31,mw,0.0594,PRS,,0.2071181921536038,Damodaran - ERP final feuille PRS moins ERP mature
+ctryprem22.xlsx,2023-01,2023-01-31,sl,0.0594,PRS,,0.2071181921536038,Damodaran - ERP final feuille PRS moins ERP mature
+ctryprem22.xlsx,2023-01,2023-01-31,zw,0.0594,PRS,,0.1294235128246809,Damodaran - ERP final feuille PRS moins ERP mature
+ctryprem23.xlsx,2024-01,2024-01-31,bj,0.046,notation,B1,0.0658347271844282,Damodaran - notation
+ctryprem23.xlsx,2024-01,2024-01-31,bf,0.046,notation,Caa1,0.1096672478946873,Damodaran - notation
+ctryprem23.xlsx,2024-01,2024-01-31,cm,0.046,notation,Caa1,0.1096672478946873,Damodaran - notation
+ctryprem23.xlsx,2024-01,2024-01-31,cv,0.046,notation,B3,0.0950564076579343,Damodaran - notation
+ctryprem23.xlsx,2024-01,2024-01-31,cd,0.046,notation,B3,0.0950564076579343,Damodaran - notation
+ctryprem23.xlsx,2024-01,2024-01-31,cg,0.046,notation,Caa2,0.1316694543688565,Damodaran - notation
+ctryprem23.xlsx,2024-01,2024-01-31,ci,0.046,notation,Ba3,0.0525990248523108,Damodaran - notation
+ctryprem23.xlsx,2024-01,2024-01-31,ga,0.046,notation,Caa1,0.1096672478946873,Damodaran - notation
+ctryprem23.xlsx,2024-01,2024-01-31,gh,0.046,notation,Caa3,0.1462802946056096,Damodaran - notation
+ctryprem23.xlsx,2024-01,2024-01-31,ke,0.046,notation,B3,0.0950564076579343,Damodaran - notation
+ctryprem23.xlsx,2024-01,2024-01-31,ml,0.046,notation,Caa2,0.1316694543688565,Damodaran - notation
+ctryprem23.xlsx,2024-01,2024-01-31,mz,0.046,notation,Caa2,0.1316694543688565,Damodaran - notation
+ctryprem23.xlsx,2024-01,2024-01-31,ne,0.046,notation,Caa2,0.1316694543688565,Damodaran - notation
+ctryprem23.xlsx,2024-01,2024-01-31,ng,0.046,notation,Caa1,0.1096672478946873,Damodaran - notation
+ctryprem23.xlsx,2024-01,2024-01-31,rw,0.046,notation,B2,0.0804455674211813,Damodaran - notation
+ctryprem23.xlsx,2024-01,2024-01-31,sn,0.046,notation,Ba3,0.0525990248523108,Damodaran - notation
+ctryprem23.xlsx,2024-01,2024-01-31,tz,0.046,notation,B2,0.0804455674211813,Damodaran - notation
+ctryprem23.xlsx,2024-01,2024-01-31,tg,0.046,notation,B3,0.0950564076579343,Damodaran - notation
+ctryprem23.xlsx,2024-01,2024-01-31,ug,0.046,notation,B2,0.0804455674211813,Damodaran - notation
+ctryprem23.xlsx,2024-01,2024-01-31,zm,0.046,notation,Caa3,0.1462802946056096,Damodaran - notation
+ctryprem23.xlsx,2024-01,2024-01-31,gm,0.046,PRS,,0.0658347271844282,Damodaran - ERP final feuille PRS moins ERP mature
+ctryprem23.xlsx,2024-01,2024-01-31,gn,0.046,PRS,,0.1316694543688565,Damodaran - ERP final feuille PRS moins ERP mature
+ctryprem23.xlsx,2024-01,2024-01-31,gw,0.046,PRS,,0.0804455674211813,Damodaran - ERP final feuille PRS moins ERP mature
+ctryprem23.xlsx,2024-01,2024-01-31,lr,0.046,PRS,,0.1755019750791156,Damodaran - ERP final feuille PRS moins ERP mature
+ctryprem23.xlsx,2024-01,2024-01-31,mw,0.046,PRS,,0.1755019750791156,Damodaran - ERP final feuille PRS moins ERP mature
+ctryprem23.xlsx,2024-01,2024-01-31,sl,0.046,PRS,,0.1462802946056096,Damodaran - ERP final feuille PRS moins ERP mature
+ctryprem23.xlsx,2024-01,2024-01-31,zw,0.046,PRS,,0.1316694543688565,Damodaran - ERP final feuille PRS moins ERP mature
+ctryprem24.xlsx,2025-01,2025-01-31,bj,0.0433,notation,B1,0.0600752639667437,Damodaran - notation
+ctryprem24.xlsx,2025-01,2025-01-31,bf,0.0433,notation,Caa1,0.1000731551195365,Damodaran - notation
+ctryprem24.xlsx,2025-01,2025-01-31,cm,0.0433,notation,Caa1,0.1000731551195365,Damodaran - notation
+ctryprem24.xlsx,2025-01,2025-01-31,cv,0.0433,notation,B2,0.073407894351008,Damodaran - notation
+ctryprem24.xlsx,2025-01,2025-01-31,cd,0.0433,notation,B3,0.0867405247352722,Damodaran - notation
+ctryprem24.xlsx,2025-01,2025-01-31,cg,0.0433,notation,Caa2,0.1201505279334874,Damodaran - notation
+ctryprem24.xlsx,2025-01,2025-01-31,ci,0.0433,notation,Ba2,0.0401547456279018,Damodaran - notation
+ctryprem24.xlsx,2025-01,2025-01-31,ga,0.0433,notation,Caa2,0.1201505279334874,Damodaran - notation
+ctryprem24.xlsx,2025-01,2025-01-31,gh,0.0433,notation,Caa2,0.1201505279334874,Damodaran - notation
+ctryprem24.xlsx,2025-01,2025-01-31,ke,0.0433,notation,Caa1,0.1000731551195365,Damodaran - notation
+ctryprem24.xlsx,2025-01,2025-01-31,ml,0.0433,notation,Caa2,0.1201505279334874,Damodaran - notation
+ctryprem24.xlsx,2025-01,2025-01-31,mz,0.0433,notation,Caa2,0.1201505279334874,Damodaran - notation
+ctryprem24.xlsx,2025-01,2025-01-31,ne,0.0433,notation,Caa3,0.1334831583177517,Damodaran - notation
+ctryprem24.xlsx,2025-01,2025-01-31,ng,0.0433,notation,Caa1,0.1000731551195365,Damodaran - notation
+ctryprem24.xlsx,2025-01,2025-01-31,rw,0.0433,notation,B2,0.073407894351008,Damodaran - notation
+ctryprem24.xlsx,2025-01,2025-01-31,sn,0.0433,notation,B1,0.0600752639667437,Damodaran - notation
+ctryprem24.xlsx,2025-01,2025-01-31,tz,0.0433,notation,B1,0.0600752639667437,Damodaran - notation
+ctryprem24.xlsx,2025-01,2025-01-31,tg,0.0433,notation,B3,0.0867405247352722,Damodaran - notation
+ctryprem24.xlsx,2025-01,2025-01-31,ug,0.0433,notation,B3,0.0867405247352722,Damodaran - notation
+ctryprem24.xlsx,2025-01,2025-01-31,zm,0.0433,notation,Caa2,0.1201505279334874,Damodaran - notation
+ctryprem24.xlsx,2025-01,2025-01-31,gm,0.0433,PRS,,0.0600752639667437,Damodaran - ERP final feuille PRS moins ERP mature
+ctryprem24.xlsx,2025-01,2025-01-31,gn,0.0433,PRS,,0.1201505279334874,Damodaran - ERP final feuille PRS moins ERP mature
+ctryprem24.xlsx,2025-01,2025-01-31,gw,0.0433,PRS,,0.0867405247352722,Damodaran - ERP final feuille PRS moins ERP mature
+ctryprem24.xlsx,2025-01,2025-01-31,lr,0.0433,PRS,,0.1201505279334874,Damodaran - ERP final feuille PRS moins ERP mature
+ctryprem24.xlsx,2025-01,2025-01-31,mw,0.0433,PRS,,0.1201505279334874,Damodaran - ERP final feuille PRS moins ERP mature
+ctryprem24.xlsx,2025-01,2025-01-31,sl,0.0433,PRS,,0.1201505279334874,Damodaran - ERP final feuille PRS moins ERP mature
+ctryprem24.xlsx,2025-01,2025-01-31,zw,0.0433,PRS,,0.1201505279334874,Damodaran - ERP final feuille PRS moins ERP mature
+ctrypremJuly25.xlsx,2025-07,2025-07-31,bj,0.0421,notation,B1,0.06659165956684,Damodaran - notation
+ctrypremJuly25.xlsx,2025-07,2025-07-31,bf,0.0421,notation,Caa1,0.1109281430904541,Damodaran - notation
+ctrypremJuly25.xlsx,2025-07,2025-07-31,cm,0.0421,notation,Caa1,0.1109281430904541,Damodaran - notation
+ctrypremJuly25.xlsx,2025-07,2025-07-31,cv,0.0421,notation,B2,0.0813704874080447,Damodaran - notation
+ctrypremJuly25.xlsx,2025-07,2025-07-31,cd,0.0421,notation,B3,0.0961493152492494,Damodaran - notation
+ctrypremJuly25.xlsx,2025-07,2025-07-31,cg,0.0421,notation,Caa2,0.13318331913368,Damodaran - notation
+ctrypremJuly25.xlsx,2025-07,2025-07-31,ci,0.0421,notation,Ba2,0.0445103520864518,Damodaran - notation
+ctrypremJuly25.xlsx,2025-07,2025-07-31,ga,0.0421,notation,Caa2,0.13318331913368,Damodaran - notation
+ctrypremJuly25.xlsx,2025-07,2025-07-31,gh,0.0421,notation,Caa2,0.13318331913368,Damodaran - notation
+ctrypremJuly25.xlsx,2025-07,2025-07-31,ke,0.0421,notation,Caa1,0.1109281430904541,Damodaran - notation
+ctrypremJuly25.xlsx,2025-07,2025-07-31,ml,0.0421,notation,Caa2,0.13318331913368,Damodaran - notation
+ctrypremJuly25.xlsx,2025-07,2025-07-31,mz,0.0421,notation,Caa3,0.1479621469748848,Damodaran - notation
+ctrypremJuly25.xlsx,2025-07,2025-07-31,ne,0.0421,notation,Caa3,0.1479621469748848,Damodaran - notation
+ctrypremJuly25.xlsx,2025-07,2025-07-31,ng,0.0421,notation,B3,0.0961493152492494,Damodaran - notation
+ctrypremJuly25.xlsx,2025-07,2025-07-31,rw,0.0421,notation,B2,0.0813704874080447,Damodaran - notation
+ctrypremJuly25.xlsx,2025-07,2025-07-31,sn,0.0421,notation,B3,0.0961493152492494,Damodaran - notation
+ctrypremJuly25.xlsx,2025-07,2025-07-31,tz,0.0421,notation,B1,0.06659165956684,Damodaran - notation
+ctrypremJuly25.xlsx,2025-07,2025-07-31,tg,0.0421,notation,B3,0.0961493152492494,Damodaran - notation
+ctrypremJuly25.xlsx,2025-07,2025-07-31,ug,0.0421,notation,B3,0.0961493152492494,Damodaran - notation
+ctrypremJuly25.xlsx,2025-07,2025-07-31,zm,0.0421,notation,Caa2,0.13318331913368,Damodaran - notation
+ctrypremJuly25.xlsx,2025-07,2025-07-31,gm,0.0421,PRS,,0.06659165956684,Damodaran - ERP final feuille PRS moins ERP mature
+ctrypremJuly25.xlsx,2025-07,2025-07-31,gn,0.0421,PRS,,0.13318331913368,Damodaran - ERP final feuille PRS moins ERP mature
+ctrypremJuly25.xlsx,2025-07,2025-07-31,gw,0.0421,PRS,,0.1109281430904541,Damodaran - ERP final feuille PRS moins ERP mature
+ctrypremJuly25.xlsx,2025-07,2025-07-31,lr,0.0421,PRS,,0.13318331913368,Damodaran - ERP final feuille PRS moins ERP mature
+ctrypremJuly25.xlsx,2025-07,2025-07-31,mw,0.0421,PRS,,0.1775198026572942,Damodaran - ERP final feuille PRS moins ERP mature
+ctrypremJuly25.xlsx,2025-07,2025-07-31,sl,0.0421,PRS,,0.13318331913368,Damodaran - ERP final feuille PRS moins ERP mature
+ctrypremJuly25.xlsx,2025-07,2025-07-31,zw,0.0421,PRS,,0.0961493152492494,Damodaran - ERP final feuille PRS moins ERP mature
+ctryprem25.xlsx,2026-01,2026-01-31,bj,0.0423,notation,B1,0.058276597563757,Damodaran - notation
+ctryprem25.xlsx,2026-01,2026-01-31,bf,0.0423,notation,Caa1,0.097076943200201,Damodaran - notation
+ctryprem25.xlsx,2026-01,2026-01-31,cm,0.0423,notation,Caa1,0.097076943200201,Damodaran - notation
+ctryprem25.xlsx,2026-01,2026-01-31,cv,0.0423,notation,B2,0.0712100461092383,Damodaran - notation
+ctryprem25.xlsx,2026-01,2026-01-31,cd,0.0423,notation,B3,0.0841434946547197,Damodaran - notation
+ctryprem25.xlsx,2026-01,2026-01-31,cg,0.0423,notation,Caa2,0.116553195127514,Damodaran - notation
+ctryprem25.xlsx,2026-01,2026-01-31,ci,0.0423,notation,Ba2,0.0389525038546261,Damodaran - notation
+ctryprem25.xlsx,2026-01,2026-01-31,ga,0.0423,notation,Caa2,0.116553195127514,Damodaran - notation
+ctryprem25.xlsx,2026-01,2026-01-31,gh,0.0423,notation,Caa1,0.097076943200201,Damodaran - notation
+ctryprem25.xlsx,2026-01,2026-01-31,ke,0.0423,notation,B3,0.0841434946547197,Damodaran - notation
+ctryprem25.xlsx,2026-01,2026-01-31,ml,0.0423,notation,Caa2,0.116553195127514,Damodaran - notation
+ctryprem25.xlsx,2026-01,2026-01-31,mz,0.0423,notation,Caa3,0.1294866436729954,Damodaran - notation
+ctryprem25.xlsx,2026-01,2026-01-31,ne,0.0423,notation,Caa3,0.1294866436729954,Damodaran - notation
+ctryprem25.xlsx,2026-01,2026-01-31,ng,0.0423,notation,B3,0.0841434946547197,Damodaran - notation
+ctryprem25.xlsx,2026-01,2026-01-31,rw,0.0423,notation,B2,0.0712100461092383,Damodaran - notation
+ctryprem25.xlsx,2026-01,2026-01-31,sn,0.0423,notation,Caa1,0.097076943200201,Damodaran - notation
+ctryprem25.xlsx,2026-01,2026-01-31,tz,0.0423,notation,B1,0.058276597563757,Damodaran - notation
+ctryprem25.xlsx,2026-01,2026-01-31,tg,0.0423,notation,B3,0.0841434946547197,Damodaran - notation
+ctryprem25.xlsx,2026-01,2026-01-31,ug,0.0423,notation,B3,0.0841434946547197,Damodaran - notation
+ctryprem25.xlsx,2026-01,2026-01-31,zm,0.0423,notation,Caa2,0.116553195127514,Damodaran - notation
+ctryprem25.xlsx,2026-01,2026-01-31,gm,0.0423,PRS,,0.0712100461092383,Damodaran - ERP final feuille PRS moins ERP mature
+ctryprem25.xlsx,2026-01,2026-01-31,gn,0.0423,PRS,,0.116553195127514,Damodaran - ERP final feuille PRS moins ERP mature
+ctryprem25.xlsx,2026-01,2026-01-31,gw,0.0423,PRS,,0.097076943200201,Damodaran - ERP final feuille PRS moins ERP mature
+ctryprem25.xlsx,2026-01,2026-01-31,lr,0.0423,PRS,,0.116553195127514,Damodaran - ERP final feuille PRS moins ERP mature
+ctryprem25.xlsx,2026-01,2026-01-31,mw,0.0423,PRS,,0.1294866436729954,Damodaran - ERP final feuille PRS moins ERP mature
+ctryprem25.xlsx,2026-01,2026-01-31,sl,0.0423,PRS,,0.0841434946547197,Damodaran - ERP final feuille PRS moins ERP mature
+ctryprem25.xlsx,2026-01,2026-01-31,zw,0.0423,PRS,,0.116553195127514,Damodaran - ERP final feuille PRS moins ERP mature
+ctrypremJuly26.xlsx,2026-07,2026-07-31,bj,0.042,notation,B1,0.0557128294382282,Damodaran - notation
+ctrypremJuly26.xlsx,2026-07,2026-07-31,bf,0.042,notation,Caa1,0.0928062276281713,Damodaran - notation
+ctrypremJuly26.xlsx,2026-07,2026-07-31,cm,0.042,notation,Caa1,0.0928062276281713,Damodaran - notation
+ctrypremJuly26.xlsx,2026-07,2026-07-31,cv,0.042,notation,B1,0.0557128294382282,Damodaran - notation
+ctrypremJuly26.xlsx,2026-07,2026-07-31,cd,0.042,notation,B3,0.080441761564857,Damodaran - notation
+ctrypremJuly26.xlsx,2026-07,2026-07-31,cg,0.042,notation,Caa2,0.1114256588764565,Damodaran - notation
+ctrypremJuly26.xlsx,2026-07,2026-07-31,ci,0.042,notation,Ba2,0.0372388624965703,Damodaran - notation
+ctrypremJuly26.xlsx,2026-07,2026-07-31,ga,0.042,notation,Caa2,0.1114256588764565,Damodaran - notation
+ctrypremJuly26.xlsx,2026-07,2026-07-31,gh,0.042,notation,Caa1,0.0928062276281713,Damodaran - notation
+ctrypremJuly26.xlsx,2026-07,2026-07-31,ke,0.042,notation,B3,0.080441761564857,Damodaran - notation
+ctrypremJuly26.xlsx,2026-07,2026-07-31,ml,0.042,notation,Caa2,0.1114256588764565,Damodaran - notation
+ctrypremJuly26.xlsx,2026-07,2026-07-31,mz,0.042,notation,Caa2,0.1114256588764565,Damodaran - notation
+ctrypremJuly26.xlsx,2026-07,2026-07-31,ne,0.042,notation,Caa3,0.1237901249397709,Damodaran - notation
+ctrypremJuly26.xlsx,2026-07,2026-07-31,ng,0.042,notation,B3,0.080441761564857,Damodaran - notation
+ctrypremJuly26.xlsx,2026-07,2026-07-31,rw,0.042,notation,B2,0.0680772955015426,Damodaran - notation
+ctrypremJuly26.xlsx,2026-07,2026-07-31,sn,0.042,notation,Caa1,0.0928062276281713,Damodaran - notation
+ctrypremJuly26.xlsx,2026-07,2026-07-31,tz,0.042,notation,B1,0.0557128294382282,Damodaran - notation
+ctrypremJuly26.xlsx,2026-07,2026-07-31,tg,0.042,notation,B3,0.080441761564857,Damodaran - notation
+ctrypremJuly26.xlsx,2026-07,2026-07-31,ug,0.042,notation,B3,0.080441761564857,Damodaran - notation
+ctrypremJuly26.xlsx,2026-07,2026-07-31,zm,0.042,notation,Caa2,0.1114256588764565,Damodaran - notation
+ctrypremJuly26.xlsx,2026-07,2026-07-31,gm,0.042,PRS,,0.0557128294382282,Damodaran - ERP final feuille PRS moins ERP mature
+ctrypremJuly26.xlsx,2026-07,2026-07-31,gn,0.042,PRS,,0.1114256588764565,Damodaran - ERP final feuille PRS moins ERP mature
+ctrypremJuly26.xlsx,2026-07,2026-07-31,gw,0.042,PRS,,0.0928062276281713,Damodaran - ERP final feuille PRS moins ERP mature
+ctrypremJuly26.xlsx,2026-07,2026-07-31,lr,0.042,PRS,,0.1114256588764565,Damodaran - ERP final feuille PRS moins ERP mature
+ctrypremJuly26.xlsx,2026-07,2026-07-31,mw,0.042,PRS,,0.1485190570663996,Damodaran - ERP final feuille PRS moins ERP mature
+ctrypremJuly26.xlsx,2026-07,2026-07-31,sl,0.042,PRS,,0.080441761564857,Damodaran - ERP final feuille PRS moins ERP mature
+ctrypremJuly26.xlsx,2026-07,2026-07-31,zw,0.042,PRS,,0.0680772955015426,Damodaran - ERP final feuille PRS moins ERP mature

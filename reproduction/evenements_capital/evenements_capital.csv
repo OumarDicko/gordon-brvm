@@ -1,0 +1,5 @@
+ticker,nom,type,date_effet,actions_avant,actions_apres,rapport_actions,ajustement_cours,source_document,source_boc,verification
+UNXC,UNIWAX,augmentation de capital,2017-01-04,3750000,4150000,1.106667,non,,BOC_20161220.pdf;BOC_20170104.pdf,bulletins
+BOAB,BOA BENIN,fusion-absorption (BHB),2019-01-18,20145360,20280524,1.006709,non,avis 004-2019 et 012-2019 (cités dans les bulletins),BOC_20190111.pdf;BOC_20190128.pdf,bulletins
+UNLC,UNILEVER CI,réduction du capital à zéro puis augmentation en numéraire,2020-03-17,1610600,9183400,5.701850,non (anciennes actions annulées ; titre suspendu du 24/07/2019 au 17/03/2020),avis 125-2019 et 019-2020 (cités dans les bulletins),BOC_20190723.pdf;BOC_20190726.pdf;BOC_20200303.pdf,bulletins
+NSBC,NSIA BANQUE CI,apport partiel d'actif (NSIA Banque Bénin),2021-02-12,23170000,24734572,1.067526,non,AVIS_021-2021_BRVM-DG_NSBC_20210212.pdf,BOC_20210211.pdf;BOC_20210212.pdf,bulletins + avis BRVM

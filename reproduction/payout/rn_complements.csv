@@ -1,0 +1,18 @@
+ticker,exercice,rn_MFCFA,source,remarque
+BOAN,2015,5795,brvm.org fiche société BOA Niger (indicateurs 3 dernières années),
+BOABF,2015,12028,brvm.org fiche société BOA Burkina (indicateurs 3 dernières années),
+TTLS,2014,4900.721,brvm.org rapport annuel 2014 Total Sénégal (20150703),
+TTLS,2015,3953.008,brvm.org rapport annuel 2015 Total Sénégal (20160616),
+CBIBF,2016,16380,financialafrik 11/04/2017,arrondi (16.38 Md)
+CBIBF,2017,19600,rapport annuel CBI 2017,arrondi (19.6 Md)
+CBIBF,2018,24500,financialafrik 26/04/2019,arrondi (24.5 Md)
+CBIBF,2019,27692,financialafrik 31/03/2021,
+CBIBF,2020,34373,financialafrik 31/03/2021,
+ECOC,2017,22835,richbourse états financiers 2018 Ecobank CI (colonne 2017),colonne comparative de l'exercice suivant
+PRSC,2017,683,sikafinance (résultats 2018 Tractafric),arrondi
+PALC,2022,41693,rapport annuel 2023 Palm CI (colonne 2022),
+PALC,2023,19352,rapport annuel 2023 Palm CI,
+BICB,2024,30241,allafrica 30/06/2025 (états financiers certifiés),
+BICB,2025,36200,richbourse états financiers IFRS 2025 BIIC,IFRS (36.2 Md) - pas trouvé en SYSCOHADA
+SDSC,2025,784.97,richbourse états financiers certifiés 2025 AGL CI,
+SPHC,2025,24970,allafrica / dabafinance 19-25/03/2026,arrondi (24.97 Md)

@@ -1,0 +1,16 @@
+signal,famille,societes,titres_par_mois,IC,t,positifs,mois
+modèle principal,agro-industrie,7.0,5.0,-0.053,-0.75,39.8,103
+modèle principal,banques et finance,15.0,12.0,0.107,1.33,55.7,131
+modèle principal,"industrie, distribution, services",14.0,9.0,0.137,2.23,61.8,131
+modèle principal,"énergie, télécoms, eau",8.0,7.0,-0.049,-0.68,45.0,131
+modèle principal,moyenne intra-famille (pondérée par le nombre de titres),,,0.069,1.79,67.2,131
+bénéfice courant / cours,agro-industrie,7.0,5.0,-0.094,-1.42,33.0,103
+bénéfice courant / cours,banques et finance,15.0,12.0,0.116,1.52,58.8,131
+bénéfice courant / cours,"industrie, distribution, services",14.0,9.0,0.109,1.85,63.4,131
+bénéfice courant / cours,"énergie, télécoms, eau",8.0,7.0,0.148,2.31,67.9,131
+bénéfice courant / cours,moyenne intra-famille (pondérée par le nombre de titres),,,0.096,2.43,63.4,131
+dividende / cours,agro-industrie,7.0,5.0,-0.067,-0.84,44.7,103
+dividende / cours,banques et finance,15.0,12.0,0.124,1.66,64.1,131
+dividende / cours,"industrie, distribution, services",14.0,9.0,0.139,2.21,67.2,131
+dividende / cours,"énergie, télécoms, eau",8.0,7.0,0.044,0.61,51.9,131
+dividende / cours,moyenne intra-famille (pondérée par le nombre de titres),,,0.09,2.56,64.1,131
