@@ -14,7 +14,7 @@ N='#1A1A1A'; G='#8C8C8C'; GL='#E6E6E6'
 def cadre(fig,titre,sous,lecture):
     fig.text(0.01,0.985,'\n'.join(textwrap.wrap(titre,80)),fontsize=11,fontweight='bold',va='top')
     fig.text(0.01,0.905,'\n'.join(textwrap.wrap(sous,115)),fontsize=8,color='#555555',va='top')
-    fig.text(0.01,0.015,'\n'.join(textwrap.wrap('Lecture : '+lecture,125)),fontsize=8,color='#333333',va='bottom')
+    fig.text(0.01,0.015,'\n'.join(textwrap.wrap('Lecture : '+lecture,112)),fontsize=8,color='#333333',va='bottom')
 def fr(x,d=2): return f'{x:.{d}f}'.replace('.',',').replace('-','−')
 pts=lambda x,d=2: fr(x,d)+(' point' if abs(round(x,d))<2 else ' points')   # accord : moins de 2, singulier
 def grille(ax): ax.grid(axis='y',color=GL,lw=0.8); ax.set_axisbelow(True)
@@ -50,17 +50,8 @@ bb=ax.bar(ra,rv,color=[G,G,N,G],width=0.55); ax.axhline(_U,color=G,ls='--',lw=1)
 ax.text(-0.45,_U+0.4,'Univers '+fr(_U)+' %',ha='left',fontsize=8,color='#333333',bbox=dict(fc='white',ec='none',pad=1))
 for b,v in zip(bb,rv): ax.text(b.get_x()+b.get_width()/2,v+0.3,fr(v)+' %',ha='center',fontsize=8)
 ax.set_ylim(0,25); grille(ax); ax.set_xlabel('Dernier rang conservé',fontsize=8)
-cadre(fig,'Toutes les règles de sortie font mieux que l\'univers','Rendement net annuel du portefeuille de dix titres selon le rang au-delà duquel un titre est vendu, trois tranches, après frais',"vendre au-delà du 15e rang rapporte "+fr(rv[2])+" % par an, au-delà du 12e "+fr(rv[1])+" % ; le rang 15 a été fixé avant le calcul des rendements.")
+cadre(fig,'Les quatre règles testées font mieux que l\'univers','Rendement net annuel du portefeuille de dix titres selon le rang au-delà duquel un titre est vendu, trois tranches, après frais',"vendre au-delà du 15e rang rapporte "+fr(rv[2])+" % par an, au-delà du 12e "+fr(rv[1])+" % ; le rang 15 a été fixé avant le calcul des rendements.")
 virg(fig); fig.savefig('figA/a_seuils.pdf'); plt.close(fig)
-
-# 4. retraits
-r=pd.read_csv(D+'contre_calcul/retraits.csv',index_col=0).sort_values('ecart'); v=r.ecart.values*100
-fig,ax=plt.subplots(figsize=(7.2,4.0)); fig.subplots_adjust(top=0.78,bottom=0.2,left=0.06,right=0.99)
-bb=ax.bar(range(len(v)),v,color=N,width=0.7)
-for i,(b,val) in enumerate(zip(bb,v)): ax.text(i,val+0.12,fr(val),ha='center',fontsize=5,rotation=90)
-ax.set_xticks(range(len(v)),r.index,rotation=90,fontsize=5.5); ax.set_ylim(0,9); grille(ax); ax.set_ylabel('Avance, points par an')
-cadre(fig,'L\'avance reste positive quelle que soit la société retirée','Avance annuelle du portefeuille principal sur l\'univers quand on retire une société avant de refaire tout le calcul, après frais',"sans Filtisac (FTSC), l'avance tombe à "+pts(v.min())+" ; sans PALM CI (PALC), elle monte à "+fr(v.max())+" ; sans Sitab, elle est de "+fr(r.loc['STBC','ecart']*100)+".")
-virg(fig); fig.savefig('figA/a_retraits.pdf'); plt.close(fig)
 
 # 5. banques
 _B=pd.read_excel(D+'moteur_papier/dividende_eco.xlsx',sheet_name='banques_fonds_propres')   # moteur_papier/dividende_eco.py
@@ -74,13 +65,44 @@ ax.set_ylim(0,85); ax.set_xlim(2012.5,2026.6); grille(ax); ax.set_ylabel('Part d
 cadre(fig,'Les banques les mieux capitalisées distribuent davantage chaque année','Part distribuée médiane des banques, au-dessus ou au-dessous de la médiane de leurs fonds propres rapportés aux crédits à la clientèle',"en 2021, les banques les mieux capitalisées distribuent "+fr(hi[ex.index(2021)])+" % de leur bénéfice, les autres "+fr(lo[ex.index(2021)])+" % ; les mieux capitalisées distribuent plus "+str(int(_B.plus_eleve.sum()))+" années sur "+str(len(_B))+".")
 virg(fig); fig.savefig('figA/a_banques.pdf'); plt.close(fig)
 
-# 6. plus fortes hausses
-cat=['Détenues toute\nl\'année','Détenues une partie\nde l\'année','Non valorisées\nen début d\'année','Trop peu\néchangées','Classées dans les\n15 premiers','Classées au-delà\ndu 15e rang']; _F=pd.read_csv(D+'verification/plus_fortes_hausses.csv').cas.value_counts()   # verification/plus_fortes_hausses.py
-nb=[int(_F.get(c,0)) for c in ["toute l'année",'une partie','non valorisée','non échangée','top 15','au-delà']]
-fig,ax=plt.subplots(figsize=(7.2,3.3)); fig.subplots_adjust(top=0.78,bottom=0.25,left=0.07,right=0.97)
-bb=ax.bar(cat,nb,color=[N,N,G,G,G,G],width=0.55)
-for b,v in zip(bb,nb): ax.text(b.get_x()+b.get_width()/2,v+0.4,str(v),ha='center',fontsize=8.5)
-ax.tick_params(axis='x',labelsize=7.5); ax.set_ylim(0,27); grille(ax)
-cadre(fig,f'Le portefeuille détient {nb[0]+nb[1]} des {sum(nb)} plus fortes hausses','Les cinq plus fortes hausses de chaque année, 2015-2026, selon leur détention par le portefeuille principal (calendrier mars, juin, septembre, décembre)',f"{nb[5]} des {sum(nb)} plus fortes hausses étaient classées au-delà du 15e rang en début d'année, et {nb[2]} n'étaient pas valorisables, souvent parce que la société sortait d'une perte.")
-virg(fig); fig.savefig('figA/a_hausses.pdf'); plt.close(fig)
-print('ok')
+# 7. sociétés retirées (annexe B.7) : verification/societes_retirees.py
+_g=pd.read_csv(D+'verification/societes_retirees_glouton.csv'); _h=pd.read_csv(D+'verification/societes_retirees_hasard.csv')
+_t0=pd.read_csv(D+'verification/annees_retirees.csv').query("mois_gardes=='tous'").t.iloc[0]
+k=[0]+list(_g.etape); tg=[_t0]+list(_g.t); kh=[0]+list(_h.retirees); th=[_t0]+list(_h.t_median); tb=[_t0]+list(_h.t_decile_bas)
+fig,ax=plt.subplots(figsize=(7.2,3.8)); fig.subplots_adjust(top=0.79,bottom=0.24,left=0.08,right=0.99)
+ax.plot(kh,th,color=G,lw=1.6,marker='o',ms=3.5,label='Sociétés tirées au hasard, valeur médiane')
+ax.plot(kh,tb,color=G,lw=1,ls=':',marker='o',ms=2.5,label='Sociétés tirées au hasard, un tirage sur dix fait moins bien')
+ax.plot(k,tg,color=N,lw=1.6,marker='o',ms=3.5,label='Chaque fois la société dont le retrait fait le plus baisser le t')
+ax.axhline(2,color=N,lw=0.8,ls='--'); ax.text(9.3,1.9,'seuil de 2',ha='right',va='top',fontsize=7)
+for x_,y_ in zip(k[1:],tg[1:]): ax.text(x_,y_-0.22,fr(y_),ha='center',fontsize=6)
+for x_,y_ in zip(kh,th): ax.text(x_,y_+0.1,fr(y_),ha='center',fontsize=6,color='#555555')
+ax.set_xticks(range(10)); ax.set_xlabel('Nombre de sociétés retirées'); ax.set_ylabel('t de la corrélation'); ax.set_ylim(-0.6,2.9); grille(ax); ax.legend(frameon=False,fontsize=7,loc='lower left')
+cadre(fig,'Les retraits ciblés réduisent davantage le t que les retraits aléatoires','Statistique t de la corrélation de rang à douze mois après retrait de 1 à 9 sociétés ; 1 000 tirages au hasard pour chaque nombre',
+      f"avec trois sociétés retirées au hasard, le t médian vaut {fr(_h.t_median[2])} ; en retirant chaque fois la société qui aide le plus, il tombe à {fr(_g.t[2])}, et la corrélation devient légèrement négative à la {int(_g.etape.iloc[-1])}e.")
+virg(fig); fig.savefig('figA/a_societes_retirees.pdf'); plt.close(fig)
+
+# 8. sans les meilleurs titres de chaque année (annexe C.8) : verification/sans_les_meilleurs.py
+_s=pd.read_csv(D+'verification/sans_les_meilleurs.csv'); base=_s.rendement[0]
+dor=[base]+list(_s[_s.facon=='argent dormant'].rendement); abs_=[base]+list(_s[_s.facon=='titre absent'].rendement)
+fig,ax=plt.subplots(figsize=(7.2,3.8)); fig.subplots_adjust(top=0.79,bottom=0.24,left=0.07,right=0.99)
+x=np.arange(4); w=0.38
+b1=ax.bar(x-w/2,abs_,w,color=N,label='Le titre est remplacé par le suivant du classement'); b2=ax.bar(x+w/2,dor,w,color=G,label='Le titre reste en portefeuille mais rapporte 0 %')
+for b,v_ in zip(b1,abs_): ax.text(b.get_x()+b.get_width()/2,v_+0.3,fr(v_),ha='center',fontsize=7)
+for b,v_ in zip(b2,dor): ax.text(b.get_x()+b.get_width()/2,v_+0.3,fr(v_),ha='center',fontsize=7,color='#555555')
+ax.set_xticks(x,['Aucun','Le meilleur','Les deux meilleurs','Les trois meilleurs']); ax.set_xlabel("Titres retirés chaque année civile"); ax.set_ylabel('% par an, après frais'); ax.set_ylim(0,23); grille(ax); ax.legend(frameon=False,fontsize=7,loc='upper right')
+cadre(fig,'Sans ses trois meilleurs titres par an, il rapporte encore '+fr(dor[3])+' à '+fr(abs_[3])+' %','Rendement net annuel du portefeuille principal quand on retire chaque année les titres détenus qui ont le plus monté sur l\'année civile',
+      f"sans son meilleur titre de chaque année, le portefeuille rapporte {fr(abs_[1])} % par an si ce titre est remplacé par le suivant du classement.")
+virg(fig); fig.savefig('figA/a_sans_meilleurs.pdf'); plt.close(fig)
+
+# 9. bas du classement sans les résultats qui sautent (annexe B.6) : verification/bas_du_classement.py
+_b=pd.read_csv(D+'verification/bas_du_classement_groupes.csv',index_col=0)
+fig,ax=plt.subplots(figsize=(7.2,3.8)); fig.subplots_adjust(top=0.79,bottom=0.24,left=0.07,right=0.99)
+x=np.arange(5); w=0.38
+b1=ax.bar(x-w/2,_b.tous,w,color=G,label='Tous les titres'); b2=ax.bar(x+w/2,_b.sans_saut,w,color=N,label='Sans saut détecté')
+for b,v_ in zip(b1,_b.tous): ax.text(b.get_x()+b.get_width()/2,v_-3.5,fr(v_),ha='center',fontsize=7,color='white')
+for b,v_ in zip(b2,_b.sans_saut): ax.text(b.get_x()+b.get_width()/2,v_-3.5,fr(v_),ha='center',fontsize=7,color='white')
+ax.axhline(_b.hasard.iloc[0],color=N,lw=0.8,ls='--',label='Hasard ('+fr(_b.hasard.iloc[0])+')')
+ax.set_xticks(x,[f'Groupe {g}\n({fr(p,1)} % de sauts)' for g,p in zip(_b.index,_b.part_saut)]); ax.set_ylim(0,72); ax.set_ylabel('Rang futur moyen'); grille(ax); ax.legend(frameon=False,fontsize=7,loc='upper right')
+cadre(fig,'Le rang moyen du dernier groupe baisse après exclusion des sauts','Rang centile moyen du rendement à douze mois (100 pour le meilleur), du groupe le plus sous-évalué (1) au plus surévalué (5)',
+      f"dans le groupe 5, {fr(_b.part_saut[5])} % des titres présentent un saut du résultat courant ; sans eux, son rang futur passe de {fr(_b.tous[5])} à {fr(_b.sans_saut[5])}.")
+virg(fig); fig.savefig('figA/a_bas_sauts.pdf'); plt.close(fig)

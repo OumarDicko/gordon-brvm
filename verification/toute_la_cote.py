@@ -36,3 +36,5 @@ an = (1 + Ra.loc[dates + 1]).prod() ** (12 / len(dates)) - 1
 d = pd.DataFrame({'présent_cote': part, 'valorisé': mv, 'rend_annuel': an}).round(3)
 print(d[d.présent_cote - d.valorisé > 0.3].sort_values('rend_annuel').to_string())
 z = Ra.loc[dates + 1].stack(); print("mois > +60 % :", z[z > 0.6].round(2).to_dict())
+
+pd.DataFrame([stats(w_c)], columns=['net','volatilite','perte_max']).to_csv('verification/cote_liquide.csv',index=False,float_format='%.10f')

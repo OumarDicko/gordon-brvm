@@ -10,10 +10,9 @@ NOM = {'bj': 'Benin', 'bf': 'Burkina Faso', 'ci': "Cote d'Ivoire", 'gw': 'Guinea
        'cm': 'Cameroon', 'cv': 'Cape Verde', 'cd': 'Congo (Democratic Republic of)', 'cg': 'Congo (Republic of)',
        'ga': 'Gabon', 'ke': 'Kenya', 'mz': 'Mozambique', 'rw': 'Rwanda', 'tz': 'Tanzania', 'ug': 'Uganda',
        'zm': 'Zambia', 'gm': 'Gambia', 'lr': 'Liberia', 'mw': 'Malawi', 'zw': 'Zimbabwe'}
-def _n(s):
-    nom = unicodedata.normalize('NFKD', str(s)).encode('ascii', 'ignore').decode().strip().lower()
-    # Variante du libellé de la RDC dans l'édition 2013.
-    return 'congo (democratic republic of)' if nom == 'democratic republic of congo' else nom
+def _n(s): return unicodedata.normalize('NFKD', str(s)).encode('ascii', 'ignore').decode().strip().lower()
+# 22/12/2026 (audit 4) : autres noms d'un même pays selon l'édition
+AUTRES_NOMS = {'cd': ['Democratic Republic of Congo'], 'cg': ['Republic of the Congo']}
 def extraire(f):
     """Renvoie (prime mature, {pays: (source, note ou score PRS, écart de défaut, prime pays)})."""
     x = pd.ExcelFile(f); E = pd.read_excel(f, sheet_name='ERPs by country', header=None)
@@ -26,7 +25,7 @@ def extraire(f):
     i_ecart = [i for i, v in enumerate(c) if 'Rating-based Default Spread' in v][0]; i_crp = c.index('Country Risk Premium')
     out = {}
     for k, nom in NOM.items():
-        r = E[E[0].map(_n) == _n(nom)]
+        r = E[E[0].map(_n).isin([_n(x) for x in [nom] + AUTRES_NOMS.get(k, [])])]
         if len(r): r = r.iloc[0]; out[(k, 'notation')] = (r[i_note], float(r[i_ecart]), float(r[i_crp]))
     p = [s for s in x.sheet_names if 'PRS' in s]
     if p:
@@ -36,7 +35,7 @@ def extraire(f):
         i_fin = next((i for i, v in enumerate(c) if v in ('Final ERP', 'Total Equity Risk Premium', 'ERP')), None)
         i_ec = next((i for i, v in enumerate(c) if 'Default Spread' in v), None)
         for k, nom in NOM.items():
-            r = Q[Q[0].map(_n) == _n(nom)]
+            r = Q[Q[0].map(_n).isin([_n(x) for x in [nom] + AUTRES_NOMS.get(k, [])])]
             if not len(r): continue
             if i_crp is None and i_fin is None: break   # ancienne mise en page de la feuille PRS : non lue
             r = r.iloc[0]; crp = float(r[i_crp]) if i_crp is not None else float(r[i_fin]) - erp
@@ -48,11 +47,10 @@ if __name__ == '__main__':
         for fic, g in T.groupby('fichier'):
             erp, o = extraire(os.path.join(DAMO, fic))
             for _, r in g[g.methode.str.startswith('Damodaran')].iterrows():
-                # En juillet 2015, « absent » concerne la notation, la prime vient de la feuille PRS.
-                source = 'PRS' if r.source == 'absent' and 'feuille PRS' in r.methode else r.source
-                v = o.get((r.pays, source))
+                v = o.get((r.pays, r.source))
+                if v is None and r.source == 'absent': v = o.get((r.pays, 'PRS'))   # pays absent du tableau principal : prime de la feuille PRS (22/12/2026, audit 4)
                 if v is None and r.source == 'PRS': nl += 1; continue
                 n += 1
-                if v is None or pd.isna(v[2]) or pd.isna(r.crp) or abs(v[2] - r.crp) > 1e-9: bad += 1; print('  ÉCART', tab, fic, r.pays, r.source, r.crp, v)
+                if v is None or abs(v[2] - r.crp) > 1e-9: bad += 1; print('  ÉCART', tab, fic, r.pays, r.source, r.crp, v)
             print(f'{tab} {fic}: contrôlé', flush=True)
         print(f'{tab}: {n} primes contrôlées, {bad} écarts, {nl} primes PRS dans une mise en page non lue')

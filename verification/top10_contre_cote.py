@@ -8,7 +8,7 @@ v = O.pivot(O.charge('variantes_base/gordon_dernier_benef_courant.csv')); R = O.
 def fwd(m, t, h=12):
     ms = [m + i for i in range(1, h + 1)]
     if ms[-1] not in R.index: return np.nan
-    r = R.reindex(ms)[t]; return (1 + r).prod() - 1 if r.notna().sum() >= h - 1 else np.nan
+    r = R.reindex(ms)[t]; return (1 + r).prod() - 1 if r.notna().sum() == h else np.nan   # 22/12/2026 : douze rendements exigés, comme ailleurs dans le papier
 def nw(x, L=11):
     x = x - x.mean(); n = len(x); g = [(x[l:] * x[:n - l]).sum() / n for l in range(L + 1)]
     return np.sqrt((g[0] + 2 * sum((1 - l / (L + 1)) * g[l] for l in range(1, L + 1))) / n)

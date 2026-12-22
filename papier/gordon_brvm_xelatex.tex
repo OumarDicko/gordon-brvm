@@ -1,59 +1,30 @@
-% Compiler avec pdfLaTeX (ou XeLaTeX en adaptant fontspec/polyglossia)
-\documentclass[11pt,a4paper]{article}
-\usepackage[margin=2.6cm]{geometry}
-\usepackage{fontspec}\setmainfont{TeX Gyre Pagella}\usepackage{polyglossia}\setmainlanguage{french}\setotherlanguage{english}
-\usepackage{microtype}
-\usepackage{graphicx}
-\usepackage{float}
-\usepackage{amsmath,amssymb}
-\usepackage{booktabs,array,tabularx,longtable}
-\usepackage{caption}
-\captionsetup{font=small,labelfont=bf,labelsep=period,justification=raggedright,singlelinecheck=false}
-\usepackage[hidelinks]{hyperref}
-\emergencystretch=3em
-\setlength{\parindent}{0pt}\setlength{\parskip}{0.6em}
-\renewcommand{\arraystretch}{1.2}
-\newcolumntype{Y}{>{\raggedright\arraybackslash}X}
-\newcolumntype{R}{>{\raggedleft\arraybackslash}X}
-\pagestyle{plain}
-\usepackage{url}
+\input{preambule}
 \begin{document}
 \begin{center}
 {\LARGE\bfseries Le modèle de Gordon apporte-t-il\\ de l'information à la BRVM ?\par}
-\vspace{0.6em}
-{\large Classement des actions, source de l'information et usage pratique,\\ janvier 2015 -- novembre 2026\par}
-\vspace{1em}
-Oumar Dicko\\ SANKORE\\ décembre 2026
+\medskip
+{\large Classement des actions et rendements à douze mois\par}
+Oumar Dicko \quad SANKORÉ \quad Décembre 2026 \quad Version 27
 \end{center}
 
 \section*{Résumé}
-Nous appliquons le modèle de Gordon de la même façon aux 44 sociétés de la BRVM qui versent un dividende, de 2015 à 2026, et nous demandons s'il apporte de l'information sur les rendements des douze mois suivants. Le classement est positivement corrélé aux rendements futurs dans 92 des 131 mois. Parmi les sociétés qu'il valorise, ses dix premiers titres comprennent en moyenne 3,92 des dix meilleurs rendements de l'année suivante, contre 3,13 au hasard. Sur toute la cote, l'écart est plus faible, 2,79 contre 2,34, et n'est pas significatif, car trois des dix meilleurs rendements viennent en moyenne de sociétés qu'il ne valorise pas.
+De janvier 2015 à novembre 2026, nous appliquons la même formule de Gordon à 44 sociétés de la BRVM. Sur les 131 mois de départ observables, la corrélation entre le classement et les rendements des douze mois suivants est positive 92 fois. Parmi les sociétés valorisées, les dix premiers titres du modèle comprennent en moyenne 3,92 des dix meilleurs rendements, contre 3,13 au hasard. Sur toute la cote, l'écart de 2,79 contre 2,34 n'est pas significatif. En moyenne, 3,01 des dix meilleurs rendements proviennent de sociétés que le modèle ne valorise pas.
 
-Un portefeuille des dix premiers titres, conservés tant qu'ils restent parmi les quinze premiers, rapporte 18,95\,\% par an après commissions, contre 16,08\,\% pour l'univers des sociétés valorisées et échangées, à poids égaux, un écart qui n'est pas significatif. Avant frais, il bat 699 portefeuilles tirés au hasard sur 1\,000, à la fois en rendement et en rendement par unité de volatilité. Ce gain vient du choix des titres à l'intérieur de chaque famille de secteurs (3,45 points avant frais, quand le poids des familles n'en apporte que 0,10), et peu de la préférence du modèle pour les banques.
+Les dix premiers titres éligibles finissent dans le dernier tiers des rendements dans 22,46\,\% des cas, contre 32,27\,\% au hasard. Le bénéfice rapporté au cours conserve à lui seul une grande partie de l'information. Nous ne détectons pas d'apport supplémentaire de la part distribuée ou du risque sur l'ensemble de l'échantillon.
 
-Le bénéfice rapporté au cours conserve à lui seul une grande partie de l'information. La distribution et le risque changent toutefois environ 37\,\% des titres retenus et ce que le classement voit dans chaque famille. Le modèle classe bien l'industrie, la distribution et les services. Pour les banques, le lien est positif mais trop faible pour conclure. Il renseigne peu dans l'agro-industrie et dans l'énergie, les télécoms et l'eau.
+Un portefeuille de dix titres, conservés tant qu'ils restent dans les quinze premiers, rapporte 18,95\,\% par an après commissions, contre 16,08\,\% pour l'univers éligible. L'avance n'est pas significative. L'ensemble de la cote suffisamment échangée rapporte 18,99\,\%. Ces résultats suggèrent d'utiliser le classement comme point de départ pour l'analyse des sociétés.
 
-Le classement sert donc à trier les sociétés à analyser en profondeur, et à départager des sociétés d'une même famille. Il voit mal les sociétés qui distribuent peu, celles qui sortent d'une perte et les sociétés dont le bénéfice suit le cours des matières premières.
+\textbf{Mots-clés.} BRVM, Gordon, dividendes, bénéfice sur cours, sélection de titres, UEMOA.
 
-\textbf{Mots-clés :} modèle de Gordon, actualisation des dividendes, Damodaran, valorisation, BRVM, UEMOA, sélection de titres.
-
-\clearpage
 \begin{otherlanguage}{english}
 \section*{Abstract}
-We apply the Gordon growth model in the same way to the 44 dividend-paying BRVM firms from 2015 to 2026 and ask whether it carries information about the following twelve months' returns. The ranking correlates positively with subsequent returns in 92 of 131 months. Among the firms it values, its top ten stocks include on average 3.92 of the ten best performers of the following year, against 3.13 by chance. Across the whole market, the gap is smaller, 2.79 against 2.34, and not significant, because three of the ten best performers come on average from firms it does not value.
+We apply the same Gordon growth formula to 44 BRVM firms from January 2015 to November 2026. The rank correlation with subsequent twelve-month returns is positive in 92 of 131 starting months. Among valued stocks, the model's top ten include 3.92 of the ten best performers on average, compared with 3.13 by chance. Across the full market the difference, 2.79 versus 2.34, is statistically inconclusive. On average, 3.01 of the best performers fall outside the model's coverage.
 
-A portfolio of the top ten stocks, each held while it remains in the top fifteen, earns 18.95\% a year after commissions, against 16.08\% for the universe of valued and traded firms, equally weighted, a gap that is not significant. Before costs, it beats 699 of 1,000 random portfolios on both return and return per unit of volatility. The gain comes from stock selection within each industry group (3.45 points before costs, while group weights add only 0.10), and little from the model's preference for banks.
-
-The earnings yield alone retains much of the information. Payout and risk nevertheless change about 37\% of the selected stocks and what the ranking sees within each group. The model ranks industry, distribution and services well. For banks, the link is positive but too weak to conclude. It says little in agribusiness and in energy, telecoms and water.
-
-The ranking is therefore useful to screen companies for in-depth analysis and to compare firms within the same group. It misjudges low-payout firms, firms emerging from a loss and firms whose earnings follow commodity prices.
-
-\textbf{Keywords:} Gordon growth model, dividend discount model, Damodaran, valuation, BRVM, WAEMU, stock selection.
+The clearest pattern is a lower share of bottom-third performers. Earnings yield alone retains much of the ranking information. We find no clear incremental contribution from payout or risk overall. A ten-stock portfolio with a top-fifteen retention rule earns 18.95\% annually after commissions versus 16.08\% for the eligible universe. This difference is not significant. The broader liquidity-screened market earns 18.99\%. The ranking may help screen stocks for further analysis.
 \end{otherlanguage}
 
 \clearpage
-\tableofcontents
-\clearpage
 \input{corps}
-\input{annexes}
+\clearpage
+\input{sources}
 \end{document}

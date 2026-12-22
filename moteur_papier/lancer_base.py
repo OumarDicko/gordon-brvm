@@ -64,7 +64,13 @@ def _connus(t, m):
     loc = g.groupby('exercice').norme.transform(lambda s: (s != 'IFRS').any())
     g = g[~((g.conso == 0) & (g.norme == 'IFRS') & loc)]
     der = g.groupby('exercice', as_index=False).last()   # dernière valeur non vide de chaque colonne
-    doc = g.drop_duplicates('exercice', keep='last').set_index('exercice')[['document', 'perimetre', 'source_rn', 'source_date', 'date_publication']]
+    # Rattacher la référence au résultat effectivement utilisé, sans modifier la sélection
+    # des montants. Un rapport plus récent peut ne contenir que le bilan.
+    col = 'rn_courant' if OPT.get('rn_courant') else ('rn_hors_hao' if OPT.get('rn_hors_hao') else 'rn')
+    docs = g.drop_duplicates('exercice', keep='last').set_index('exercice')
+    source = g[g[col].notna()].drop_duplicates('exercice', keep='last').set_index('exercice')
+    doc = docs.loc[:, ['document', 'perimetre', 'source_rn', 'source_date', 'date_publication']].copy()
+    doc.loc[source.index, :] = source[doc.columns]
     return der.drop(columns=['document', 'perimetre', 'source_rn', 'source_date', 'date_publication']).join(doc, on='exercice')
 
 def _m(x): return None if pd.isna(x) else float(x) / 1e6

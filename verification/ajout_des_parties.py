@@ -5,20 +5,21 @@ from outils_calcul import charger, _nwvar
 import itertools, functools, numpy as np, pandas as pd
 part = {"E": lambda G: G.eps / G.cours, "d": lambda G: G.payout, "R": lambda G: (1 + G.rf) / (G.ke - G.rf)}
 
+NOBS = [0]
 def serie(env):
     S, R = env["S"], env["R"]; out = {}
     for m, s in S.iterrows():
         w = R.loc[m + 1: m + 12]
         if len(w) == 12:
             y = (1 + w).prod(min_count=12) - 1; v = y.notna() & s.notna()
-            if v.sum() > 2: out[m] = s[v].rank().corr(y[v].rank())
+            if v.sum() > 2: out[m] = s[v].rank().corr(y[v].rank()); NOBS[0] += int(v.sum())
     return pd.Series(out).dropna()
 
 IC = {}
 for k in range(1, 4):
     for combo in itertools.combinations("EdR", k):
         f = lambda G, c=combo: functools.reduce(lambda a, b: a * b, [part[x](G) for x in c])
-        IC["".join(combo)] = serie(charger(potentiel=f)); print('corrélation calculée pour', "".join(combo), flush=True)
+        NOBS[0] = 0; IC["".join(combo)] = serie(charger(potentiel=f)); print('corrélation calculée pour', "".join(combo), ':', NOBS[0], 'observations sur', len(IC["".join(combo)]), 'mois', flush=True)
 cle = lambda c: "".join(x for x in "EdR" if x in c)
 rows = []
 for ajout in "EdR":

@@ -1,8 +1,9 @@
-# D'où vient chaque chiffre du papier
+# D'où vient chaque chiffre du papier v27
 
 Tous les chiffres viennent des fichiers du dépôt, base des états financiers **b419** (20/12/2026). Aucun script du papier ne lit de fichier hors du dépôt. Lancer les scripts depuis la racine du dépôt, dans cet ordre :
 
 ```
+set -e
 python reproduction/beta/beta.py          # bêtas mensuels (dette et cours connus à la fin du mois)
 python moteur_papier/lancer_base.py gordon_dernier_benef_courant '{"gordon": true, "benef": "dernier", "rn_courant": true, "sans_cp_nb": true, "sans_croissance": true}'
 python moteur_papier/lancer_base.py gordon_payout_un        '{"gordon": true, "benef": "dernier", "rn_courant": true, "sans_cp_nb": true, "sans_croissance": true, "payout_un": true}'
@@ -15,8 +16,14 @@ python -c "import pandas as pd; pd.read_pickle('richesse_v8.pkl').to_csv('riches
 cd moteur_papier && python dividende_eco.py && cd ..
 python contre_calcul/audit.py                 # contre-calcul indépendant : refait les portefeuilles et vérifie l'égalité avec calculs_papier (écart < 1e-10)
 python contre_calcul/extensions/tests.py
-for s in seuils_de_sortie tirages_et_attribution titres_retrouves titres_retrouves_cote variantes_du_modele plus_fortes_hausses prevision_dividende part_distribuee_et_avril_juin documents_sans_date parts_des_familles toute_la_cote rang_du_premier dividende_reel_sur_cours parties_seules ablation ajout_des_parties annees_retirees bas_du_classement composition_du_bas regle_du_quinzieme top10_contre_cote elements_non_courants controle_ddmst; do python verification/$s.py; done
-cd papier && python figures_texte.py && python figures_annexes.py && xelatex gordon_brvm_xelatex.tex
+for s in seuils_de_sortie tirages_et_attribution titres_retrouves titres_retrouves_cote variantes_du_modele plus_fortes_hausses prevision_dividende part_distribuee_et_avril_juin documents_sans_date parts_des_familles toute_la_cote rang_du_premier dividende_reel_sur_cours parties_seules ablation ajout_des_parties annees_retirees bas_du_classement composition_du_bas regle_du_quinzieme top10_contre_cote elements_non_courants controle_ddmst dates_imputees_anciens societes_retirees sans_les_meilleurs comparaisons_v27; do python verification/$s.py; done
+python verification/controle_v27.py
+cd papier && python figures_texte.py && python figures_annexes.py && python figures_v27.py
+for document in gordon_brvm_xelatex annexes_xelatex; do
+  xelatex -halt-on-error "$document.tex" && xelatex -halt-on-error "$document.tex" || exit 1
+done
+cp gordon_brvm_xelatex.pdf Gordon_BRVM.pdf
+cp annexes_xelatex.pdf Gordon_BRVM_Annexes.pdf
 ```
 
 La ligne `richesse_v8.csv` recrée, avant `audit.py`, le fichier lu par le contre-calcul (une colonne par portefeuille). Durée totale : environ 25 minutes.
@@ -49,16 +56,45 @@ Les feuilles de `donnees/donnees_papier.xlsx` sont préparées une fois par `out
 | Chaque partie de la formule seule ; ablation complète, 7 combinaisons (tableau d'ablation) | `verification/parties_seules.py`, `verification/ablation.py` → `ablation.csv` |
 | Ce que chaque partie change à la corrélation quand on l'ajoute aux autres (annexe D.3) | `verification/ajout_des_parties.py` → `ajout_des_parties.csv` |
 | Corrélation sans 2016, sans 2022 et par année de départ (section 4, annexe B.4) | `verification/annees_retirees.py` → `annees_retirees.csv` |
-| Haut et bas du classement (section 8, annexe B.6) | `verification/composition_du_bas.py`, `verification/bas_du_classement.py` |
+| Haut et bas du classement (section 8, annexe B.6 ; résultats qui sautent : figure de B.6) | `verification/composition_du_bas.py`, `verification/bas_du_classement.py` → `bas_du_classement_groupes.csv` |
 | Rééquilibrages où le premier du classement n'est pas acheté (annexe C.1) | `verification/regle_du_quinzieme.py` |
 | Top 10 contre la médiane de toute la cote (section 4) | `verification/top10_contre_cote.py` → `top10_contre_cote.csv` |
 | Tableau des éléments non courants (annexe A.2) | `verification/elements_non_courants.py` |
 | Seuils de sortie, distance à la valeur (fichiers lus par les figures) | `verification/seuils_de_sortie.py` → `seuils_sortie.csv` ; `verification/titres_retrouves.py` → `distance_valeur.csv` |
 | Dividende des banques selon leurs fonds propres (annexe E.4) | `moteur_papier/dividende_eco.py` → `dividende_eco.xlsx` |
 | Contrôle contre le fichier ddmst.xls de Damodaran (15 valorisations, section 3) | `verification/controle_ddmst.py` → `controle_ddmst.csv` (fichier de Damodaran dans `reproduction/damo/ddmst.xls`, recalculé par LibreOffice) |
+| Valorisations dont la part distribuée utilise un ancien exercice sans date propre (annexe A.7, 346 valorisations) | `verification/dates_imputees_anciens.py` → `dates_imputees_anciens.csv` |
+| Corrélation sans une ou plusieurs sociétés (section 4, annexe B.7) | `verification/societes_retirees.py` → `societes_retirees_*.csv` |
+| Portefeuille sans ses meilleurs titres de chaque année (section 5, annexe C.8) | `verification/sans_les_meilleurs.py` → `sans_les_meilleurs.csv` |
 | Figures du texte et des annexes | `papier/figures_texte.py`, `papier/figures_annexes.py`, qui lisent les fichiers ci-dessus (aucune valeur écrite en dur) |
 
-## Corrections faites après le troisième audit de ChatGPT (21/12/2026)
+## Version 27 du 22 décembre 2026
+- La couverture géographique (couverture_pib) concerne ETIT et ORGT. Elle se distingue de la disponibilité des primes parmi les pays retenus (colonne couverture, recalculable avec python reproduction/macro/construire_macro.py). Le fichier des primes du dépôt est conservé tel quel.
+
+- Le texte et les annexes ont une numérotation indépendante. Les bibliographies et renvois sont portés par les sources de chaque PDF. Les anciennes rubriques ci-dessous documentent les versions antérieures.
+- La dernière pièce contenant le résultat choisi fournit désormais son nom et sa date dans `moteur_papier/lancer_base.py`. Vérification sur les cinq calculs et leurs trois dérivés : 15 changements de référence par fichier, sur les mêmes lignes (BOAS 9, BNBC 4, ONTBF 2). Aucun changement de valeur.
+- `verification/bas_du_classement.py` traite les publications disponibles à la date de chaque classement, y compris pour l’exercice précédent. Le diagnostic rétrospectif « cours sans explication » reste séparé. Le fichier `bas_sensibilite.csv` conserve les mois vides pour les retards, mais les exclut de la moyenne. Avec les 59 résultats antérieurs inconnus, t = −2,06. En les retirant, t = −1,95. Le texte donne les deux calculs.
+- `verification/controle_v27.py` vérifie les références des résultats et les statistiques clés. Dans cette édition, la feuille de prévision et le CSV de dividendes utilisent la même fonction que le papier.
+- `verification/comparaisons_v27.py` produit les comparaisons des gagnants et des tiers et teste les écarts entre corrélations sur les mêmes dates. Le tirage restreint et les deux contrastes sectoriels sont exploratoires. Les seuils individuels ne corrigent pas les comparaisons multiples.
+- `verification/toute_la_cote.py` exporte `cote_liquide.csv`. Les figures de lecture se trouvent dans `papier/figures_v27.py`. Utiliser le bloc complet ci-dessus.
+- Les 9 000 tirages de sociétés, les retraits ciblés et les scénarios de titres manquants sont des diagnostics de sensibilité. Les plus fortes performances annuelles sont identifiées a posteriori.
+
+## Ajout de la v26 (22/12/2026)
+
+- Annexe B.6 et section 8 : le bas du classement sans les sociétés dont le résultat courant a doublé, a été divisé par deux ou a changé de signe (rang futur 42,15, écart au hasard −8,25, $t=-2{,}04$). Script `verification/bas_du_classement.py`, qui lit les résultats courants de chaque exercice dans la base (dernier document publié de l'exercice, comptes consolidés quand il y en a).
+
+## Corrections de la v25, après le quatrième audit de ChatGPT (22/12/2026)
+
+- Section 9 : une société n'est pas valorisée quand son résultat courant (et non son résultat net) du dernier exercice publié est négatif ou nul.
+- Annexe D.3 : les 4 684 valorisations donnent 4 237 observations avec douze rendements, sur 131 mois de départ (`ajout_des_parties.py` les compte).
+- Annexe A.7 : les 112 valorisations portent sur le document du dernier exercice. Test élargi aux anciens exercices de la part distribuée : 346 valorisations en tout, chez qui le résultat reste du même ordre (`dates_imputees_anciens.py`).
+- Annexe A.4 : poids des pays ramenés à 100 % pour Ecobank Transnational et Orange Côte d'Ivoire (158 valorisations, couverture d'au moins 85,39 %). `construire_macro.py` écrit aussi la couverture des primes (colonne `couverture`).
+- Annexe B.4 : $t$ sans 2016 / sans 2022 avec les retards comptés en mois du calendrier (1,63 ; 1,76 ; 1,20).
+- Section 4 : le test du top 10 contre la cote exige douze rendements, comme le reste du papier (60,31 %, $t=3{,}12$).
+- Annexes B.7 et C.8 : retrait de sociétés et retrait des meilleurs titres de chaque année.
+- Scripts : contrôle des primes sans faux écarts (feuille PRS, noms du Congo) ; volatilité et Sharpe de `chiffres_v8.json` avec le premier mois ; feuille de prévision retirée de `dividende_eco.xlsx` (le papier utilise `prevision_dividende.py`) ; `bas_du_classement.py` lit les résultats de chaque exercice dans la base et prend le bon hasard ; `requirements.txt`.
+
+## Corrections de la v24, après le troisième audit de ChatGPT (21/12/2026)
 
 - Valorisations sans date propre : 112 et non 100. Un rapport du groupe BOA sert à plusieurs banques ; `verification/documents_sans_date.py` identifie maintenant chaque cas par société, exercice et document (12 mois de BOA Mali manquaient). Corrélation 0,12 (t = 1,995), avance de 1,91 point.
 - Annexe B.6 : le rang moyen au hasard vaut 50 × (N+1)/N, soit 51,57 en moyenne, et non 50. Écarts refaits par `verification/composition_du_bas.py`. Les parts par tiers (77,13 % et 53,26 %) sont obtenues avec pandas 3 ; avec pandas 2.3.3, les ex aequo tombent autrement (75,58 % pour la première).
@@ -69,14 +105,14 @@ Les feuilles de `donnees/donnees_papier.xlsx` sont préparées une fois par `out
 ## Relance complète et contrôle de chaque chiffre du papier (21/12/2026), v23
 
 - Toute la chaîne ci-dessus relancée sur une copie : résultats identiques à ceux du dépôt (écart relatif < 10⁻¹¹).
-- Chiffres du papier corrigés parce qu'ils ne suivaient pas les sorties : sources des bêtas sur les 4 684 valorisations (94,43 % et 5,57 %), années où Gordon fait mieux que le hasard (sept sur onze), au moins quatre gagnants sur toute la cote au hasard (21), corrélation sans les valorisations sans date propre (0,12 ; effectif corrigé ensuite, voir ci-dessus), valorisations ajoutées (467), places manquées (60,84 % et 45,65 %), cas des plus fortes hausses (annexe F.1).
+- Chiffres du papier corrigés parce qu'ils ne suivaient pas les sorties : sources des bêtas sur les 4 684 valorisations (94,43 % et 5,57 %), années où Gordon fait mieux que le hasard (sept sur onze), au moins quatre gagnants sur toute la cote au hasard (21), corrélation sans les valorisations sans date propre (0,12 ; effectif corrigé ensuite, voir v24), valorisations ajoutées (467), places manquées (60,84 % et 45,65 %), cas des plus fortes hausses (annexe F.1).
 - Coût d'impact : les t de `calculs_papier/calc_v8b.py` comptent maintenant le premier mois, comme les autres (0,68, 0,53 et 0,42).
 
 ## Contrôles faits le 21/12/2026 (v23, après les audits de ChatGPT et de Claude Science)
 
 - Éditions de Damodaran : `reproduction/damo/dates_editions.py` lit la date de mise à jour écrite dans chaque fichier ; une édition ne sert qu'à partir de la fin du mois de cette date (avant : un an trop tôt). `reproduction/macro/construire_macro.py` refait les primes mensuelles et vérifie qu'aucune édition ne sert avant sa mise à jour ; `reproduction/macro/extraire_primes.py` retrouve chaque prime dans son fichier.
 - Le test commence en janvier 2015 (4 684 valorisations, rendements de février 2015 à novembre 2026) : avant, Damodaran ne donne pas de prime pour la Côte d'Ivoire et six autres pays sans note.
-- Pour les gagnants retrouvés et le rang du premier, le classement couvre toutes les sociétés valorisées à la date. Pour le top 10 contre la cote, les deux extrémités du classement exigent cinq séances avec échange. La médiane couvre toute la cote. Ce test accepte onze rendements mensuels sur douze, tandis que les corrélations exigent les douze (4 237 observations sur 131 mois). Les tests de rendement des portefeuilles incluent le premier des 142 mois.
+- Gagnants retrouvés, rang du premier, top 10 contre la cote : le classement porte sur toutes les sociétés valorisées à la date. Statistiques t du papier sur les 142 rendements mensuels, premier mois compris.
 - Scripts renommés d'après leur résultat ; `papier_v8` → `calculs_papier`, `audit_v10` → `contre_calcul`.
 
 ## Contrôles faits le 20/12/2026 (v22, base b419)

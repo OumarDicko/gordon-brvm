@@ -12,9 +12,10 @@ for m in S.index:
     if N <= 10: continue
     fut = (1 + f.loc[:, ok[ok].index]).prod() - 1
     rg = fut.rank(ascending=False)                       # 1 = meilleur rendement
-    ordre = [t for t in val.sort_values(ascending=False).index[:10] if t in rg.index]
+    ordre = val.sort_values(ascending=False).index[:10]
     tous = (rg - 1) / (N - 1)   # hasard exact du mois, même règle (rangs moyens en cas d'ex aequo)
     for k, t in enumerate(ordre, 1):
+        if t not in rg.index: continue
         rows.append(dict(m=m, N=N, rang_gordon=k, rang_reel=rg[t], pct=(rg[t] - 1) / (N - 1), h_moitie=(tous <= 0.5).mean(), h_quart=(tous >= 0.75).mean()))
 D = pd.DataFrame(rows); p1 = D[D.rang_gordon == 1]
 print('mois', p1.m.nunique(), 'N moyen', round(p1.N.mean(), 1))

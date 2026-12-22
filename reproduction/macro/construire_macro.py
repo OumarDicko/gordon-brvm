@@ -37,8 +37,10 @@ for i, r in H.iterrows():
     v = pd.Series({c: mm['crp_' + c] if 'crp_' + c in mm.index else b.get(c, np.nan) for c in w})
     g = G.loc[r.annee_pib, w]; we = g / g.sum(); ok = v.notna()
     H.at[i, 'crp'] = (we[ok] * v[ok]).sum() / we[ok].sum()
+    H.at[i, 'couverture'] = we[ok].sum()   # part du PIB des pays du groupe qui ont une prime ; les poids connus sont ramenés à 100 %
 H.to_csv(os.path.join(P, 'crp_holdings_pib_mensuel.csv'), index=False)
 print('crp_holdings_pib_mensuel.csv :', len(H), 'lignes', flush=True)
+print(f"couverture incomplète : {(H.couverture < 1 - 1e-12).sum()} lignes groupe-mois, couverture minimale {100 * H.couverture.min():.2f} %", flush=True)
 # contrôle : aucune édition utilisée avant sa mise à jour
 assert (pd.to_datetime(M.edition_damodaran) <= pd.to_datetime(M.mois)).all()
 print('contrôle des dates : aucune édition utilisée avant sa mise à jour')
