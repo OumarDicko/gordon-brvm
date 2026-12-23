@@ -5,13 +5,15 @@ Code et données du papier SANKORE (Oumar Dicko, décembre 2026). Le papier appl
 **Version 27 · décembre 2026 · base b419**  
 [Article, 13 pages](papier/Gordon_BRVM.pdf) · [Annexes techniques](papier/Gordon_BRVM_Annexes.pdf) · [Calculs et révisions](verification/LISEZMOI.md)
 
-Cette édition reprend la [v26 de référence](https://github.com/OumarDicko/brvm-ddm/tree/b0ea014b57feedf5e1f333e85152c911b467da18). Les deux PDF se compilent séparément. Les graphiques utilisent le noir, le gris et le blanc. Les 15 références de résultat corrigées ne changent aucune valorisation. Les résultats des tests exploratoires et leurs limites figurent dans les annexes B et E.
+[Revue des seuils et des figures](verification/seuils/LISEZMOI.md) · [Figures avant et après](papier/Comparaison_figures.pdf)
+
+Cette édition reprend la [v26 de référence](https://github.com/OumarDicko/brvm-ddm/tree/b0ea014b57feedf5e1f333e85152c911b467da18). Les deux PDF se compilent séparément. Les graphiques utilisent le noir, le gris et le blanc. Les 15 références de résultat corrigées ne changent aucune valorisation. Les résultats des tests exploratoires et leurs limites figurent dans les annexes B et E. Le test exploratoire des seuils est présenté dans la section 8.
 
 ## Organisation
 
 | Dossier | Contenu |
 |---|---|
-| `papier/` | Source LaTeX du papier (`gordon_brvm_xelatex.tex` et `annexes_xelatex.tex`), figures (`fig/`, `figA/`) et scripts qui les produisent à partir des fichiers de calcul (`figures_texte.py`, `figures_annexes.py`, `figures_v27.py`) |
+| `papier/` | Source LaTeX du papier (`gordon_brvm_xelatex.tex` et `annexes_xelatex.tex`), figures (`fig/`, `figA/`) et scripts qui les produisent à partir des fichiers de calcul (`figures_texte.py`, `figures_annexes.py`, `figures_v27.py`, `figures_lecture.py`) |
 | `brvm_ddm/` | Références des sociétés (pays, banque ou non, secteur de Damodaran, nombre d'actions) et lecture datée des comptes |
 | `donnees/` | Un classeur, `donnees_papier.xlsx` : une feuille par table (comptes par document avec leur emplacement dans le PDF, dates de publication, éléments non courants, totaux reconstitués, part du groupe de Sonatel, Oragroup et ETI) et une feuille `lisez_moi` qui décrit chacune |
 | `moteur_papier/` | Le moteur de valorisation : `lancer_base.py` produit les valorisations mensuelles d'une version du modèle |
@@ -43,7 +45,8 @@ python contre_calcul/audit.py                 # contre-calcul indépendant : ref
 python contre_calcul/extensions/tests.py
 for s in seuils_de_sortie tirages_et_attribution titres_retrouves titres_retrouves_cote variantes_du_modele plus_fortes_hausses prevision_dividende part_distribuee_et_avril_juin documents_sans_date parts_des_familles toute_la_cote rang_du_premier dividende_reel_sur_cours parties_seules ablation ajout_des_parties annees_retirees bas_du_classement composition_du_bas regle_du_quinzieme top10_contre_cote elements_non_courants controle_ddmst dates_imputees_anciens societes_retirees sans_les_meilleurs comparaisons_v27; do python verification/$s.py; done
 python verification/controle_v27.py
-cd papier && python figures_texte.py && python figures_annexes.py && python figures_v27.py
+python verification/seuils/calcul.py
+cd papier && python figures_texte.py && python figures_annexes.py && python figures_v27.py && python figures_lecture.py
 for document in gordon_brvm_xelatex annexes_xelatex; do
   xelatex -halt-on-error "$document.tex" && xelatex -halt-on-error "$document.tex" || exit 1
 done
