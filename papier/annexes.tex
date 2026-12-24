@@ -306,6 +306,33 @@ Capital & Portefeuille principal & Univers & Écart & $t$ & Significatif\\
 \caption{Rendement net annuel du portefeuille principal sans ses meilleurs titres de chaque année civile, trois tranches, après frais. Script \texttt{verification/sans\_les\_meilleurs.py}.}\label{fig:a_sans_meilleurs}
 \end{figure}
 
+\clearpage
+\apar{C9}{C.9}{Le portefeuille avec marge (section 8).}À la fin de chaque mois, on compare le cours de chaque action à la valeur que Gordon vient de calculer. Si l’action coûte 100 F, on l’achète ou on en rachète quand cette valeur dépasse 110 F pour la marge de 10\,\%, ou 120 F pour celle de 20\,\%. Dans les deux cas, on vend quand le cours atteint ou dépasse la dernière estimation, même si elle a changé depuis l’achat.
+
+Si Gordon ne peut plus estimer la valeur d’une action déjà détenue, on la garde. Les titres que l’on garde sans en racheter conservent leur poids dans le portefeuille. On répartit le reste du capital à parts égales entre les titres que l’on peut acheter. S’il n’y en a aucun, l’argent reste disponible et ne rapporte pas d’intérêt.
+
+\begin{center}\small
+\begin{tabular}{@{}lrrr@{}}
+\toprule
+ & Marge de 10\,\% & Marge de 20\,\% & Principal\\
+\midrule
+Premier mois investi & oct. 2017 & nov. 2017 & févr. 2015\\
+Titres détenus en moyenne une fois investi & 14,31 & 12,83 & 11,78\\
+Rendement annuel net & 17,92\,\% & 22,05\,\% & 18,62\,\%\\
+Volatilité annuelle & 23,32\,\% & 22,84\,\% & 19,68\,\%\\
+Perte maximale & $-40{,}89$\,\% & $-36{,}90$\,\% & $-42{,}28$\,\%\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+\textbf{Limiter chaque achat.} Dans une autre simulation, on ne rachète pas de titres déjà détenus. On partage l’argent disponible à parts égales entre les nouveaux titres, sans consacrer plus de 10\,\% du portefeuille à chacun. Le rendement annuel après commissions atteint alors 15,75\,\% avec la marge de 10\,\% et 16,35\,\% avec celle de 20\,\%.
+
+\textbf{Le poids de Sucrivoire.} Avec la marge de 20\,\% et sans limite par achat, le portefeuille gagne 27,87\,\% au total de 2016 à 2019. Sans Sucrivoire, ce gain tombe à 3,30\,\%.
+
+\textbf{Le classement sur 100.} Chaque mois, on classe les titres éligibles selon leur rendement des douze mois suivants, dividendes compris, même si le portefeuille les revend plus tôt. Pour $n$ titres, celui qui occupe le rang $r$ en partant du moins bon reçoit $100(r-0{,}5)/n$ points. Les ex æquo partagent le rang moyen.
+
+On compare la note moyenne des titres au-dessus du seuil de 10\,\% à celle des autres titres éligibles. On retient les mois où chaque groupe compte au moins trois titres. Sur ces 94 mois, l’écart moyen est de 8,28 points. Comme deux périodes de douze mois consécutives ont onze mois en commun, on en tient compte dans le calcul de la précision de cet écart ($t=2{,}79$, méthode de Newey et West à onze retards).
+
 \par\bigskip
 \section*{Annexe D. D'où vient l'information (section 6)}\addcontentsline{toc}{section}{Annexe D. D'où vient l'information}
 

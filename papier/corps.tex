@@ -110,21 +110,25 @@ La perte maximale observée atteint 42,28\,\% pour Gordon, 58,87\,\% pour l'univ
 \textbf{Exécution.} L'exécution à la clôture de la séance suivante donne 18,65\,\% contre 15,90\,\%. En gelant également les ajustements sans échange, ces rendements passent à 16,87\,\% et 15,12\,\%. Séparément, l'impact des ordres, estimé sur quinze séances de 2026, ramène l'avance à 2,08 points pour 10 millions de F CFA et à 1,31 point pour 100 millions. Ces simulations dépendent de la profondeur observée sur une courte période (annexes C.6 et C.7).
 
 \clearpage
-\section{D'où vient l'information ?}
+\begingroup\setlength{\parskip}{0.24em}\setlength{\intextsep}{5pt}\section{D'où vient l'information ?}\small
 L'équation (3) combine le bénéfice sur cours, la part distribuée et le facteur de risque. Nous reprenons les mêmes 4\,756 valorisations, dates et règles de portefeuille pour comparer les sept combinaisons possibles. L'ordre des lignes suit la corrélation avec les rendements futurs.
 
-\graphique[1]{fig/composantes}{Avec le risque seul, le portefeuille rapporte 2,64 points de plus par an que l’univers éligible, après commissions.}
+\graphique[0.90]{fig/composantes}{Avec le risque seul, le portefeuille rapporte 2,64 points de plus par an que l’univers éligible, après commissions.}
 
 \textbf{Le bénéfice sur cours.} À lui seul, il atteint une corrélation de 0,14 et un rendement annuel de 19,93\,\%, contre 0,13 et 18,62\,\% pour Gordon. Le rendement de la variante sans part distribuée atteint 22,61\,\%. Son écart avec Gordon n'est pas significatif ($t=-1{,}22$ pour Gordon moins cette variante). Les tests ne permettent pas d'établir un apport supplémentaire du risque ou de la distribution sur l'ensemble des titres (annexe D.3).
 
 \textbf{Les mêmes titres ?} Les deux portefeuilles fondés sur la formule complète et sur le seul bénéfice rapporté au cours ont en moyenne 6,11 titres en commun par tranche. Pour passer de l'un à l'autre, il faudrait réaffecter en moyenne 38,10\,\% du capital. Les deux classements choisissent donc en partie des sociétés différentes.
+
+La distribution et le risque changent surtout les secteurs détenus. La distribution éloigne des banques, qui versent une part plus faible de leur bénéfice. Le risque en rapproche, car leur bêta est plus bas. Les deux effets se compensent en grande partie dans Gordon complet.
+
+\graphique[1]{fig/banques_v29}{Quand on ajoute la distribution au bénéfice sur cours, la part moyenne des banques et sociétés financières passe de 59,35\,\% à 37,01\,\%.}
 
 \textbf{Le modèle prévoit-il le prochain dividende mieux que le dernier dividende versé ?} Nous comparons au dividende suivant la prévision du modèle, $BPA\times d\times(1+g)$, et le dernier dividende connu. Lorsque la société verse un dividende deux années de suite, l'erreur médiane du modèle atteint 21,55\,\% chez les banques et 25,32\,\% ailleurs. Reconduire le dernier dividende donne des erreurs de 17,58\,\% et 20,00\,\%. Cette règle simple fait mieux dix années sur douze chez les banques comme ailleurs (annexe D.5). Ce test ne couvre pas les interruptions de dividende.
 
 \textbf{Le cours rejoint-il l'estimation ?} Après douze mois, le cours se rapproche de la valeur initiale dans 54,73\,\% des cas du portefeuille, contre 50,20\,\% dans l'univers éligible. Une hausse générale peut suffire à rapprocher de leur estimation les titres initialement décotés. La comparaison ne démontre donc pas la justesse de la valeur calculée (annexes D.1 et D.2).
 
 \clearpage
-\section{Où le modèle marche-t-il ?}
+\endgroup\section{Où le modèle marche-t-il ?}
 
 \textbf{Le classement à l'intérieur des familles.} Les secteurs de Damodaran sont trop petits pour mesurer le classement secteur par secteur, puisqu'hormis les banques aucun ne compte plus de trois sociétés. Nous regroupons donc les sociétés en quatre familles de secteurs et mesurons la corrélation de rang à l'intérieur de chacune.
 
@@ -143,7 +147,7 @@ Avant frais, le choix des titres au sein de chaque famille apporte 3,43 points p
 \textbf{Le dividende des banques.} La part distribuée varie avec la capitalisation des banques. Chaque année de 2013 à 2025, les banques qui ont le plus de fonds propres par rapport à leurs crédits à la clientèle distribuent davantage que les autres, avec une part médiane de 59,17\,\% du bénéfice en moyenne sur les treize exercices, contre 45,17\,\%. Les banques, dans leur ensemble, changent aussi leur part distribuée moins brutalement que les autres sociétés : elle varie de plus de 20 points d'une année à l'autre dans 15,62\,\% des cas, contre 28,27\,\%.
 
 \clearpage
-\begingroup\setlength{\parskip}{0.30em}\section{Ce qu'un investisseur peut en faire}
+\begingroup\setlength{\parskip}{0.24em}\setlength{\intextsep}{5pt}\section{Ce qu'un investisseur peut en faire}
 
 \textbf{Trier avant d'analyser.} Le classement fournit une liste de sociétés à étudier. Son intérêt apparaît surtout lorsqu'on considère les dix premières ensemble. Le titre classé premier peut finir parmi les derniers. Dans le bas du classement, les sociétés qui distribuent peu et les variations brutales du résultat exigent un examen particulier.
 
@@ -151,13 +155,15 @@ Avant frais, le choix des titres au sein de chaque famille apporte 3,43 points p
 
 \textbf{Comparer les hypothèses.} Pour chaque société, l'analyste peut examiner ce que changent la distribution, le risque et le choix du bénéfice. Un écart important avec le classement par bénéfice sur cours invite à vérifier la politique de dividendes et le caractère durable du résultat.
 
-\textbf{Acheter avec une marge.} Sur 60 entrées du portefeuille principal, 20 concernent des titres jugés surévalués, dont 17 avant octobre 2017, y compris les dix achats initiaux. Pendant 29 des 31 premiers mois, aucun titre éligible n'est sous-évalué. Dans la variante mensuelle, on achète ou renforce au-dessus du seuil de potentiel et on vend dès que le cours atteint ou dépasse la valeur révisée. Sans valorisation, on conserve le titre. Les lignes non renforçables gardent leur poids. Le solde est partagé également entre les titres achetables ou reste liquide sans intérêt.
+\textbf{Acheter avec une marge.} Sur 60 achats, le portefeuille principal en fait 20 à un prix que Gordon juge trop élevé, dont 17 avant octobre 2017. Une pratique courante consiste à exiger une marge. Avec une marge de 10\,\%, on achète une action à 100 F si Gordon l’estime à plus de 110 F. La même règle vaut pour en racheter. On vend quand le cours atteint ou dépasse la valeur estimée en fin de mois.\footnote{Voir l’annexe C.9, page 13 des annexes, pour les règles et le calcul du classement sur 100.}
 
-\graphique[0.90]{fig/seuils}{De 2016 à 2019, le seuil de 20\,\% gagne 27,87\,\% au total, contre 3,30\,\% sans Sucrivoire. Cette fenêtre exclut 2015, où le classement principal gagne 35,27\,\% et le seuil 0\,\%.}
+Aucun titre éligible ne remplit cette condition d’achat avant septembre 2017. Le portefeuille reste donc en espèces pendant la hausse de 2015.
 
-Au seuil de 20\,\%, le portefeuille reste liquide les 33 premiers mois d'affilée, de janvier 2015 à septembre 2017. Fin novembre 2017, BOA CI pèse 57,77\,\%. Le rendement annuel est de 22,05\,\% contre 21,42\,\% pour le classement au même rythme mensuel. L'avance n'est significative ni face à ce classement ($t=0{,}20$), ni face au portefeuille principal ($t=0{,}78$). Elle dépend du seuil. Les rendements sont de 19,40\,\% à 15\,\%, 18,30\,\% à 30\,\% et 28,09\,\% à 35\,\%. Avec des achats limités à 10\,\% par nouvelle ligne et sans rééquilibrage des titres détenus, le seuil de 20\,\% rapporte 16,35\,\%.
+\graphique[0.96]{fig/marges_v29}{Avec une marge de 10\,\%, les 100 F placés en janvier 2015 rapportent 17,92\,\% par an jusqu’en novembre 2026, dividendes réinvestis et commissions déduites.}
 
-\textbf{Après la baisse.} Au seuil de 10\,\%, 13 des 17 titres détenus fin 2019 étaient en perte depuis leur achat. Conservés jusqu'à fin 2021, dividendes réinvestis et hors frais, 10 de ces 13 titres auraient battu la médiane des 17 titres éligibles non détenus fin 2019, eux aussi conservés deux ans (rendements médians de 85,46\,\% contre 42,84\,\%).
+\graphique[0.96]{fig/achats_v29}{Dans 27 cas, le cours a monté et la cible a baissé. Le titre a été vendu sous la cible de départ.}
+
+Sur 94 mois, les titres au-dessus du seuil de 10\,\% devancent les autres titres éligibles de 8,28 points en moyenne au classement sur 100 des rendements à douze mois.
 
 \textbf{Risque d'interprétation.} Le résultat le plus favorable parmi plusieurs règles de sortie ou plusieurs variantes peut refléter les particularités de la période. Pour évaluer la stabilité du signal, il faudra conserver les règles de sélection et confronter les classements à des rendements encore inconnus au moment de cette étude.\par\endgroup\clearpage
 \enlargethispage{1.2\baselineskip}\begingroup\setlength{\parskip}{0.22em}\section{Ce que le modèle ne voit pas}
