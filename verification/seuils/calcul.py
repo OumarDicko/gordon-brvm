@@ -10,13 +10,16 @@ S=G.pivot(index='mois',columns='ticker',values='potentiel').loc[W.index]
 P=G.pivot(index='mois',columns='ticker',values='cours').loc[W.index]
 for r in pd.read_csv(ROOT/'reproduction/hf_div/frac/ajustements.csv').itertuples():
  if r.ticker in P:P.loc[P.index<r.date_effet[:7],r.ticker]/=r.facteur
-R=pd.read_csv(ROOT/'reproduction/moteur/rendements_mensuels.csv',index_col=0).reindex_like(S).values
+R=pd.read_csv(ROOT/'reproduction/moteur/rendements_mensuels.csv',index_col=0).loc[W.index]
+R_COTE=R.copy()   # toute la cote (SVOC et TTRC compris), pour chercher les gagnants du mois ; le moteur ne valorise que les colonnes de S
+R=R.reindex_like(S).values
 # SEMC, dernier cours connu maintenu pendant le trou, reprise en janvier 2026
 tsem=S.columns.get_loc('SEMC')
 gap=(W.index>='2024-07')&(W.index<='2026-01')
 assert np.isnan(R[gap,tsem]).all() and np.isclose(P.loc['2023-12','SEMC'],700)
 R[gap,tsem]=0
 R[list(W.index).index('2026-01'),tsem]=1590/700-1
+R_COTE['SEMC']=R[:,tsem]
 E=json.load(open(OUT/'eligible.json')); dates=list(W.index); tick=S.columns; sig=S.values
 if '--direct' in sys.argv:
     px=pd.read_parquet(ROOT/'reproduction/hf_prix/data/boc_actions.parquet',columns=['date','symbole','volume'])
@@ -57,8 +60,9 @@ def simulate(rule,k,style='égal',cost=.0126,main=False):
      if buy.any():target[buy]=(1-target.sum())/buy.sum()
      if style=='plafond':target[buy]=np.minimum(target[buy],.1)
     elif style=="lots":
-     target[hold]=w[j,hold]; entrants=buy&~old
-     if entrants.any():target[entrants]=min(.10,max(0.,1-target.sum())/entrants.sum())
+     target[hold]=w[j,hold]; entrants=buy&~old; libre=1-target.sum()
+     # portefeuille déjà investi : le reste vaut environ 1e-16, pas 0 ; sans ce seuil, une ligne de poids nul est crue détenue et n'est plus jamais achetée
+     if entrants.any() and libre>1e-9:target[entrants]=min(.10,libre/entrants.sum())
     elif sel.any():target[sel]=1/sel.sum()
    tr[j]=abs(target-w[j]).sum();w[j]=target
   turnover=c@tr/c.sum()/2
@@ -66,12 +70,12 @@ def simulate(rule,k,style='égal',cost=.0126,main=False):
   weight=c@w/c.sum();now=set(np.where(weight>0)[0])
   if main and rule=='Rang':
    # Dix places par mois, partagées au prorata en cas d'égalité au dixième rang.
-   obs=pd.Series(R[i+1],index=tick).dropna()
+   obs=R_COTE.loc[dates[i+1]].dropna()
    limite=obs.nlargest(10).min()
    partage=(10-(obs>limite).sum())/(obs==limite).sum()
    for titre,v in obs[obs>=limite].items():
-    t=tick.get_loc(titre)
-    etat='Détenu' if t in now else 'Non valorisé' if np.isnan(sig[i,t]) else 'Valorisé non détenu'
+    t=tick.get_loc(titre) if titre in tick else -1
+    etat='Détenu' if t in now else 'Non valorisé' if t<0 or np.isnan(sig[i,t]) else 'Valorisé non détenu'
     mensuel.append([m,dates[i+1],titre,v,1 if v>limite else partage,etat])
   for t in sorted(set(live)-now):record(t,i,True)
   for t in sorted(now-set(live)):live[t]=i
@@ -95,20 +99,20 @@ for a in ['Rang',0,.1,.2]:
 z=pd.DataFrame(summary,columns='regle tranches style frais periode cumule annualise volatilite repli exposition nombre rotation mois_cash mois_un max_poids sans_valeur moyenne_baisse moyenne_hausse'.split())
 p=pd.DataFrame(positions,columns='regle titre achat fin duree motif cours_achat valeur_achat cours_fin valeur_fin mois_sans_valeur rendement_brut_titre'.split())
 p['comparaison_achat']=np.select([p.motif.isin(['En cours','Classement ou admissibilité']),p.cours_fin>=p.valeur_achat,p.cours_fin>p.cours_achat],['Hors calcul','Cible initiale atteinte à la vente','Cours en hausse sous la cible initiale'],'Cours stable ou en baisse')
-assert len(p.query("regle == 'Rang'"))==61 or '--direct' in sys.argv
+assert len(p.query("regle == 'Rang'"))==60 or '--direct' in sys.argv
 if '--direct' not in sys.argv:
     classement=p[p.regle=='Rang']
     assert (classement.cours_achat>classement.valeur_achat).sum()==20
     seuil=p[p.regle==.2]
-    assert len(seuil)==82 and (seuil.motif=='En cours').sum()==6
-    assert (seuil.comparaison_achat=='Cible initiale atteinte à la vente').sum()==31
-    assert (seuil.comparaison_achat=='Cours en hausse sous la cible initiale').sum()==29
+    assert len(seuil)==81 and (seuil.motif=='En cours').sum()==6
+    assert (seuil.comparaison_achat=='Cible initiale atteinte à la vente').sum()==30
+    assert (seuil.comparaison_achat=='Cours en hausse sous la cible initiale').sum()==30
 for n,b in [('synthese' ,z),('parcours',p),('mensuel',pd.concat(history).reset_index())]:b.to_csv(OUT/(n+'.csv'),index=False,sep=';',decimal=',',encoding='utf-8-sig')
 print(z[z.periode=='Total'].round(4).to_string(index=False))
 print(pd.crosstab(p.motif,p.regle).to_string())
 
 g=pd.DataFrame(mensuel,columns=['decision','mois','titre','rendement','places','etat'])
 assert np.allclose(g.groupby('mois').places.sum(),10)
-if '--direct' not in sys.argv: assert np.isclose(g.loc[g.etat=='Détenu','places'].sum(),379)
+if '--direct' not in sys.argv: assert np.isclose(g.loc[g.etat=='Détenu','places'].sum(),370.880952,atol=1e-5)
 print(g.groupby('etat').places.sum())
 g.to_csv(OUT/'gagnants_mensuels.csv',sep=';',decimal=',',index=False,encoding='utf-8-sig')

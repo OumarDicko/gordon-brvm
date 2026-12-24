@@ -28,8 +28,8 @@ start('a_glissante','Corrélation des rangs à douze mois, moyenne sur 36 classe
 q=read('correlations').moyenne36.dropna();a=ax(676,204,475,190);grid(a);a.axhline(0,color='.1',lw=1);a.plot(range(len(q)),q,color='.1',lw=1.7)
 a.set(ylim=(-.065,.36),xlim=(-2,len(q)+1),yticks=[-.05,0,.1,.2,.3],yticklabels=['−0,05','0','+0,10','+0,20','+0,30'])
 idx=[0,24,48,72,95];a.set_xticks(idx,['déc. 2017','déc. 2019','déc. 2021','déc. 2023','nov. 2025'])
-for k,s,dx,dy in [('2020-10','Oct. 2020',-83,-8),('2024-06','Juin 2024',-74,11),('2025-11','Nov. 2025',-88,-21)]:
- i=q.index.get_loc(k);a.plot(i,q[k],'ko',ms=4);a.annotate(s+'   '+sign(q[k],3),(i,q[k]),xytext=(dx,dy),textcoords='offset points',size=9,weight='bold')
+for k,s,dx,dy in [('2020-10','Oct. 2020',-92,-17),('2024-06','Juin 2024',-74,11),('2025-11','Nov. 2025',-88,-21)]:
+ i=q.index.get_loc(k);a.plot(i,q[k],'ko',ms=4);a.annotate(s+'   '+sign(q[k]),(i,q[k]),xytext=(dx,dy),textcoords='offset points',size=9,weight='bold')
 text(625,178,'+  Rangs concordants                     0  Aucun lien de rang                     −  Rangs inversés',9.5)
 text(914,430,'Dernier mois du classement sur 36 mois',9.5,h='center');save()
 start('a_titres','Parmi les dix choix de Gordon, combien finissent dans les dix premiers à douze mois ?')
@@ -54,7 +54,7 @@ text(625,176,'Population où sont classés les gagnants / population où se fait
 comparison(D.iloc[3:],['Valorisés / valorisés','Cote / cote','Cote / valorisés'],False)
 q=pd.read_csv('../verification/titres_retrouves_cote.csv')
 counts=[q.communs.sum(),(10-q.communs-q.hors_ddm).sum(),q.hors_ddm.sum()]
-assert counts==[365,551,394]
+assert counts==[366,556,388]
 for i,(n,label) in enumerate(zip(counts,['Top 10 de Gordon','Valorisés hors du top 10','Non valorisés par Gordon'])):
     text(625+i*182,463,f'{n}  {label}',9.4,True)
 save()
@@ -63,7 +63,7 @@ text(625,176,'Rendements à douze mois sur toute la cote. Les trois critères se
 comparison(D.iloc[:3],['Dans le meilleur tiers','Au-dessus de la médiane','Dans le dernier tiers'],True);save()
 start('f1','Valeur de 100 F CFA investis en janvier 2015, après commissions')
 w=read('richesse')*100;a=ax(666,192,351,209);grid(a);a.set(ylim=(0,1000),xlim=(0,142),yticks=range(0,1001,100),xticks=[0,36,72,108,142],xticklabels=['2015','2018','2021','2024','2026'])
-for k,c,ls,n,y in [('tiers1','.05','-','Premier tiers',775),('univers','.35','--','Univers',584),('tiers3','.33',':','Dernier tiers',397),('tiers2','.63','-','Deuxième tiers',270)]:
+for k,c,ls,n,y in [('tiers1','.05','-','Premier tiers',775),('univers','.35','--','Univers',584),('tiers3','.33',':','Dernier tiers',260),('tiers2','.63','-','Deuxième tiers',410)]:
  a.plot(np.arange(len(w)),w[k],color=c,ls=ls,lw=1.65);v=w[k].iloc[-1]
  a.plot([142,149],[v,y],color=c,lw=.85,clip_on=False);a.text(151,y,n+'   '+fmt(v,0),size=9,weight='bold',va='center')
 text(625,430,'Les trois tiers sont formés selon la sous-évaluation estimée par Gordon.',9.5);save()
@@ -78,9 +78,9 @@ for i,(k,n) in enumerate(zip(['net','volatilite','perte_max'],['Rendement annuel
 a.legend(loc='upper center',bbox_to_anchor=(.5,1.25),ncol=3,frameon=False);save()
 start('f5','Rendement de Gordon moins celui de l’univers éligible')
 z=pd.read_csv('../calculs_papier/annuel_v8.csv',index_col=0);text(625,180,'Avance (+) ou retard (−) en points  •  * 2015 et 2026 sont incomplètes',9.5)
-a=ax(626,197,538,201);a.set(ylim=(-28,21),xlim=(-.55,11.55),yticks=[],xticks=range(12),xticklabels=[str(q)+('*' if q in [2015,2026] else '') for q in z.index])
+a=ax(626,197,538,201);a.set(ylim=(-25,26),xlim=(-.55,11.55),yticks=[],xticks=range(12),xticklabels=[str(q)+('*' if q in [2015,2026] else '') for q in z.index])
 a.axhline(0,color='.1',lw=.65);a.bar(range(12),z.ecart,width=.63,color=['.1' if b>0 else '.65' for b in z.ecart])
-for i,b in enumerate(z.ecart):a.text(i,b+np.sign(b)*1.1,sign(b),ha='center',va='bottom' if b>0 else 'top',size=8.8,weight='bold' if i==2 else 'normal')
+for i,b in enumerate(z.ecart):a.text(i,b+np.sign(b)*1.1,sign(b),ha='center',va='bottom' if b>0 else 'top',size=8.8,weight='bold' if i==z.ecart.argmax() else 'normal')
 a.tick_params(labelsize=9);save()
 start('composantes','Corrélation à douze mois et avance annuelle sur l’univers éligible')
 data=read('ablation').sort_values('correlation',ascending=False)
@@ -90,7 +90,7 @@ for i,(k,row) in enumerate(data.iterrows()):
  y=232+30*i
  if k=='EdR':f.add_artist(plt.Rectangle((619/1200,(600-y-14)/600),547/1200,28/600,transform=f.transFigure,color='.91',zorder=-1))
  text(625,y,names[k],10,k=='EdR')
- for x,s in [(862,sign(row.correlation,3)),(979,fmt(row.rendement)+' %'),(1101,sign(row.ecart))]:text(x,y,s,10.6,k=='EdR',h='center')
+ for x,s in [(862,sign(row.correlation)),(979,fmt(row.rendement)+' %'),(1101,sign(row.ecart))]:text(x,y,s,10.6,k=='EdR',h='center')
 save()
 start('f10','Corrélation des rangs à douze mois, par famille de sociétés')
 se=pd.read_csv('../calculs_papier/secteurs_ic_v8.csv')
@@ -100,23 +100,23 @@ for i,(name,(_,v)) in enumerate(zip(['Gordon','Bénéfice / cours','Sans facteur
  for j,b in enumerate(v.IC.values[[2,1,0,3]]):
   if i==0:text(625,233+50*j,['Industrie, distribution,\nservices','Banques et finance','Agro-industrie','Énergie, télécoms, eau'][j],9.4)
   a.plot([0,b],[j,j],lw=2,color='.55');a.plot(b,j,'ko',ms=5)
-  a.text(.20 if b<0 else -.166,j,sign(b,3),size=9,ha='right' if b<0 else 'left',va='center',bbox=dict(facecolor='white',edgecolor='none',pad=.2))
+  a.text(.20 if b<0 else -.166,j,sign(b),size=9,ha='right' if b<0 else 'left',va='center',bbox=dict(facecolor='white',edgecolor='none',pad=.2))
  text(x+119*.18/.415,420,'0',9,h='center')
 save()
 
 data=pd.read_csv('../verification/seuils/synthese.csv',sep=';',decimal=',',dtype={'regle':str})
-d=data[(data.frais>0)&(((data.tranches==1)&(data['style']=='strict'))|((data.tranches==3)&(data.regle=='Rang')))]
+d=data[(data.frais==.0126)&(((data.tranches==1)&(data['style']=='strict'))|((data['style']=='égal')&(data.regle=='Rang')))]
 start('seuils','Le classement et les trois seuils d’achat, après commissions')
 for i,(period,label) in enumerate([('Total','Rendement annuel 2015–2026'),('2016–2019','Rendement cumulé 2016–2019')]):
     vals=d[d.periode==period]
-    assert list(vals.regle)==['Rang','0','0.1','0.2']
-    text(805+i*227,185,label,10,True,h='center')
-    a=ax(696+i*227,200,218,135)
-    a.set(xlim=(-35,42),ylim=(3.5,-.5),xticks=[],yticks=[])
+    assert list(vals.regle)==['Rang','Rang','0','0.1','0.2']
+    text(836+i*220,185,label,10,True,h='center')
+    a=ax(730+i*220,200,218,180)
+    a.set(xlim=(-47,56),ylim=(4.5,-.5),xticks=[],yticks=[])
     a.axvline(0,color='.45',lw=.65)
     for j,v in enumerate(100*(vals.cumule if i else vals.annualise)):
-        if not i:text(625,217+33.75*j,['Classement','Seuil 0 %','Seuil 10 %','Seuil 20 %'][j],10)
-        a.barh(j,v,color='.1' if j==3 else '.48',height=.47)
+        if not i:text(625,218+36*j,['Principal','Rang mensuel','Seuil 0 %','Seuil 10 %','Seuil 20 %'][j],10)
+        a.barh(j,v,color='.1' if j==4 else '.48',height=.47)
         a.text(v+np.sign(v)*1.4,j,sign(v)+' %',ha='left' if v>0 else 'right',va='center',size=9.4)
 save()
 

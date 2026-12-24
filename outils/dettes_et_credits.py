@@ -1,4 +1,4 @@
-"""Extrait de la base propre des états financiers (b419) les lignes de bilan dont le papier a besoin, et les range dans
+"""Extrait de la base propre des états financiers (b427) les lignes de bilan dont le papier a besoin, et les range dans
 donnees/donnees_papier.xlsx, pour que les scripts du papier ne lisent rien hors du dépôt (20/12/2026) :
 - feuille dettes_bilan : lignes de dettes financières, trésorerie passif et provisions des sociétés non bancaires,
   lues par reproduction/beta/beta.py (bêta réendetté) ;
@@ -11,7 +11,7 @@ from brvm_ddm.donnees import ecrire
 SRC = Path(os.environ.get('BRVM_PROPRE', '/tmp/propre')) / 'etats_financiers_brvm.parquet'
 print('1/3 lecture de la base propre', SRC, flush=True)
 P = pd.read_parquet(SRC, columns=['id_ligne', 'document', 'ticker', 'exercice', 'perimetre', 'norme', 'etat', 'code_harmonise', 'couverture',
-                                  'valeur_fcfa', 'copie_dans_document', 'type_tableau', 'colonne', 'libelle_imprime'])
+                                  'valeur_fcfa', 'copie_dans_document', 'tableau', 'type_tableau', 'colonne', 'libelle_imprime'])
 P['base'] = P.code_harmonise.astype(str).str.replace(r'\.\d+$', '', regex=True)
 DETTES = ['DA', 'DB', 'DC', 'DD', 'DF', 'DT', 'DQ', 'DR', 'DS', 'I_EMP_C', 'I_LOC_C', 'I_LOC', 'DF_G01', 'DD_G01', 'DD_G03', 'DA_G01', 'DA_G02']
 d = P[(P.etat == 'bilan') & P.base.isin(DETTES)].drop(columns=['colonne'])   # ordre des lignes de la base gardé : beta.py prend la première ligne d'un code

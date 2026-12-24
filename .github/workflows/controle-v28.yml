@@ -1,0 +1,23 @@
+name: Contrôle ponctuel v28
+on:
+  push:
+    branches: [v28]
+  create:
+permissions:
+  contents: read
+jobs:
+  verification:
+    if: github.ref == 'refs/heads/v28'
+    runs-on: ubuntu-latest
+    timeout-minutes: 12
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: python -m pip install numpy pandas scipy openpyxl pyarrow
+      - run: python verification/seuils/complements_seuils.py
+      - run: python contre_calcul/audit.py
+      - run: python verification/seuils/calcul.py --direct

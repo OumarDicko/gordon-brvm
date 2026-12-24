@@ -1,19 +1,20 @@
-"""Reconstruit les feuilles de donnees/donnees_papier.xlsx à partir de la base propre des états financiers (b419) :
+"""Reconstruit les feuilles de donnees/donnees_papier.xlsx à partir de la base propre des états financiers (b427) :
 dates des documents, regroupements-totaux, éléments non courants, capitaux propres et chiffres d'affaires reconstitués,
-comptes_par_document. Lancé le 20/12/2026 sur la base b419. Les outils appelés ont besoin de la base propre (BRVM_PROPRE)
+comptes_par_document. Lancé le 23/12/2026 sur la base b427. Les outils appelés ont besoin de la base propre (BRVM_PROPRE)
 et des outils de la base (BRVM_APPL : arbre.py, verifier_code.py). Les scripts du papier, eux, ne lisent que le dépôt.
 Usage : BRVM_PROPRE=... BRVM_APPL=... python3 outils/regenerer_donnees.py ; puis python3 outils/dettes_et_credits.py"""
 import pandas as pd, sys, os, subprocess
 from pathlib import Path as _P; R=str(_P(__file__).resolve().parent.parent); sys.path.insert(0,R); os.chdir(R)
 PROPRE=os.environ.get('BRVM_PROPRE','/tmp/propre'); APPL=os.environ.get('BRVM_APPL','/tmp/appl')
 from brvm_ddm.donnees import lire, ecrire
-P=pd.read_parquet(PROPRE+'/etats_financiers_brvm.parquet'); B=pd.read_parquet(APPL+'/b419.parquet')
+P=pd.read_parquet(PROPRE+'/etats_financiers_brvm.parquet'); B=pd.read_parquet(APPL+'/b427.parquet')
 al={}
 for doc,a in B[['document','autre_nom_fichier']].dropna().drop_duplicates().itertuples(index=False):
     for x in str(a).split(';'):
         if x.strip(): al[x.strip()]=doc
 mc=P.drop_duplicates(['document','ticker','perimetre','norme']).set_index(['document','ticker','perimetre','norme']).modele_codes
-print('1/6 dates des documents (noms de b419)',flush=True)
+subprocess.run(['python3','outils/completer_non_courants.py'],check=True)   # décisions des éléments non courants pour les documents IFRS récents (24/12/2026)
+print('1/6 dates des documents (noms de b427)',flush=True)
 d=lire('dates_documents',dates=['date_publication'])
 m=~d.document.isin(P.document)&d.document.isin(al)
 d.loc[m,'methode_date']=d.loc[m,'methode_date'].astype(str)+' ; nom du fichier changé en b391 (même empreinte SHA-256), ancien nom : '+d.loc[m,'document']
@@ -33,8 +34,11 @@ for etat,f,s,col,excl in [('bilan','cp_reconstitues','capitaux_propres_reconstit
     subprocess.run(['python3','outils/reconstituer_totaux.py'],check=True,capture_output=True,env=dict(os.environ,ETAT=etat))
     n=pd.read_csv(f'/tmp/gem/{f}.csv'); n=n[~n.code.isin(excl)].copy()
     n['modele_codes']=[mc.get(k,v) for k,v in zip(zip(n.document,n.ticker,n.perimetre,n.norme),n.norme)]
+    n=n.assign(_t=pd.to_numeric(n.tableau,errors='coerce').fillna(0)).sort_values('_t',kind='stable').drop_duplicates(['document','ticker','perimetre','norme']).drop(columns='_t').sort_index()   # état complet avant tableau résumé
     n=n.rename(columns={'cp':col})[['document','ticker','exercice','perimetre','modele_codes','tableau','code',col,'formule','membres']]
     ecrire(s,n); n.to_csv(f'donnees/{s}.csv',index=False); print('   ',s,len(n),flush=True)
+subprocess.run(['python3','outils/cp_groupe_pcb96.py'],check=True,capture_output=True)   # part du groupe, consolidés PCB 1996
+lire('capitaux_propres_reconstitues').to_csv('donnees/capitaux_propres_reconstitues.csv',index=False)
 print('5/6 table du code (comptes_par_document)',flush=True)
 subprocess.run(['python3','outils/table_code.py'],check=True)
 ecrire('comptes_par_document',pd.read_csv('donnees/comptes_par_document.csv'))

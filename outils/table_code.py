@@ -8,7 +8,7 @@ R = Path(__file__).resolve().parent.parent; sys.path.insert(0, str(R))
 from brvm_ddm.fondamentaux import fondamentaux, par_document
 from brvm_ddm.dates import dater
 print('1/4 lecture de la table propre', flush=True)
-P = pd.read_parquet('/tmp/propre/etats_financiers_brvm.parquet')
+P = pd.read_parquet(__import__('os').environ.get('BRVM_PROPRE', '/tmp/propre') + '/etats_financiers_brvm.parquet')
 F = fondamentaux(P)
 print('2/4 postes par document', flush=True)
 D = dater(par_document(F.drop(columns=[c for c in F if c.startswith('id_')])))

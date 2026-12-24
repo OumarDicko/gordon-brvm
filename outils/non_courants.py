@@ -21,9 +21,9 @@ des banques (PRR57, I_B_INV : leur métier). Contribution = |montant| × signe d
 Sortie : brvm-ddm/donnees/non_courants.csv
 """
 import pandas as pd
-S = pd.read_csv('/tmp/propre/signes_modele.csv').set_index('id_ligne').signe_calcul.to_dict()
-S.update(pd.read_csv('/tmp/propre/signes_usage.csv').set_index('id_ligne').signe_calcul.to_dict())
-P = pd.read_parquet('/tmp/propre/etats_financiers_brvm.parquet')
+S = pd.read_csv(__import__('os').environ.get('BRVM_PROPRE', '/tmp/propre') + '/signes_modele.csv').set_index('id_ligne').signe_calcul.to_dict()
+S.update(pd.read_csv(__import__('os').environ.get('BRVM_PROPRE', '/tmp/propre') + '/signes_usage.csv').set_index('id_ligne').signe_calcul.to_dict())
+P = pd.read_parquet(__import__('os').environ.get('BRVM_PROPRE', '/tmp/propre') + '/etats_financiers_brvm.parquet')
 p = P[(P.etat == 'resultat') & P.type_ligne.isna() & P.perimetre.isin(['social', 'consolidé'])].copy()
 p['c'] = p.code_harmonise.astype(str).str.split('.').str[0]
 p['lb'] = p.libelle_imprime.fillna('').str.upper().str.normalize('NFKD').str.encode('ascii', 'ignore').str.decode('ascii')
@@ -33,7 +33,9 @@ grp = {'1 activités abandonnées (IFRS 5)': 1, '2 non courant par nature': 2,
 C = C[C.decision.isin(grp)].copy(); C['groupe'] = C.decision.map(grp)
 # ETI : seule la part du groupe des activités abandonnées (le résultat retenu est la part du groupe)
 C = C[(C.ticker != 'ETIT') | (C.code_harmonise.astype(str).str.split('.').str[0] == 'I_B_RNA_GRP')]
-b = p[p.modele_codes.isin(['PCB UMOA révisé', 'PCB révisé Coris']) & (p.c == 'PRR13')][['id_ligne']].assign(groupe=4)
+b = p[p.modele_codes.isin(['PCB UMOA révisé', 'PCB révisé Coris']) & (p.c == 'PRR13')]
+b = b[b.tableau.fillna(0) == b.groupby(['document', 'ticker', 'perimetre', 'norme']).tableau.transform(lambda t: t.fillna(0).min())]   # un seul tableau par document : l'état complet (Coris imprime le même gain dans deux tableaux)
+b = b[['id_ligne']].assign(groupe=4)
 L = pd.concat([C[['id_ligne', 'groupe']], b]).drop_duplicates('id_ligne')
 L = L.merge(P[['id_ligne', 'document', 'ticker', 'exercice', 'perimetre', 'norme', 'code_harmonise', 'libelle_imprime', 'valeur_fcfa']], on='id_ligne')
 L['contribution'] = L.valeur_fcfa.abs() * L.id_ligne.map(S).fillna(1)

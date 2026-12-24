@@ -22,7 +22,7 @@ def monthly(path):
 
 V = rep / "moteur/variantes_base"
 G = pd.read_csv(V / "gordon_dernier_benef_courant.csv").dropna(subset=["potentiel"])
-assert len(G) == 4684 and "UNLC" not in set(G.ticker)  # 4819 en v21 (base b308), 4846 sur la base b419 (20/12/2026)
+assert len(G) == 4756 and "UNLC" not in set(G.ticker)  # 4684 en v27 (base b419), 4756 sur la base b427 (23/12/2026)
 G["m"] = pd.PeriodIndex(G.mois, freq="M")
 np.testing.assert_allclose(
     G.eps * G.payout * (1 + G.rf) / (G.ke - G.rf), G.valeur, atol=1e-7

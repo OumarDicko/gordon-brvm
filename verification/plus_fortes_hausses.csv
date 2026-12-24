@@ -35,7 +35,7 @@ annee,ticker,hausse,mois_detenus,cas
 2021,SPHC,284.34,0,au-delà
 2021,BNBC,262.5,0,au-delà
 2022,NTLC,101.15,0,top 15
-2022,PALC,65.1,0,au-delà
+2022,PALC,65.1,6,une partie
 2022,TTLS,38.81,0,au-delà
 2022,SDCC,37.33,0,au-delà
 2022,STAC,36.76,0,top 15
@@ -47,14 +47,14 @@ annee,ticker,hausse,mois_detenus,cas
 2024,BOAM,109.18,0,au-delà
 2024,BICC,97.03,0,au-delà
 2024,SPHC,79.65,0,top 15
-2024,ORAC,71.44,0,au-delà
+2024,ORAC,71.44,0,top 15
 2024,BOAC,59.38,12,toute l'année
 2025,STBC,200.92,12,toute l'année
 2025,CABC,148.24,3,une partie
 2025,CFAC,140.44,0,au-delà
 2025,SLBC,136.05,0,au-delà
 2025,BOAM,130.69,0,au-delà
-2026,CBIBF,131.16,0,non valorisée
+2026,CBIBF,131.16,0,au-delà
 2026,ETIT,122.38,0,au-delà
 2026,BOABF,108.63,0,au-delà
 2026,SMBC,90.09,3,une partie

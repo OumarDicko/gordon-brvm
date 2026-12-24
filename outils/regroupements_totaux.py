@@ -23,7 +23,7 @@ Usage : python3 regroupements_totaux.py  -> brvm-ddm/donnees/regroupements_totau
 """
 import sys, re
 import pandas as pd
-sys.path.insert(0, '/tmp/appl'); sys.path.insert(0, '/tmp/propre')
+sys.path.insert(0, '/tmp/appl'); sys.path.insert(0, __import__('os').environ.get('BRVM_PROPRE', '/tmp/propre'))
 import arbre as A
 import verifier_code as vc
 
@@ -35,7 +35,7 @@ base = lambda c: re.sub(r'\.\d+$', '', str(c))
 
 
 def main():
-    D = pd.read_parquet('/tmp/propre/etats_financiers_brvm.parquet')
+    D = pd.read_parquet(__import__('os').environ.get('BRVM_PROPRE', '/tmp/propre') + '/etats_financiers_brvm.parquet')
     D = D[D.type_ligne.isna() & D.code_harmonise.notna() & D.couverture.notna() & D.etat.isin(['resultat', 'bilan'])].copy()
     D['cx'] = D.couverture.astype(str).map(lambda s: frozenset(base(p) for p in s.split('+')))
     D['c0'] = D.code_harmonise.astype(str).map(lambda s: base(s.split('.')[0]))

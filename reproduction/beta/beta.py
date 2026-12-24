@@ -12,7 +12,7 @@ from pathlib import Path as _P; R = str(_P(__file__).resolve().parent.parent.par
 import os; os.environ['BRVM_DDM'] = R
 import commun as C
 from brvm_ddm import references as REF
-P = pd.read_excel(R + '/donnees/donnees_papier.xlsx', sheet_name='dettes_bilan')   # lignes de dettes de la base propre b419 (outils/dettes_et_credits.py), 20/12/2026
+P = pd.read_excel(R + '/donnees/donnees_papier.xlsx', sheet_name='dettes_bilan')   # lignes de dettes de la base propre b427 (outils/dettes_et_credits.py), 23/12/2026
 P = P[P.etat == 'bilan'].copy(); P['code'] = P.code_harmonise.astype(str); P['base'] = P.code.str.replace(r'\.\d+$', '', regex=True)
 CPD = pd.read_excel(R + '/donnees/donnees_papier.xlsx', sheet_name='comptes_par_document'); CPD['date_publication'] = pd.to_datetime(CPD.date_publication)
 SANS_SECTEUR = {'ABJC', 'SMBC', 'SICC'}
@@ -20,14 +20,32 @@ IS = {'ci': 0.25, 'sn': 0.30, 'bf': 0.275, 'bj': 0.30}
 def taux_is(t): return 0.30 if t == 'ORAC' else IS[REF.pays(t).lower()]
 print('1/4 dette par document', flush=True)
 def somme(g, codes):
-    x = g[g.base.isin(codes) & ~g.copie_dans_document.fillna(False).astype(bool)].drop_duplicates('code')
+    x = g[g.base.isin(codes) & ~g.copie_dans_document.fillna(False).astype(bool)].drop_duplicates(['code', 'couverture'])   # deux lignes d'emprunts d'un même bilan portent le même code (DA et DA.2) : on les additionne ; un montant imprimé deux fois a la même couverture (23/12/2026)
     return x.valeur_fcfa.abs().sum() if len(x) else None
-DET = {}
-for (d, per), g in P.groupby(['document', 'perimetre']):
+def etat_complet(g):
+    """Le bilan complet passe avant un tableau résumé du même document (même règle que brvm_ddm/fondamentaux.py) : tableau numéro 20 et plus,
+    ou « résumé du rapport ». Rend les lignes à lire et True si le document n'a qu'un résumé (23/12/2026)."""
+    r = (pd.to_numeric(g.tableau, errors='coerce').fillna(0) >= 20) | g.type_tableau.eq('résumé du rapport')
+    g, seul = (g, True) if r.all() else (g[~r], False)
+    # un seul bilan : si le document en imprime deux (Tractafric 2013, détaillé puis résumé), celui qui détaille le plus la dette (24/12/2026)
+    x = g[g.base.isin(['DA', 'DB', 'DT', 'DQ', 'DR', 'DS', 'I_EMP_C', 'I_LOC_C', 'I_LOC']) & ~g.copie_dans_document.fillna(False).astype(bool)]
+    n = pd.to_numeric(x.tableau, errors='coerce').fillna(0).value_counts()
+    if len(n): g = g[(g.base != 'DC') | (pd.to_numeric(g.tableau, errors='coerce').fillna(0) == min(n[n == n.max()].index))]
+    if len(n) > 1: g = g[pd.to_numeric(g.tableau, errors='coerce').fillna(0) == min(n[n == n.max()].index)]
+    return g, seul
+RESUME = {}
+DIVERSES = True   # False : bilans détaillés sans les dettes financières diverses (essai du 24/12/2026)
+DET = {}   # une dette par document, périmètre et norme : un document peut imprimer un bilan SYSCOHADA et un bilan IFRS (Sodeci 2024), qu'on n'additionne pas (23/12/2026)
+for (d, per, nor), g in P.groupby(['document', 'perimetre', 'norme']):
+    g, RESUME[(d, per, nor)] = etat_complet(g)
     if str(g.norme.iloc[0]).startswith('PCB') or REF.est_banque(g.ticker.iloc[0]) if g.ticker.iloc[0] in REF.SOCIETES else True: continue
     if g.norme.iloc[0] == 'IFRS':
-        v = somme(g, ['DA', 'DB', 'I_EMP_C', 'I_LOC_C', 'I_LOC', 'DR']); DET[(d, per)] = (v, 'détaillé' if v is not None else None); continue
-    emp = somme(g, ['DA', 'DB']); tre = somme(g, ['DT']) if (g.base == 'DT').any() else somme(g, ['DQ', 'DR', 'DS']); src = 'détaillé'
+        v = somme(g, ['DA', 'DB', 'I_EMP_C', 'I_LOC_C', 'I_LOC', 'DR']); DET[(d, per, nor)] = (v, 'détaillé' if v is not None else None); continue
+    # plan SYSCOHADA de 1998 : « dettes financières diverses » (DC) est une dette financière, comptée dans les totaux des bilans résumés et réunie
+    # aux emprunts (DA) par le plan révisé ; on la compte aussi dans les bilans détaillés, jamais une ligne de provisions (24/12/2026)
+    div = g[(g.base == 'DC') & ~g.libelle_imprime.fillna('').str.contains('provis', case=False)] if str(g.norme.iloc[0]) == 'SYSCOHADA 1998' and DIVERSES else g.iloc[:0]
+    g = pd.concat([g[g.base != 'DC'], div.assign(base='DA'), g[(g.base == 'DC') & ~g.index.isin(div.index)]])
+    emp = somme(g, ['DA', 'DB', 'I_EMP_C', 'I_LOC_C', 'I_LOC']); tre = somme(g, ['DT']) if (g.base == 'DT').any() else somme(g, ['DQ', 'DR', 'DS']); src = 'détaillé'
     if emp is None:
         # total des dettes financières d'un bilan résumé : DD en SYSCOHADA révisé (DD = DA + DB + DC, DF = ressources stables) ;
         # DF en SYSCOHADA 1998 (DD y est la ligne des provisions financières pour risques et charges) — 20/12/2026, contrôle des libellés
@@ -40,19 +58,19 @@ for (d, per), g in P.groupby(['document', 'perimetre']):
             prov = somme(g, [PROV]) if PROV in cov else None
             if prov: emp -= prov
             src = 'résumé (dettes financières imprimées' + (', provisions retirées)' if prov else ')')
-    if emp is None and tre is None: DET[(d, per)] = (None, None); continue
-    DET[(d, per)] = ((emp or 0) + (tre or 0), src)
+    if emp is None and tre is None: DET[(d, per, nor)] = (None, None); continue
+    DET[(d, per, nor)] = ((emp or 0) + (tre or 0), src)
 print('   documents avec dette :', sum(v[0] is not None for v in DET.values()), flush=True)
 def dette(t, m):
     c = CPD[(CPD.ticker == t) & (CPD.date_publication <= m)]
     if not len(c): return None, None, None
     ex = c.exercice.max(); c = c[c.exercice == ex].copy()
-    c['dette'] = [DET.get((r.document, r.perimetre), (None, None))[0] for r in c.itertuples()]
-    c['src'] = [DET.get((r.document, r.perimetre), (None, None))[1] for r in c.itertuples()]
+    c['dette'] = [DET.get((r.document, r.perimetre, r.norme), (None, None))[0] for r in c.itertuples()]
+    c['src'] = [DET.get((r.document, r.perimetre, r.norme), (None, None))[1] for r in c.itertuples()]
     c = c[c.dette.notna()]
     if not len(c): return None, ex, None
-    c['k'] = [(r.perimetre == 'consolidé', r.src == 'détaillé', r.date_publication) for r in c.itertuples()]
-    r = c.sort_values('k').iloc[-1]; return float(r.dette), ex, f"{r.document} ({r.perimetre}, {r.src})"
+    c['k'] = [(r.perimetre == 'consolidé', not RESUME.get((r.document, r.perimetre, r.norme), True), r.src == 'détaillé', r.date_publication, r.norme != 'IFRS', r.document) for r in c.itertuples()]
+    r = c.sort_values('k').iloc[-1]; return float(r.dette), ex, f"{r.document} ({r.perimetre}, {r.norme}, {r.src})"
 print('2/4 cours mensuels et régressions', flush=True)
 IX = pd.read_csv(R + '/reproduction/beta/brvm_composite_mensuel.csv'); IX['m'] = pd.PeriodIndex(IX.m, freq='M'); IX = IX.set_index('m').brvm_composite
 RIX = IX.pct_change()

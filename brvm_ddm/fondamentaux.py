@@ -54,7 +54,8 @@ def fondamentaux(propre):
         for (g_, c_), mods in SEULEMENT.items():
             if g_ == g: s = s[(s.c != c_) | s.modele_codes.isin(mods)]
         # une valeur par document : la première ligne imprimée (ordre de la page)
-        s = s.sort_values(['document', 'regroupement', 'page', 'ordre']).drop_duplicates(K)   # le code exact d'abord
+        # un tableau résumé ajouté à côté de l'état complet du même document (numéro 20 et plus) passe après lui
+        s = s.assign(resume=pd.to_numeric(s.tableau, errors='coerce').fillna(0) >= 20).sort_values(['document', 'resume', 'regroupement', 'page', 'ordre']).drop_duplicates(K)   # le code exact d'abord
         lignes.append(s[K + ['valeur_fcfa', 'id_ligne']].assign(grandeur=g))
         if g == 'rn_total':   # PCB 1996 : perte imprimée sur la ligne X83
             x = p[(p.c == 'X83') & (p.etat == 'resultat') & (p.valeur_fcfa != 0)].drop_duplicates(K)

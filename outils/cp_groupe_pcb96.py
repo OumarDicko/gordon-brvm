@@ -13,7 +13,7 @@ from pathlib import Path
 R = Path(__file__).resolve().parent.parent; sys.path.insert(0, str(R))
 from brvm_ddm.donnees import lire, ecrire
 POSTES = ['L66', 'L50', 'KRCOG', 'L59', 'L70', 'L35', 'KRESG']
-P = pd.read_parquet('/tmp/propre/etats_financiers_brvm.parquet')
+P = pd.read_parquet(__import__('os').environ.get('BRVM_PROPRE', '/tmp/propre') + '/etats_financiers_brvm.parquet')
 c = P[(P.perimetre == 'consolidé') & (P.modele_codes == 'PCB UMOA 1996') & (P.etat == 'bilan') & P.type_ligne.isna()].copy()
 c['cb'] = c.code_harmonise.astype(str).str.split('.').str[0]
 rows = []

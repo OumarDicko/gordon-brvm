@@ -45,7 +45,13 @@ BASE['rn_hors_hao'] = BASE.rn - BASE.hao.fillna(0)
 BASE = BASE[BASE.date_publication.notna()].copy()
 BASE = BASE[BASE[['rn', 'cp', 'ca', 'pnb']].notna().any(axis=1)]   # jeu de comptes sans aucun montant utile (tableau des flux seul, codé dans un autre modèle)
 BASE['conso'] = (BASE.perimetre == 'consolidé').astype(int)
-BASE = BASE.sort_values(['ticker', 'exercice', 'conso', 'date_publication'])
+# plusieurs documents du même jour pour le même exercice et le même périmètre : le dernier de la liste est retenu, donc on range dans cet ordre
+# (24/12/2026) : un rectificatif passe avant l'original ; puis l'état qui donne le résultat HAO ou les éléments non courants ; puis le montant le
+# plus précis (franc, millier, million) ; puis le nom du document, pour que l'ordre du classeur ne compte jamais
+BASE['_rect'] = BASE.document.str.contains('rectificatif|annule et remplace', case=False).astype(int)
+BASE['_hao'] = (BASE.hao.notna() | BASE.non_courant.fillna(0).ne(0)).astype(int)
+_r = BASE.rn.fillna(0).round(); BASE['_prec'] = (_r % 1e3 != 0).astype(int) + (_r % 1e6 != 0).astype(int)
+BASE = BASE.sort_values(['ticker', 'exercice', 'conso', 'date_publication', '_rect', '_hao', '_prec', 'document'], kind='stable').drop(columns=['_rect', '_hao', '_prec'])
 PAR_TITRE = {t: g for t, g in BASE.groupby('ticker')}
 
 # date de la première publication utilisable de chaque exercice (règle du dividende de ex-1 gardé 9 mois)

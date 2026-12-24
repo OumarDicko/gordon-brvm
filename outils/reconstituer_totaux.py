@@ -15,7 +15,7 @@ Usage : python3 capitaux_propres.py  -> /tmp/gem/cp_reconstitues.csv, /tmp/gem/c
 """
 import sys, re
 import pandas as pd
-sys.path.insert(0, '/tmp/appl'); sys.path.insert(0, '/tmp/propre')
+sys.path.insert(0, '/tmp/appl'); sys.path.insert(0, __import__('os').environ.get('BRVM_PROPRE', '/tmp/propre'))
 import arbre as A
 
 import os
@@ -59,7 +59,7 @@ def reconstituer(g, M, c):
 
 
 def main():
-    D = pd.read_parquet('/tmp/propre/etats_financiers_brvm.parquet')
+    D = pd.read_parquet(__import__('os').environ.get('BRVM_PROPRE', '/tmp/propre') + '/etats_financiers_brvm.parquet')
     D['norme'] = D.modele_codes
     D = D[(D.etat == ETAT) & D.valeur.notna() & D.couverture.notna() & D.type_ligne.isna()].copy()
     D['facteur'] = (D.valeur_fcfa / D.valeur).where(D.valeur_fcfa.notna() & (D.valeur != 0))   # comme arbre.py
