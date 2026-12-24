@@ -2,10 +2,11 @@
 
 Code et données du papier SANKORE (Oumar Dicko, décembre 2026). Le papier applique le modèle de Gordon de la même façon aux sociétés de la BRVM qui versent un dividende, de 2015 à 2026, et mesure l'information qu'il apporte sur les rendements des douze mois suivants.
 
-**Version 27 · décembre 2026 · base b419**  
-[Article, 13 pages](papier/Gordon_BRVM.pdf) · [Annexes techniques](papier/Gordon_BRVM_Annexes.pdf) · [Calculs et révisions](verification/LISEZMOI.md)
+**Version 28 · décembre 2026 · base b427**
 
-[Revue des seuils et des figures](verification/seuils/LISEZMOI.md) · [Figures avant et après](papier/Comparaison_figures.pdf)
+[Article, 13 pages](papier/Gordon_BRVM.pdf) · [Annexes techniques, 18 pages](papier/Gordon_BRVM_Annexes.pdf) · [Calculs et révisions](verification/LISEZMOI.md)
+
+[Changements de la v28](verification/CHANGEMENTS_V28.md) · [Revue des seuils et des figures](verification/seuils/LISEZMOI.md) · [Comparaison historique des figures de la v27](papier/Comparaison_figures.pdf)
 
 Cette édition reprend la [v26 de référence](https://github.com/OumarDicko/brvm-ddm/tree/b0ea014b57feedf5e1f333e85152c911b467da18). Les deux PDF se compilent séparément. Les graphiques utilisent le noir, le gris et le blanc. Les 15 références de résultat corrigées ne changent aucune valorisation. Les résultats des tests exploratoires et leurs limites figurent dans les annexes B et E. Le test exploratoire des seuils est présenté dans la section 8.
 
@@ -45,7 +46,11 @@ python contre_calcul/audit.py                 # contre-calcul indépendant : ref
 python contre_calcul/extensions/tests.py
 for s in seuils_de_sortie tirages_et_attribution titres_retrouves titres_retrouves_cote variantes_du_modele plus_fortes_hausses prevision_dividende part_distribuee_et_avril_juin documents_sans_date parts_des_familles toute_la_cote rang_du_premier dividende_reel_sur_cours parties_seules ablation ajout_des_parties annees_retirees bas_du_classement composition_du_bas regle_du_quinzieme top10_contre_cote elements_non_courants controle_ddmst dates_imputees_anciens societes_retirees sans_les_meilleurs comparaisons_v27; do python verification/$s.py; done
 python verification/controle_v27.py
+python verification/un_seul_etat.py
 python verification/seuils/calcul.py
+python verification/seuils/complements_seuils.py
+python verification/seuils/rebond_2019.py
+python verification/complements_v28.py
 cd papier && python figures_texte.py && python figures_annexes.py && python figures_v27.py && python figures_lecture.py
 for document in gordon_brvm_xelatex annexes_xelatex; do
   xelatex -halt-on-error "$document.tex" && xelatex -halt-on-error "$document.tex" || exit 1

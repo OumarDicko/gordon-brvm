@@ -76,9 +76,9 @@ ax.plot(k,tg,color=N,lw=1.6,marker='o',ms=3.5,label='Chaque fois la société do
 ax.axhline(2,color=N,lw=0.8,ls='--'); ax.text(9.3,1.9,'seuil de 2',ha='right',va='top',fontsize=7)
 for x_,y_ in zip(k[1:],tg[1:]): ax.text(x_,y_-0.22,fr(y_),ha='center',fontsize=6)
 for x_,y_ in zip(kh,th): ax.text(x_,y_+0.1,fr(y_),ha='center',fontsize=6,color='#555555')
-ax.set_xticks(range(10)); ax.set_xlabel('Nombre de sociétés retirées'); ax.set_ylabel('t de la corrélation'); ax.set_ylim(-0.6,2.9); grille(ax); ax.legend(frameon=False,fontsize=7,loc='lower left')
-cadre(fig,'Les retraits ciblés réduisent davantage le t que les retraits aléatoires','Statistique t de la corrélation de rang à douze mois après retrait de 1 à 9 sociétés ; 1 000 tirages au hasard pour chaque nombre',
-      f"avec trois sociétés retirées au hasard, le t médian vaut {fr(_h.t_median[2])} ; en retirant chaque fois la société qui aide le plus, il tombe à {fr(_g.t[2])}, et la corrélation devient légèrement négative à la {int(_g.etape.iloc[-1])}e.")
+ax.set_xticks(k); ax.set_xlabel('Nombre de sociétés retirées'); ax.set_ylabel('t de la corrélation'); ax.set_ylim(-0.6,2.9); grille(ax); ax.legend(frameon=False,fontsize=7,loc='lower left')
+cadre(fig,'Les retraits ciblés réduisent davantage le t que les retraits aléatoires','Statistique t à douze mois. Retraits ciblés de 1 à 10 sociétés et 1 000 tirages aléatoires par effectif de 1 à 9.',
+      f"la corrélation devient négative au dixième retrait ciblé. Après neuf retraits au hasard, le t médian vaut encore {fr(_h.t_median.iloc[-1])}.")
 virg(fig); fig.savefig('figA/a_societes_retirees.pdf'); plt.close(fig)
 
 # 8. sans les meilleurs titres de chaque année (annexe C.8) : verification/sans_les_meilleurs.py

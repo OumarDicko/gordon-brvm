@@ -79,11 +79,11 @@ for y in [.5,1.5,2.5]:ax.axhline(y,color='white',lw=3)
 for x in [.5,1.5]:ax.axvline(x,color='white',lw=3)
 save('fig/f10')
 
-ax=chart('Les cinq premières contributions représentent 54,53 % du gain',3.9)
 c=csv('calculs_papier/contributions_v8',0).contribution
 q=100*c/c.sum()
-b=pd.concat([q[:5],q[-3:]])
-ax.set_yticks(range(8),['BOA Côte d’Ivoire','Sitab','SIB','SDSC','BOA Bénin','CIE','PALM CI','BOA Mali'])
+ax=chart('Les cinq premières contributions représentent '+fr(q.iloc[:5].sum())+' % du gain',3.9)
+b=pd.concat([q.iloc[:5],q.iloc[-3:]])
+ax.set_yticks(range(8),[{'BOAC':'BOA Côte d’Ivoire','STBC':'Sitab','SIBC':'SIB','ECOC':'Ecobank CI','CIEC':'CIE','PALC':'PALM CI','BOAM':'BOA Mali'}.get(k,k) for k in b.index])
 ax.set(xlim=(-8,17),ylim=(7.6,-.6),xticks=[])
 ax.axvline(0,color='black',lw=.75)
 for i,v in enumerate(b):
@@ -137,27 +137,29 @@ ax.set(xlim=(-1,44),ylim=(0,5.35),xticks=[],ylabel='Points par an')
 ax.axhline(advance,color='.5',ls='--',lw=1)
 ax.text(0,advance+.2,'Avec toutes les sociétés   +'+fr(advance))
 ax.scatter(range(44),x,c='black',s=18)
-for code,label,dx,dy in [('FTSC','Filtisac',6,-12),('PALC','PALM CI',-95,2),('STBC','Sitab',-25,-36)]:
+for code,label,dx,dy in [('FTSC','Filtisac',6,-12),('ETIT','Ecobank Transnational',-155,5),('STBC','Sitab',-25,-36)]:
     ax.annotate(label+'  +'+fr(x[code]),(x.index.get_loc(code),x[code]),xytext=(dx,dy),textcoords='offset points',arrowprops=dict(arrowstyle='-',color='.5'))
 ax.grid(axis='y',color='.91')
 ax.set_axisbelow(True)
 ax.set_xlabel('Une société retirée par point, par ordre croissant d’avance')
 save('figA/a_retraits')
 
-ax=chart('Le portefeuille a détenu 20 des 60 plus fortes hausses annuelles',3.3,.31)
 d=csv('verification/plus_fortes_hausses').cas.value_counts()
 cases=["toute l'année",'une partie','au-delà','non valorisée','top 15','non échangée']
+held = d[cases[:2]].sum()
+ax=chart(f'Le portefeuille a détenu {held} des {d.sum()} plus fortes hausses annuelles',3.3,.31)
 ys=[0,1,2.75,3.75,4.75,5.75]
 ax.set(xlim=(0,29),ylim=(6.25,-.5),xticks=[])
 ax.set_yticks(ys,['Toute la période','Une partie seulement','Au-delà du rang 15','Sans valorisation','Dans les 15 premiers','Trop peu échangés'])
 for i,key in enumerate(cases):
     ax.barh(ys[i],d[key],.6,color='.08' if i<2 else '.6')
     ax.text(d[key]+.5,ys[i],str(d[key]),va='center')
-ax.text(0,2,'Les 40 absences selon la situation au départ',weight='bold',size=9.5)
+ax.text(0,2,f'Les {d.sum()-held} absences selon la situation au départ',weight='bold',size=9.5)
 save('figA/a_hausses')
 
-ax=chart('Le principal bat 705 tirages sur 1 000, la variante stricte en bat 988',3.45,.095)
 t=csv('contre_calcul/tirages',0).rendement*100
+random = t.iloc[:1000]
+ax=chart(f'Le principal bat {(random<t.principal).sum()} tirages sur 1 000, la variante stricte en bat {(random<t.strict).sum()}',3.45,.095)
 ax.hist(t.iloc[:1000],bins=np.arange(0,32,.5),color='.79',edgecolor='white')
 ax.set(ylabel='Tirages',xlabel='Rendement annuel avant frais',xlim=(3,30))
 ax.xaxis.set_major_formatter(mt.PercentFormatter(100,0))

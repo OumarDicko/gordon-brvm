@@ -14,18 +14,18 @@ Cette annexe dit d'où vient chaque chiffre utilisé par le modèle et ce que no
 \toprule
 Élément retiré & Comptes concernés & Codes\\
 \midrule
-Résultat hors activités ordinaires & SYSCOHADA de 1998 et révisé (448 documents) & UP, XH\\
+Résultat hors activités ordinaires & SYSCOHADA de 1998 et révisé (452 documents) & UP, XH\\
 Résultat exceptionnel & Plan bancaire de 1996 (83 documents) & X80 $-$ T80\\
-Activités arrêtées ou en cours de cession & IFRS, Ecobank Transnational (17 lignes) & I\_B\_RNA\_GRP\\
-Cessions de titres et d'activités, restructurations & IFRS, Sonatel et Orange Côte d'Ivoire (22 lignes) & I\_ROP\_AUT\\
-Autres produits et charges opérationnels, imprimés entre le résultat opérationnel courant et le résultat opérationnel & IFRS, dix sociétés (54 lignes) & I\_PAUT, I\_ROP\_AUT\\
-Gains ou pertes nets sur actifs immobilisés & Plan bancaire révisé, quatorze banques (184 lignes) & PRR13\\
+Activités arrêtées ou en cours de cession & IFRS, Ecobank Transnational (17 lignes, 17 documents) & I\_B\_RNA\_GRP\\
+Cessions de titres et d'activités, restructurations & IFRS, Sonatel, Orange Côte d'Ivoire et Tractafric Motors (27 lignes, 14 documents) & I\_ROP\_AUT\\
+Autres produits et charges opérationnels, imprimés entre le résultat opérationnel courant et le résultat opérationnel & IFRS, dix sociétés (70 lignes, 44 documents) & I\_PAUT, I\_ROP\_AUT\\
+Gains ou pertes nets sur actifs immobilisés & Plan bancaire révisé, quatorze banques (187 lignes, 147 documents) & PRR13\\
 \bottomrule
 \end{tabularx}
 \caption{Éléments non courants retirés du résultat net part du groupe.}\label{tab:noncourants}
 \end{table}
 
-\apar{A3}{A.3}{Bêta.}Bêta sectoriel mondial de Damodaran, dans l'édition disponible le mois du calcul, recalculé avec la dette et le taux d'impôt de la société, sauf pour les banques. Le secteur attribué à chaque société est donné au tableau~\ref{tab:societes}.
+\apar{A3}{A.3}{Bêta.}Bêta sectoriel mondial de Damodaran, dans l'édition disponible le mois du calcul, recalculé avec la dette et le taux d'impôt de la société, sauf pour les banques. Le secteur attribué à chaque société est donné au tableau~\ref{tab:societes}. La dette comprend les emprunts à long et à court terme, les dettes financières diverses, les dettes de location et les crédits de trésorerie, sans déduire les disponibilités.
 
 \apar{A4}{A.4}{Primes de risque et taux sans risque.}Prime d'un marché mature et prime de chaque pays, fichiers annuels de Damodaran. Pour un groupe présent dans plusieurs pays, moyenne des primes de ses pays pondérée par leur produit intérieur brut (Banque mondiale, année $n-1$ à partir de juillet, sinon $n-2$). Pour Ecobank Transnational et Oragroup (respectivement 100 et 58 valorisations), une partie de leurs pays manque dans nos sources : les poids connus sont ramenés à 100\,\%. Le minimum de couverture du PIB est de 88,88\,\% sur ces 158 valorisations et de 85,39\,\% sur la série complète des primes, mois sans valorisation compris. Taux au comptant à dix ans de la courbe AAA de la zone euro (Banque centrale européenne), en fin de mois.
 
@@ -33,9 +33,9 @@ Gains ou pertes nets sur actifs immobilisés & Plan bancaire révisé, quatorze 
 
 \apar{A6}{A.6}{Dividendes.}Notre base des dividendes, avec la date d'annonce, qui fixe à partir de quand un dividende est connu. Faute de date d'annonce, le calcul retient la date de détachement. Les dividendes sont nets de l'impôt retenu à la source : les rendements comptent donc les dividendes nets, et la part distribuée rapporte un dividende net à un résultat avant cet impôt. Le taux de distribution est borné exercice par exercice avant de prendre la médiane.
 
-\apar{A7}{A.7}{Dates de publication.}Les comptes entrent dans le calcul à la date de publication retenue. Pour 112 valorisations sur 4\,684, le document du dernier exercice retenu n'a pas de date propre et nous prenons la première date connue pour l'exercice. Sans ces 112 valorisations, la corrélation passe à 0,12 ($t=1{,}995$) et le portefeuille principal rapporte 18,26\,\% par an, contre 16,34\,\% pour l'univers. La part distribuée, médiane sur cinq exercices, peut aussi utiliser un ancien exercice dont le document n'a pas de date propre : c'est le cas de 234 autres valorisations, chez six sociétés. Sans les 346 valorisations concernées en tout, la corrélation passe à 0,11 ($t=1{,}86$) et le portefeuille principal rapporte 19,45\,\% par an, contre 16,65\,\% pour l'univers.
+\apar{A7}{A.7}{Dates de publication.}Les comptes entrent dans le calcul à la date de publication retenue. Pour 112 valorisations sur 4\,756, le document du dernier exercice retenu n'a pas de date propre et nous prenons la première date connue pour l'exercice. Sans ces 112 valorisations, la corrélation passe à 0,12 ($t=2{,}03$) et le portefeuille principal rapporte 19,69\,\% par an, contre 16,19\,\% pour l'univers. La part distribuée, médiane sur cinq exercices, peut aussi utiliser un ancien exercice dont le document n'a pas de date propre : c'est le cas de 234 autres valorisations, chez six sociétés. Sans les 346 valorisations concernées en tout, la corrélation passe à 0,11 ($t=1{,}89$) et le portefeuille principal rapporte 19,18\,\% par an, contre 16,48\,\% pour l'univers.
 
-{\footnotesize\renewcommand{\arraystretch}{1.10}\setlength{\tabcolsep}{3pt}
+{\footnotesize\renewcommand{\arraystretch}{1.02}\setlength{\tabcolsep}{3pt}
 \begin{longtable}{llllll}
 \caption{Sociétés valorisées, secteur de Damodaran retenu pour le bêta, famille de secteurs utilisée en section 7 et nombre de mois valorisés. CI : Côte d'Ivoire.}\label{tab:societes}\\
 \toprule
@@ -60,8 +60,8 @@ BOA CI & BOAC & CI & Banks (Regional) & banques et finance & 143\\
 BOA MALI & BOAM & Mali & Banks (Regional) & banques et finance & 92\\
 BOA NIGER & BOAN & Niger & Banks (Regional) & banques et finance & 143\\
 BOA SENEGAL & BOAS & Sénégal & Banks (Regional) & banques et finance & 130\\
-CORIS BANK & CBIBF & Burkina Faso & Banks (Regional) & banques et finance & 56\\
-ECOBANK CI & ECOC & CI & Banks (Regional) & banques et finance & 89\\
+CORIS BANK & CBIBF & Burkina Faso & Banks (Regional) & banques et finance & 115\\
+ECOBANK CI & ECOC & CI & Banks (Regional) & banques et finance & 102\\
 ECOBANK TRANS. & ETIT & Togo & Banks (Regional) & banques et finance & 100\\
 NSIA BANQUE & NSBC & CI & Banks (Regional) & banques et finance & 102\\
 ORAGROUP & ORGT & Togo & Banks (Regional) & banques et finance & 58\\
@@ -98,7 +98,7 @@ Cette annexe explique comment nous mesurons le lien entre le classement et les r
 
 \apar{B1}{B.1}{La corrélation de rang.}La corrélation de rang (Spearman) compare deux classements, celui du modèle et celui des rendements des douze mois suivants. Prenons cinq titres classés de 1 à 5 par le modèle. S'ils finissent dans le même ordre, elle vaut 1, et dans l'ordre inverse $-1$. S'ils finissent aux rangs 2, 1, 4, 3 et 5, elle vaut 0,80. S'ils finissent aux rangs 1, 4, 5, 2 et 3, elle tombe à 0,20. Avec $d_i$ l'écart entre les deux rangs du titre $i$ et $n$ titres, $\rho=1-6\sum_i d_i^2/[n(n^2-1)]$. Travailler sur les rangs évite qu'un seul titre qui triple fasse le résultat.
 
-Pour des prévisions de rendement, Grinold et Kahn (2000, chapitre 10) jugent une corrélation de 0,05 bonne, de 0,10 très bonne et de 0,15 parmi les meilleures, un simple ordre de grandeur. Pour se représenter 0,13 : sur 131 mois, le titre classé premier par Gordon finit vraiment premier dans 8,40\,\% des mois, contre 3,13\,\% au hasard (moyenne de $1/N$ mois par mois), et dans la meilleure moitié dans 51,15\,\% des mois, mais aussi dans le dernier quart dans 32,06\,\% des mois, plus souvent qu'au hasard (25,98\,\%, même règle, ex aequo compris). Les dix premiers finissent dans le dernier quart dans 18,62\,\% des cas, contre 25,98\,\% au hasard.
+Pour des prévisions de rendement, Grinold et Kahn (2000, chapitre 10) jugent une corrélation de 0,05 bonne, de 0,10 très bonne et de 0,15 parmi les meilleures, un simple ordre de grandeur. Pour se représenter 0,13 : sur 131 mois, le titre classé premier par Gordon finit vraiment premier dans 8,40\,\% des mois, contre 3,10\,\% au hasard (moyenne de $1/N$ mois par mois), et dans la meilleure moitié dans 51,15\,\% des mois, mais aussi dans le dernier quart dans 31,30\,\% des mois, plus souvent qu'au hasard (26,00\,\%, même règle, ex aequo compris). Les dix premiers finissent dans le dernier quart dans 18,54\,\% des cas, contre 26,00\,\% au hasard.
 
 \apar{B2}{B.2}{L'intervalle de confiance et le chevauchement des rendements (Newey et West).}Les corrélations de fin janvier et de fin février portent sur des rendements qui partagent onze mois sur douze : c'est le chevauchement des rendements. Une bonne année compte donc dans douze mesures de suite, et l'on croit voir douze preuves là où il n'y en a qu'une. Newey et West élargissent l'intervalle de confiance en tenant compte de cette ressemblance entre une mesure et les onze suivantes. En mots : on mesure à quel point chaque mois ressemble à chacun des onze suivants, et l'on élargit la marge d'autant. Un retard de $j$ mois compare chaque mesure à celle de $j$ mois plus tôt. Avec $\rho_t$ la corrélation du mois $t$, $T=131$ mois et $L=11$ retards,
 \[
@@ -111,28 +111,28 @@ Pour des prévisions de rendement, Grinold et Kahn (2000, chapitre 10) jugent un
 \]
 où $\hat\gamma_0$ est la dispersion habituelle et $\hat\gamma_j$ la ressemblance entre mesures distantes de $j$ mois. L'intervalle de confiance à 95\,\% vaut $\bar\rho\pm2\times$ erreur type, et un résultat est significatif quand $|t|\geq2$. Les écarts mensuels entre portefeuilles ne se chevauchent pas, mais un bon mois est parfois suivi d'un autre : nous gardons trois retards par prudence.
 
-Sans correction, l'intervalle irait de 0,08 à 0,17 ($t=5{,}91$). Avec, il va de 0,01 à 0,24 ($t=2{,}16$). Nos 131 mesures valent donc environ 18 mesures indépendantes, $131\times(2{,}16/5{,}91)^2$, et l'intervalle reste au-dessus de zéro.
+Sans correction, l'intervalle irait de 0,09 à 0,17 ($t=5{,}99$). Avec, il va de 0,01 à 0,25 ($t=2{,}20$). Nos 131 mesures valent donc environ 18 mesures indépendantes, $131\times(2{,}20/5{,}99)^2$, et l'intervalle reste au-dessus de zéro.
 
-\apar{B3}{B.3}{Les futurs gagnants retrouvés.}Chaque mois, nous comptons combien des dix meilleurs rendements des douze mois suivants étaient dans les dix premiers du modèle. Au hasard, on en attend $100/N$, par exemple 3,23 avec 31 sociétés. Sur 131 mois, Gordon en retrouve 3,92 en moyenne, contre 3,13 au hasard, moyenne des $100/N$ de chaque mois (article, section 4), et encore 3,66 contre 3,07 sans 2016, sa meilleure année. L'écart est significatif ($t=2{,}44$, avec la correction de Newey et West), et Gordon en retrouve au moins quatre à 81 reprises, contre environ 50 au hasard. Sur toute la cote, soit 42,9 actions en moyenne, il en retrouve 2,79 contre 2,34 au hasard, un écart qui n'est pas significatif ($t=1{,}19$). En moyenne, 3,01 des dix meilleurs sont alors des sociétés que le modèle ne valorise pas.
+\apar{B3}{B.3}{Les futurs gagnants retrouvés.}Chaque mois, nous comptons combien des dix meilleurs rendements des douze mois suivants étaient dans les dix premiers du modèle. Au hasard, on en attend $100/N$, par exemple 3,23 avec 31 sociétés. Sur 131 mois, Gordon en retrouve 3,89 en moyenne, contre 3,09 au hasard, moyenne des $100/N$ de chaque mois (article, section 4), et encore 3,63 contre 3,03 sans 2016, sa meilleure année. L'écart est significatif ($t=2{,}47$, avec la correction de Newey et West), et Gordon en retrouve au moins quatre à 80 reprises, contre environ 48 au hasard. Sur toute la cote, soit 42,89 actions en moyenne, il en retrouve 2,79 contre 2,34 au hasard, un écart qui n'est pas significatif ($t=1{,}21$). En moyenne, 2,96 des dix meilleurs sont alors des sociétés que le modèle ne valorise pas.
 
-\textbf{Tirage restreint.} Parmi les dix gagnants de toute la cote, soit $G_t$ le nombre de ceux que le modèle valorise au départ et $N_t$ le nombre de titres valorisés. Une sélection uniforme de dix titres parmi ces $N_t$ sociétés retrouve en moyenne $10G_t/N_t$ gagnants. L'espérance est de 2,18 contre 2,79 pour Gordon ($t=2{,}14$ sur les différences mensuelles). Cette comparaison exploratoire change l'univers du tirage, sans changer la définition des gagnants. Les titres qui n'auront pas douze rendements restent dans le classement de départ. Le test sur la médiane et les tiers de toute la cote applique en plus le seuil de cinq séances à la sélection de Gordon.
+\textbf{Tirage restreint.} Parmi les dix gagnants de toute la cote, soit $G_t$ le nombre de ceux que le modèle valorise au départ et $N_t$ le nombre de titres valorisés. Une sélection uniforme de dix titres parmi ces $N_t$ sociétés retrouve en moyenne $10G_t/N_t$ gagnants. L'espérance est de 2,17 contre 2,79 pour Gordon ($t=2{,}19$ sur les différences mensuelles). Cette comparaison exploratoire change l'univers du tirage, sans changer la définition des gagnants. Les titres qui n'auront pas douze rendements restent dans le classement de départ. Le test sur la médiane et les tiers de toute la cote applique en plus le seuil de cinq séances à la sélection de Gordon.
 
-Sur 131 mois, les dix premiers titres éligibles battent la médiane dans 60,31\,\% des cas contre 49,70\,\% au hasard. Les dix derniers la battent dans 45,80\,\% des cas. Les titres hors classement éligible, y compris ceux trop peu échangés, la battent dans 45,60\,\% des cas. Les fréquences sont calculées parmi les rendements complets.
-
-
+Sur 131 mois, les dix premiers titres éligibles battent la médiane dans 60,01\,\% des cas contre 49,70\,\% au hasard. Les dix derniers la battent dans 45,73\,\% des cas. Les titres hors classement éligible, y compris ceux trop peu échangés, la battent dans 46,58\,\% des cas. Les fréquences sont calculées parmi les rendements complets.
 
 
 
 
-\apar{B4}{B.4}{Le classement marche-t-il toujours ?}En ne gardant que les mois dont les douze mois de rendement tombent entièrement dans chaque période, la corrélation moyenne vaut 0,14 sur 2015--2020 et 0,16 sur 2021--2026. Calculée sur trois ans glissants, elle ne passe sous zéro qu'une fois, de juin 2020 à mai 2021, à $-0{,}02$ au plus bas (article, section 4). Le résultat dépend beaucoup des départs de 2016 et de 2022 : sans l'une de ces deux années, la corrélation reste positive mais n'est plus significative (tableau~\ref{tab:annees}). Par année de départ, elle est négative en 2017, 2018, 2020 et 2025.
+
+
+\apar{B4}{B.4}{Le classement marche-t-il toujours ?}En ne gardant que les mois dont les douze mois de rendement tombent entièrement dans chaque période, la corrélation moyenne vaut 0,14 sur 2015--2020 et 0,16 sur 2021--2026. Calculée sur trois ans glissants, elle ne passe sous zéro qu'une fois, de juin 2020 à avril 2021, à $-0{,}02$ au plus bas (article, section 4). Le résultat dépend beaucoup des départs de 2016 et de 2022 : sans l'une de ces deux années, la corrélation reste positive mais n'est plus significative (tableau~\ref{tab:annees}). Par année de départ, elle est négative en 2017, 2018, 2020 et 2025.
 
 \begin{table}[H]\centering\small
 \begin{tabular}{lrrr}\toprule
 Mois de départ gardés & Mois & Corrélation & $t$\\\midrule
-Tous & 131 & 0,13 & 2,16\\
-Sans 2016 & 119 & 0,08 & 1,63\\
-Sans 2022 & 119 & 0,10 & 1,76\\
-Sans 2016 ni 2022 & 107 & 0,05 & 1,20\\\bottomrule
+Tous & 131 & 0,13 & 2,20\\
+Sans 2016 & 119 & 0,09 & 1,67\\
+Sans 2022 & 119 & 0,10 & 1,79\\
+Sans 2016 ni 2022 & 107 & 0,05 & 1,24\\\bottomrule
 \end{tabular}
 \caption{Corrélation de rang moyenne selon les années de départ gardées ; $t$ de Newey et West à 11 retards, comptés en mois du calendrier. Script \texttt{verification/annees\_retirees.py}.}\label{tab:annees}
 \end{table}
@@ -142,7 +142,7 @@ Sans 2016 ni 2022 & 107 & 0,05 & 1,20\\\bottomrule
 
 
 
-\apar{B5}{B.5}{Les tirages au hasard.}Les actions de la BRVM ont beaucoup monté après 2020 : un portefeuille peut bien rapporter sans que le classement y soit pour rien. Nous tirons donc 1\,000 portefeuilles de dix titres au hasard, à nouveau chaque trimestre, à poids égaux et sans frais. Si le classement n'apportait rien, le portefeuille principal en battrait environ la moitié. Il en bat 705 en rendement, et 699 à la fois en rendement et en rendement par unité de volatilité (tableau~\ref{tab:hasard}). Il est aussi moins volatil que la plupart : il en bat 827 sur ce critère.
+\apar{B5}{B.5}{Les tirages au hasard.}Les actions de la BRVM ont beaucoup monté après 2020 : un portefeuille peut bien rapporter sans que le classement y soit pour rien. Nous tirons donc 1\,000 portefeuilles de dix titres au hasard, à nouveau chaque trimestre, à poids égaux et sans frais. Si le classement n'apportait rien, le portefeuille principal en battrait environ la moitié. Il en bat 749 en rendement, et 741 à la fois en rendement et en rendement par unité de volatilité (tableau~\ref{tab:hasard}). Il est aussi moins volatil que la plupart : il en bat 831 sur ce critère.
 \graphique{fig/f2}{Tirages de dix titres, sans frais, sur le calendrier de mars, juin, septembre et décembre.}
 
 \begin{table}[H]\small
@@ -150,52 +150,52 @@ Sans 2016 ni 2022 & 107 & 0,05 & 1,20\\\bottomrule
 \toprule
  & Rendement & Volatilité & Rendement / volatilité & Perte maximale\\
 \midrule
-Portefeuille principal & 19,10\,\% & 20,63\,\% & 0,93 & $-43{,}72$\,\%\\
-Variante stricte & 24,34\,\% & 23,05\,\% & 1,06 & $-37{,}14$\,\%\\
+Portefeuille principal & 19,15\,\% & 20,51\,\% & 0,93 & $-43{,}72$\,\%\\
+Variante stricte & 23,97\,\% & 23,04\,\% & 1,04 & $-38{,}86$\,\%\\
 \multicolumn{5}{l}{1\,000 tirages au hasard}\\
-\quad 5\textsuperscript{e} centile & 11,31\,\% & 19,75\,\% & 0,53 & $-70{,}43$\,\%\\
-\quad Médiane & 17,21\,\% & 21,93\,\% & 0,77 & $-60{,}19$\,\%\\
-\quad 95\textsuperscript{e} centile & 22,83\,\% & 24,96\,\% & 0,99 & $-46{,}97$\,\%\\
-Part battue, principal & 70,50\,\% & 82,70\,\% & 86,30\,\% & 97,60\,\%\\
-Part battue, variante stricte & 98,80\,\% & 28,80\,\% & 98,30\,\% & 99,80\,\%\\
+\quad 5\textsuperscript{e} centile & 11,56\,\% & 19,71\,\% & 0,55 & $-70{,}33$\,\%\\
+\quad Médiane & 16,84\,\% & 21,82\,\% & 0,77 & $-60{,}29$\,\%\\
+\quad 95\textsuperscript{e} centile & 21,96\,\% & 24,74\,\% & 0,98 & $-47{,}56$\,\%\\
+Part battue, principal & 74,90\,\% & 83,10\,\% & 90,20\,\% & 97,90\,\%\\
+Part battue, variante stricte & 98,50\,\% & 26,90\,\% & 97,90\,\% & 99,50\,\%\\
 \bottomrule
 \end{tabularx}
 \caption{Portefeuille principal, variante stricte et 1\,000 portefeuilles de dix titres tirés au hasard parmi les titres éligibles, avant frais, rééquilibrage en mars, juin, septembre et décembre. 5\,\% des tirages font moins que le 5\textsuperscript{e} centile, et 5\,\% plus que le 95\textsuperscript{e}. Rendement et volatilité annuels. Les deux dernières lignes donnent la part des tirages battus par le portefeuille, c'est-à-dire dont le rendement ou le rendement par unité de volatilité est plus faible, et dont la volatilité ou la perte maximale est plus forte.}\label{tab:hasard}
 \end{table}
 
-\apar{B6}{B.6}{Le haut et le bas du classement.}Chaque mois, nous coupons les titres classés en cinq groupes selon le potentiel et donnons à chacun le rang centile de son rendement à douze mois (100 pour le meilleur, et 51,57 en moyenne au hasard, car le rang moyen de $N$ titres vaut $50\times(N+1)/N$). Du groupe le plus sous-évalué au plus surévalué, le rang futur moyen vaut 58,7, 55,2, 46,8, 47,1 et 49,6. Le dernier groupe compte surtout des titres à faible bénéfice sur cours (77,13\,\% sont dans le tiers bas du mois) et à faible part distribuée (53,26\,\%). Il mélange des titres qui finissent mal et des sociétés que le modèle pénalise à tort (tableau~\ref{tab:bas}). Parmi tous les titres classés, ceux à part distribuée basse finissent mieux que ceux à part distribuée haute (55,6 contre 48,4, $t=-3{,}12$), alors que le bénéfice sur cours ordonne dans le bon sens (47,5 contre 56,8, $t=2{,}43$).
+\apar{B6}{B.6}{Le haut et le bas du classement.}Chaque mois, nous coupons les titres classés en cinq groupes selon le potentiel et donnons à chacun le rang centile de son rendement à douze mois (100 pour le meilleur, et 51,55 en moyenne au hasard, car le rang moyen de $N$ titres vaut $50\times(N+1)/N$). Du groupe le plus sous-évalué au plus surévalué, le rang futur moyen vaut 59,15, 54,62, 46,31, 47,74 et 49,43. Le dernier groupe compte surtout des titres à faible bénéfice sur cours (76,41\,\% sont dans le tiers bas du mois) et à faible part distribuée (53,03\,\%). Il mélange des titres qui finissent mal et des sociétés que le modèle pénalise à tort (tableau~\ref{tab:bas}). Parmi tous les titres classés, ceux à part distribuée basse finissent mieux que ceux à part distribuée haute (55,52 contre 48,39, $t=-3{,}09$), alors que le bénéfice sur cours ordonne dans le bon sens (47,45 contre 57,03, $t=2{,}49$).
 
 \begin{table}[H]\centering\small
 \begin{tabular}{lrr}\toprule
 Dernier groupe & Rang futur & Cas\\\midrule
-Agro-industrie & 70,7 & 150\\
-Énergie, télécoms, eau & 53,5 & 215\\
-Banques et finance & 43,0 & 151\\
-Industrie, distribution, services & 41,8 & 389\\\midrule
-Part distribuée dans le tiers bas & 53,8 & 482\\
-Part distribuée dans le tiers moyen & 41,3 & 143\\
-Part distribuée dans le tiers haut & 46,6 & 280\\\midrule
+Agro-industrie & 70,25 & 152\\
+Énergie, télécoms, eau & 52,85 & 213\\
+Banques et finance & 44,03 & 165\\
+Industrie, distribution, services & 41,82 & 394\\\midrule
+Part distribuée dans le tiers bas & 54,31 & 490\\
+Part distribuée dans le tiers moyen & 39,43 & 145\\
+Part distribuée dans le tiers haut & 46,18 & 289\\\midrule
 \multicolumn{3}{l}{Écart du dernier groupe au hasard ($t$)}\\
-Tous les titres & $-2{,}02$ ($-0{,}70$) & \\
-Sans l'agro-industrie & $-5{,}58$ ($-1{,}53$) & \\
-Sans la part distribuée basse & $-7{,}32$ ($-1{,}87$) & \\
-Sans les deux & $-7{,}66$ ($-1{,}85$) & \\\bottomrule
+Tous les titres & $-2{,}11$ & $-0{,}73$\\
+Sans l'agro-industrie & $-5{,}49$ & $-1{,}51$\\
+Sans la part distribuée basse & $-7{,}76$ & $-1{,}96$\\
+Sans les deux & $-8{,}09$ & $-1{,}93$\\\bottomrule
 \end{tabular}
-\caption{Rang centile moyen du rendement à douze mois des titres du dernier groupe, par famille et par tiers de part distribuée ; écart moyen au hasard (51,57 en moyenne), $t$ de Newey et West à 11 retards. Script \texttt{verification/composition\_du\_bas.py}.}\label{tab:bas}
+\caption{Rang centile moyen du rendement à douze mois des titres du dernier groupe, par famille et par tiers de part distribuée ; écart moyen au hasard (51,55 en moyenne), $t$ de Newey et West à 11 retards. Script \texttt{verification/composition\_du\_bas.py}.}\label{tab:bas}
 \end{table}
 
-Dans le dernier groupe, 485 des 905 observations (53,59\,\%) présentent un saut du résultat courant, contre 6,32\,\% à 16,28\,\% dans les autres groupes. Nous comparons deux exercices consécutifs à partir des seules publications disponibles à la date du classement. Un saut désigne une hausse au-delà du double, une baisse d'au moins la moitié ou un changement de signe. Les 260 baisses et les 225 hausses sont suivies de rangs moyens de 56,36 et 55,63.
+Dans le dernier groupe, 485 des 924 observations (52,49\,\%) présentent un saut du résultat courant, contre 6,17\,\% à 16,10\,\% dans les autres groupes. Nous comparons deux exercices consécutifs à partir des seules publications disponibles à la date du classement. Un saut désigne une hausse au-delà du double, une baisse d'au moins la moitié ou un changement de signe. Les 261 baisses et les 224 hausses sont suivies de rangs moyens de 56,37 et 55,79.
 
-En écartant les sauts détectés, le rang moyen passe de 49,58 à 42,15. Les observations ont ici le même poids. Pour le test, nous calculons chaque mois l'écart moyen à la référence aléatoire du mois, puis donnons le même poids à chaque mois. Cet écart vaut $-8{,}25$ points ($t=-2{,}06$, 126 mois, figure~\ref{fig:a_bas_sauts}). Les cinq mois sans observation restent à leur place dans le calcul des retards.
+En écartant les sauts détectés, le rang moyen passe de 49,43 à 42,07. Les observations ont ici le même poids. Pour le test, nous calculons chaque mois l'écart moyen à la référence aléatoire du mois, puis donnons le même poids à chaque mois. Cet écart vaut $-8{,}36$ points ($t=-2{,}03$, 126 mois, figure~\ref{fig:a_bas_sauts}). Les cinq mois sans observation restent à leur place dans le calcul des retards.
 
-Dans 59 des 420 cas conservés, le résultat précédent manque. Si nous exigeons deux résultats connus, il reste 361 observations sur 121 mois, de rang moyen 41,39. L'écart mensuel vaut alors $-8{,}03$ points ($t=-1{,}95$). Ce test exploratoire dépend du traitement des données manquantes. Les nombreux essais sur le même historique augmentent les chances de franchir le seuil par hasard. Les statistiques ne sont pas corrigées pour la multiplicité des tests.
+Dans 59 des 439 cas conservés, le résultat précédent manque. Si nous exigeons deux résultats connus, il reste 380 observations sur 121 mois, de rang moyen 41,34. L'écart mensuel vaut alors $-8{,}15$ points ($t=-1{,}93$). Ce test exploratoire dépend du traitement des données manquantes. Les nombreux essais sur le même historique augmentent les chances de franchir le seuil par hasard. Les statistiques ne sont pas corrigées pour la multiplicité des tests.
 
 \begin{figure}[H]\centering
 \includegraphics[width=0.92\textwidth]{figA/a_bas_sauts.pdf}
 \caption{Rang centile moyen à douze mois, avec et sans saut détecté dans les comptes disponibles au départ.}\label{fig:a_bas_sauts}
 \end{figure}
 
-\apar{B7}{B.7}{Le retrait de sociétés.}Un résultat qui repose sur quelques sociétés disparaît quand on les retire. Nous refaisons donc la corrélation de rang sans une ou plusieurs sociétés, le classement étant refait sans elles (figure~\ref{fig:a_societes_retirees}). Retirée seule, une société fait passer le $t$ sous 2 dans 5 cas sur 44, au plus bas à 1,84 sans Orange Côte d'Ivoire, où la corrélation vaut encore 0,11. Retirées au hasard, 1\,000 fois pour chaque nombre, une à neuf sociétés laissent un $t$ médian de 2,04 à 2,14, et la corrélation n'est négative dans aucun tirage. En retirant chaque fois la société dont l'absence fait le plus baisser le $t$, il passe sous 1 à la cinquième (0,80) et la corrélation devient légèrement négative à la neuvième ($-0{,}003$). Ce dernier calcul retire exprès les sociétés qui aident le plus.
+\apar{B7}{B.7}{Le retrait de sociétés.}Un résultat qui repose sur quelques sociétés disparaît quand on les retire. Nous refaisons donc la corrélation de rang sans une ou plusieurs sociétés, le classement étant refait sans elles (figure~\ref{fig:a_societes_retirees}). Retirée seule, une société fait passer le $t$ sous 2 dans 4 cas sur 44, au plus bas à 1,89 sans Oragroup, où la corrélation vaut encore 0,11. Retirées au hasard, 1\,000 fois pour chaque nombre, une à neuf sociétés laissent un $t$ médian de 2,07 à 2,17, et la corrélation n'est négative dans aucun tirage. En retirant chaque fois la société dont l'absence fait le plus baisser le $t$, il passe sous 1 à la cinquième (0,86) et la corrélation devient légèrement négative à la dixième ($-0{,}01$). Ce dernier calcul retire exprès les sociétés qui aident le plus.
 
 \begin{figure}[H]\centering
 \includegraphics[width=0.92\textwidth]{figA/a_societes_retirees.pdf}
@@ -209,29 +209,29 @@ Cette annexe décrit comment les portefeuilles sont construits, comment on mesur
 
 \apar{C1}{C.1}{Construction.}Chaque tranche est rééquilibrée une fois par trimestre, à poids égaux, puis les poids suivent les cours. Elle garde les titres encore classés dans les quinze premiers, dix au plus, et complète à dix dans l'ordre du classement. Ainsi, quand les dix titres détenus sont encore dans les quinze premiers, un nouveau premier n'est pas acheté : c'est arrivé lors de 12 rééquilibrages sur 144, par exemple avec Sitab de novembre 2020 à mars 2021. Cette règle n'est qu'une proposition pour limiter les achats et les ventes, donc les frais. Elle n'est ni la plus rentable ni la plus efficace : la version stricte et le maintien jusqu'au douzième rang rapportent davantage. Les frais de 1,26\,\% portent sur chaque achat et chaque vente. Le rendement à trois tranches est celui de la moyenne des trois richesses, qui valent 1 à fin janvier 2015.
 
-\apar{C2}{C.2}{Repère : l'ensemble de la cote.}Un investisseur peut aussi acheter les sociétés que le modèle ne valorise pas. Avec toutes les actions échangées au moins cinq séances dans le mois, soit 42,0 titres par mois contre 32,5, et les mêmes règles et frais, l'ensemble de la cote rapporte 18,99\,\% par an, pour une volatilité de 20,75\,\% et une perte maximale de 52,00\,\%. Il fait mieux que l'univers éligible (16,08\,\%), notamment parce que des sociétés sans dividende une partie du temps, comme NEI-CEDA, SAFCA ou SETAO, ont fortement monté. Ce repère ne change pas la mesure de l'information, qui ne porte que sur les sociétés que le modèle classe.
+\apar{C2}{C.2}{Repère : l'ensemble de la cote.}Un investisseur peut aussi acheter les sociétés que le modèle ne valorise pas. Avec toutes les actions échangées au moins cinq séances dans le mois, soit 42,0 titres par mois contre 33,0, et les mêmes règles et frais, l'ensemble de la cote rapporte 18,99\,\% par an, pour une volatilité de 20,75\,\% et une perte maximale de 52,00\,\%. Il fait mieux que l'univers éligible (15,94\,\%), notamment parce que des sociétés sans dividende une partie du temps, comme NEI-CEDA, SAFCA ou SETAO, ont fortement monté. Ce repère ne change pas la mesure de l'information, qui ne porte que sur les sociétés que le modèle classe.
 
 Les rendements publiés sont des taux composés annuels. Les statistiques $t$ de comparaison portent sur la moyenne des écarts de rendement mensuel, avec trois retards. Les écarts annuels sont calculés avant arrondi.
 
-\apar{C3}{C.3}{Rendement par unité de volatilité et ratio de Sharpe.}Un portefeuille à 20\,\% par an pour 25\,\% de volatilité rapporte 0,80 point par point de volatilité, un autre à 15\,\% pour 15\,\% de volatilité en rapporte 1,00 : une fois le risque compté, le second est meilleur. C'est le rendement par unité de volatilité, $R/\sigma$, où $\sigma$ est l'écart type des rendements mensuels multiplié par $\sqrt{12}$ pour passer du mois à l'année. Sur douze mois, les hausses et les baisses se compensent en partie, et la volatilité grandit comme la racine du nombre de mois : avec 5,65\,\% par mois, $5{,}65\,\%\times\sqrt{12}=5{,}65\,\%\times3{,}46\approx19{,}58\,\%$ par an, la volatilité du portefeuille principal. Le ratio de Sharpe fait de même après avoir retiré le taux sans risque : moyenne des rendements mensuels diminués du taux sans risque mensuel, multipliée par 12 et divisée par $\sigma$. Le portefeuille principal a un ratio de Sharpe de 0,93, contre 0,81 pour l'univers : à volatilité égale, il rapporte davantage par unité de risque (tableau~\ref{tab:risque}).
+\apar{C3}{C.3}{Rendement par unité de volatilité et ratio de Sharpe.}Un portefeuille à 20\,\% par an pour 25\,\% de volatilité rapporte 0,80 point par point de volatilité, un autre à 15\,\% pour 15\,\% de volatilité en rapporte 1,00 : une fois le risque compté, le second est meilleur. C'est le rendement par unité de volatilité, $R/\sigma$, où $\sigma$ est l'écart type des rendements mensuels multiplié par $\sqrt{12}$ pour passer du mois à l'année. Sur douze mois, les hausses et les baisses se compensent en partie, et la volatilité grandit comme la racine du nombre de mois : avec environ 5,68\,\% par mois, $5{,}68\,\%\times\sqrt{12}\approx19{,}68\,\%$ par an, la volatilité du portefeuille principal. Le ratio de Sharpe fait de même après avoir retiré le taux sans risque : moyenne des rendements mensuels diminués du taux sans risque mensuel, multipliée par 12 et divisée par $\sigma$. Le portefeuille principal a un ratio de Sharpe de 0,91, contre 0,80 pour l'univers : à volatilité égale, il rapporte davantage par unité de risque (tableau~\ref{tab:risque}).
 
 \begin{table}[H]\small
 \begin{tabularx}{\textwidth}{Yrrrrr}
 \toprule
  & Rendement & Volatilité & Sharpe & Perte maximale & Rotation\\
 \midrule
-Portefeuille principal & 18,95\,\% & 19,58\,\% & 0,93 & $-41{,}28$\,\% & 60,78\,\%\\
-Variante stricte & 19,31\,\% & 22,50\,\% & 0,85 & $-48{,}44$\,\% & 103,86\,\%\\
-Tiers 1 & 18,89\,\% & 21,77\,\% & 0,85 & $-49{,}32$\,\% & \\
-Tiers 2 & 10,49\,\% & 20,51\,\% & 0,54 & $-68{,}60$\,\% & \\
-Tiers 3 & 10,96\,\% & 23,93\,\% & 0,51 & $-70{,}68$\,\% & \\
-Univers éligible & 16,08\,\% & 19,59\,\% & 0,81 & $-58{,}87$\,\% & 39,61\,\%\\
+Portefeuille principal & 18,62\,\% & 19,68\,\% & 0,91 & $-42{,}28$\,\% & 59,15\,\%\\
+Variante stricte & 19,35\,\% & 22,49\,\% & 0,85 & $-48{,}82$\,\% & 103,21\,\%\\
+Tiers 1 & 18,95\,\% & 21,61\,\% & 0,86 & $-49{,}10$\,\% & \\
+Tiers 2 & 10,77\,\% & 20,65\,\% & 0,55 & $-69{,}16$\,\% & \\
+Tiers 3 & 9,93\,\% & 23,47\,\% & 0,47 & $-70{,}52$\,\% & \\
+Univers éligible & 15,94\,\% & 19,50\,\% & 0,80 & $-58{,}87$\,\% & 38,57\,\%\\
 \midrule
 \multicolumn{6}{l}{Écarts annuels}\\
-\multicolumn{6}{l}{Principal $-$ univers : 2,86 points par an, $t=0{,}87$, non significatif}\\
-\multicolumn{6}{l}{Stricte $-$ univers : 3,23 points par an, $t=1{,}13$, non significatif}\\
-\multicolumn{6}{l}{Principal $-$ stricte : $-0{,}36$ point par an, $t=-0{,}30$, non significatif}\\
-\multicolumn{6}{l}{Tiers 1 $-$ tiers 3 : 7,94 points par an, $t=1{,}26$, non significatif}\\
+\multicolumn{6}{l}{Principal $-$ univers : 2,68 points par an, $t=0{,}83$, non significatif}\\
+\multicolumn{6}{l}{Stricte $-$ univers : 3,41 points par an, $t=1{,}18$, non significatif}\\
+\multicolumn{6}{l}{Principal $-$ stricte : $-0{,}73$ point par an, $t=-0{,}41$, non significatif}\\
+\multicolumn{6}{l}{Tiers 1 $-$ tiers 3 : 9,03 points par an, $t=1{,}53$, non significatif}\\
 \bottomrule
 \end{tabularx}
 \caption{Rendement et risque après frais, trois tranches, janvier 2015 -- novembre 2026. Rendement, volatilité et rotation annuels. Ratio de Sharpe calculé avec le taux sans risque du modèle. Écarts en points de pourcentage par an.}\label{tab:risque}
@@ -242,18 +242,18 @@ Univers éligible & 16,08\,\% & 19,59\,\% & 0,81 & $-58{,}87$\,\% & 39,61\,\%\\
 \toprule
 Année & Principal & Tiers 1 & Tiers 2 & Tiers 3 & Univers & Principal $-$ univers\\
 \midrule
-2015* & 35,27 & 26,20 & 70,65 & 33,97 & 45,32 & $-10{,}04$\\
-2016 & 6,28 & 10,68 & $-4{,}43$ & $-3{,}22$ & 3,09 & 3,20\\
-2017 & $-5{,}62$ & $-8{,}58$ & $-27{,}31$ & $-33{,}07$ & $-21{,}19$ & 15,57\\
-2018 & $-16{,}90$ & $-22{,}36$ & $-35{,}06$ & $-13{,}48$ & $-22{,}52$ & 5,61\\
-2019 & $-5{,}51$ & $-15{,}54$ & 7,29 & $-20{,}84$ & $-8{,}22$ & 2,70\\
-2020 & 1,65 & 9,05 & 3,32 & 1,54 & 6,08 & $-4{,}43$\\
-2021 & 76,94 & 117,56 & 58,86 & 106,91 & 98,78 & $-21{,}84$\\
-2022 & 10,00 & 17,07 & 0,74 & $-9{,}75$ & 4,46 & 5,55\\
-2023 & 17,30 & 15,38 & $-1{,}06$ & 3,86 & 7,92 & 9,38\\
-2024 & 33,66 & 31,23 & 22,40 & 18,62 & 26,50 & 7,17\\
-2025 & 77,04 & 69,29 & 36,18 & 76,99 & 65,50 & 11,54\\
-2026* & 33,17 & 29,99 & 44,58 & 39,26 & 39,75 & $-6{,}58$\\
+2015* & 35,27 & 27,62 & 68,68 & 33,97 & 45,32 & $-10{,}04$\\
+2016 & 6,28 & 10,61 & $-5{,}41$ & $-2{,}59$ & 3,09 & 3,20\\
+2017 & $-7{,}09$ & $-8{,}20$ & $-27{,}90$ & $-33{,}15$ & $-21{,}19$ & 14,10\\
+2018 & $-16{,}98$ & $-22{,}29$ & $-35{,}02$ & $-13{,}48$ & $-22{,}52$ & 5,54\\
+2019 & $-5{,}58$ & $-15{,}54$ & 7,28 & $-20{,}83$ & $-8{,}22$ & 2,64\\
+2020 & 1,69 & 9,03 & 2,42 & 1,61 & 5,95 & $-4{,}26$\\
+2021 & 78,40 & 118,52 & 60,80 & 98,78 & 96,76 & $-18{,}36$\\
+2022 & 6,80 & 15,02 & 0,34 & $-9{,}59$ & 3,83 & 2,97\\
+2023 & 17,17 & 14,67 & $-1{,}45$ & 3,86 & 7,85 & 9,31\\
+2024 & 33,09 & 31,29 & 24,10 & 14,95 & 26,16 & 6,93\\
+2025 & 84,08 & 71,58 & 35,86 & 73,79 & 64,75 & 19,33\\
+2026* & 29,52 & 29,53 & 52,34 & 35,35 & 41,32 & $-11{,}80$\\
 \bottomrule
 \end{tabular}
 \caption{Rendement annuel après frais, en pourcentage, trois tranches. « Principal » désigne le portefeuille principal. * Années incomplètes : février -- décembre 2015 et janvier -- novembre 2026.}\label{tab:annuel}
@@ -266,16 +266,16 @@ Année & Principal & Tiers 1 & Tiers 2 & Tiers 3 & Univers & Principal $-$ unive
 \caption{Rendement net annuel selon le dernier rang conservé, trois tranches, janvier 2015 -- novembre 2026.}\label{fig:a_seuils}
 \end{figure}
 
-\apar{C5}{C.5}{Le retrait d'une société.}Retirer une société de la sélection et de l'univers, puis tout recalculer, laisse l'avance positive dans les 44 cas, de 0,86 point sans Filtisac à 4,80 points sans PALM CI (figure~\ref{fig:a_retraits}).
+\apar{C5}{C.5}{Le retrait d'une société.}Retirer une société de la sélection et de l'univers, puis tout recalculer, laisse l'avance positive dans les 44 cas, de 0,75 point sans Filtisac à 4,42 points sans Ecobank Transnational (figure~\ref{fig:a_retraits}).
 \graphique{fig/f6}{Les cinq principales contributions et les trois contributions négatives. Le détail des 26 titres figure dans \texttt{calculs\_papier/contributions\_v8.csv}.}
-Les dix premières contributions représentent 87,21\,\% du gain. Les onze banques en apportent 53,70\,\%. Dans l'univers éligible, les cinq et les dix premières contributions représentent respectivement 25,79\,\% et 44,40\,\% du gain.
+Les dix premières contributions représentent 89,57\,\% du gain. Les onze banques en apportent 55,20\,\%. Dans l'univers éligible, les cinq et les dix premières contributions représentent respectivement 25,25\,\% et 43,56\,\% du gain.
 
 \begin{figure}[H]\centering
 \includegraphics[width=0.92\textwidth]{figA/a_retraits.pdf}
 \caption{Avance annuelle du portefeuille principal sur l'univers, après retrait de chaque société, après frais.}\label{fig:a_retraits}
 \end{figure}
 
-\apar{C6}{C.6}{Le coût d'impact.}Un gros ordre fait bouger le cours d'un titre peu liquide. Mesuré sur les carnets d'ordres de quinze séances d'octobre et novembre 2026, ce coût suit $\ln(\text{coût})=-3{,}589+0{,}390\ln x$, où $x$ est l'ordre divisé par la valeur échangée moyenne par jour sur trois mois, le coût étant plafonné à 30\,\% du montant. Un ordre de 1 million de francs CFA sur un titre qui échange 20 millions par jour ($x=0{,}05$) coûte environ 0,86\,\%, un ordre de 5 millions ($x=0{,}25$) environ 1,61\,\%. Avec un portefeuille de 10 millions de francs CFA, le portefeuille principal rapporte encore 17,79\,\% par an, et 16,23\,\% avec 100 millions (tableau~\ref{tab:impact}). Dans ce calcul, la taille des ordres dépend du capital de départ. Si elle suit le capital accumulé, les ordres grossissent avec le portefeuille et l'avance diminue (bas du tableau).
+\apar{C6}{C.6}{Le coût d'impact.}Un gros ordre fait bouger le cours d'un titre peu liquide. Mesuré sur les carnets d'ordres de quinze séances d'octobre et novembre 2026, ce coût suit $\ln(\text{coût})=-3{,}589+0{,}390\ln x$, où $x$ est l'ordre divisé par la valeur échangée moyenne par jour sur trois mois, le coût étant plafonné à 30\,\% du montant. Un ordre de 1 million de francs CFA sur un titre qui échange 20 millions par jour ($x=0{,}05$) coûte environ 0,86\,\%, un ordre de 5 millions ($x=0{,}25$) environ 1,61\,\%. Avec un portefeuille de 10 millions de francs CFA, le portefeuille principal rapporte encore 17,53\,\% par an, et 16,07\,\% avec 100 millions (tableau~\ref{tab:impact}). Dans ce calcul, la taille des ordres dépend du capital de départ. Si elle suit le capital accumulé, les ordres grossissent avec le portefeuille et l'avance diminue (bas du tableau).
 \graphique{fig/f3}{Les tailles d'ordres sont des scénarios alternatifs. Les deux premières lignes excluent le coût d'impact.}
 
 \begin{table}[H]\small
@@ -284,22 +284,22 @@ Les dix premières contributions représentent 87,21\,\% du gain. Les onze banqu
 Capital & Portefeuille principal & Univers & Écart & $t$ & Significatif\\
 \midrule
 \multicolumn{6}{l}{Ordres calculés sur le capital de départ}\\
-10 millions & 17,79\,\% & 15,57\,\% & 2,22 & 0,68 & non\\
-50 millions & 16,85\,\% & 15,15\,\% & 1,71 & 0,53 & non\\
-100 millions & 16,23\,\% & 14,86\,\% & 1,37 & 0,42 & non\\
+10 millions & 17,53\,\% & 15,44\,\% & 2,08 & 0,66 & non\\
+50 millions & 16,65\,\% & 15,03\,\% & 1,62 & 0,51 & non\\
+100 millions & 16,07\,\% & 14,76\,\% & 1,31 & 0,42 & non\\
 \midrule
 \multicolumn{6}{l}{Ordres calculés sur le capital accumulé}\\
-10 millions & 17,52\,\% & 15,52\,\% & 2,00 & 0,61 & non\\
-50 millions & 16,41\,\% & 15,06\,\% & 1,35 & 0,41 & non\\
-100 millions & 15,69\,\% & 14,76\,\% & 0,94 & 0,29 & non\\
+10 millions & 17,29\,\% & 15,40\,\% & 1,90 & 0,60 & non\\
+50 millions & 16,26\,\% & 14,95\,\% & 1,31 & 0,42 & non\\
+100 millions & 15,59\,\% & 14,66\,\% & 0,93 & 0,30 & non\\
 \bottomrule
 \end{tabularx}
 \caption{Portefeuille principal et univers éligible après frais et coût d'impact, selon le capital de départ, trois tranches. Rendements annuels, écart en points de pourcentage.}\label{tab:impact}
 \end{table}
 
-\apar{C7}{C.7}{L'exécution le lendemain.}Acheter à la clôture de la séance suivante, et non à celle du classement, donne 18,93\,\% par an contre 16,04\,\% pour l'univers. En gelant aussi les 81 ajustements sur 1\,575 qui tombent un jour sans échange, 17,16\,\% contre 15,26\,\%.
+\apar{C7}{C.7}{L'exécution le lendemain.}Acheter à la clôture de la séance suivante, et non à celle du classement, donne 18,65\,\% par an contre 15,90\,\% pour l'univers. En gelant aussi les 80 ajustements sur 1\,569 qui tombent un jour sans échange, 16,87\,\% contre 15,12\,\%.
 
-\apar{C8}{C.8}{Sans les meilleurs titres de chaque année.}Parmi les titres détenus au moins un mois sur l’une des trois tranches, nous classons les titres par rendement sur toute l’année observée, y compris les mois où ils ne sont pas détenus. Les années 2015 et 2026 sont incomplètes. Chaque année civile, nous retirons du portefeuille principal le titre, les deux ou les trois titres détenus qui ont le plus monté sur l'année, dividendes compris. Soit le titre sort du classement pour l'année et le portefeuille prend le suivant, un titre déjà détenu rapportant 0\,\% jusqu'au rééquilibrage ; soit il reste en portefeuille mais rapporte 0\,\% toute l'année. Sans son meilleur titre de chaque année, le portefeuille rapporte 14,18\,\% ou 13,37\,\% par an, et sans les trois meilleurs 9,19\,\% ou 6,64\,\% (figure~\ref{fig:a_sans_meilleurs}). Quand les trois meilleurs sont remplacés par les suivants, sa perte maximale passe de 41,28\,\% à 55,26\,\%.
+\apar{C8}{C.8}{Sans les meilleurs titres de chaque année.}Parmi les titres détenus au moins un mois sur l’une des trois tranches, nous classons les titres par rendement sur toute l’année observée, y compris les mois où ils ne sont pas détenus. Les années 2015 et 2026 sont incomplètes. Chaque année civile, nous retirons du portefeuille principal le titre, les deux ou les trois titres détenus qui ont le plus monté sur l'année, dividendes compris. Soit le titre sort du classement pour l'année et le portefeuille prend le suivant, un titre déjà détenu rapportant 0\,\% jusqu'au rééquilibrage ; soit il reste en portefeuille mais rapporte 0\,\% toute l'année. Sans son meilleur titre de chaque année, le portefeuille rapporte 13,73\,\% ou 13,10\,\% par an, et sans les trois meilleurs 9,19\,\% ou 6,76\,\% (figure~\ref{fig:a_sans_meilleurs}). Quand les trois meilleurs sont remplacés par les suivants, sa perte maximale passe de 42,28\,\% à 55,34\,\%.
 
 \begin{figure}[H]\centering
 \includegraphics[width=0.92\textwidth]{figA/a_sans_meilleurs.pdf}
@@ -311,7 +311,7 @@ Capital & Portefeuille principal & Univers & Écart & $t$ & Significatif\\
 
 Cette annexe sépare ce qui fait le rendement du portefeuille et ce que chaque partie de la formule apporte au classement.
 
-\apar{D1}{D.1}{La décomposition du rendement.}Prenons un titre acheté 1\,000 pour une valeur de 1\,300. Un an plus tard, il cote 1\,150, vaut 1\,350 et a versé 60. Il rapporte 21\,\% : 6 points de dividende, 3,85 points de hausse de la valeur et 11,15 points de reste du cours, c'est-à-dire de mouvement du cours que la valeur n'explique pas. Nous faisons ce partage pour chaque période de détention, sur le panier des titres valorisables au début et à la fin, aux mêmes quantités. Pour le portefeuille principal, la valeur bouge peu ($-0{,}63$ point par an) : le rendement vient du reste du cours (15,43 points) et des dividendes (5,38 points) ; les 0,62 point « non décomposé » viennent des titres sans valeur en fin de période, comptés à part (figure~\ref{fig:decomp}, tableau~\ref{tab:decomp}). Ce partage ne prouve pas que le marché corrige une erreur de prix.
+\apar{D1}{D.1}{La décomposition du rendement.}Prenons un titre acheté 1\,000 pour une valeur de 1\,300. Un an plus tard, il cote 1\,150, vaut 1\,350 et a versé 60. Il rapporte 21\,\% : 6 points de dividende, 3,85 points de hausse de la valeur et 11,15 points de reste du cours, c'est-à-dire de mouvement du cours que la valeur n'explique pas. Nous faisons ce partage pour chaque période de détention, sur le panier des titres valorisables au début et à la fin, aux mêmes quantités. Pour le portefeuille principal, la valeur bouge peu ($-0{,}12$ point par an) : le rendement vient du reste du cours (14,84 points) et des dividendes (5,24 points) ; les 0,45 point « non décomposé » viennent des titres sans valeur en fin de période, comptés à part (figure~\ref{fig:decomp}, tableau~\ref{tab:decomp}). Ce partage ne prouve pas que le marché corrige une erreur de prix.
 
 \begin{figure}[H]\centering
 \includegraphics[width=0.85\textwidth]{fig/f7.pdf}
@@ -323,18 +323,18 @@ Cette annexe sépare ce qui fait le rendement du portefeuille et ce que chaque p
 \toprule
 Portefeuille & Brut & Dividendes & Valeur & Reste du cours & Non décomposé\\
 \midrule
-Portefeuille principal & 20,80\,\% & 5,38 & $-0{,}63$ & 15,43 & 0,62\\
-Variante stricte & 22,50\,\% & 5,47 & $-0{,}53$ & 17,28 & 0,27\\
-Tiers 1 & 21,99\,\% & 5,36 & 0,41 & 15,62 & 0,61\\
-Tiers 2 & 14,60\,\% & 5,00 & 10,41 & $-0{,}99$ & 0,18\\
-Tiers 3 & 13,79\,\% & 2,65 & 47,48 & $-37{,}37$ & 1,03\\
-Univers éligible & 17,25\,\% & 4,27 & 9,83 & 2,54 & 0,61\\
+Portefeuille principal & 20,41\,\% & 5,24 & $-0{,}12$ & 14,84 & 0,45\\
+Variante stricte & 22,51\,\% & 5,40 & $-0{,}30$ & 17,31 & 0,10\\
+Tiers 1 & 22,11\,\% & 5,37 & 0,65 & 15,67 & 0,42\\
+Tiers 2 & 14,96\,\% & 4,72 & 9,53 & 0,62 & 0,09\\
+Tiers 3 & 12,82\,\% & 2,84 & 47,03 & $-37{,}95$ & 0,89\\
+Univers éligible & 17,08\,\% & 4,25 & 9,82 & 2,50 & 0,51\\
 \bottomrule
 \end{tabularx}
 \caption{Contributions en points de rendement annuel avant frais. « Non décomposé » : titres sans valeur calculée en fin de période, comptés à part. Les écarts de somme proviennent des arrondis.}\label{tab:decomp}
 \end{table}
 
-\apar{D2}{D.2}{La distance à la valeur initiale.}Un titre acheté 1\,000 pour une valeur de 1\,300 s'en rapproche si son cours est strictement compris entre 1\,000 et 1\,690. Aux deux bornes, la distance logarithmique est identique. Le critère est $|\ln(P_{t+h}/V_t)|<|\ln(P_t/V_t)|$. Douze mois après chaque rééquilibrage, le cours s'est rapproché de sa valeur de départ dans 54,89\,\% des cas pour le portefeuille principal (719 sur 1\,310), contre 50,43\,\% pour l'univers (2\,121 sur 4\,206). Ces observations se chevauchent : nous ne testons donc pas si l'écart est significatif.
+\apar{D2}{D.2}{La distance à la valeur initiale.}Un titre acheté 1\,000 pour une valeur de 1\,300 s'en rapproche si son cours est strictement compris entre 1\,000 et 1\,690. Aux deux bornes, la distance logarithmique est identique. Le critère est $|\ln(P_{t+h}/V_t)|<|\ln(P_t/V_t)|$. Douze mois après chaque rééquilibrage, le cours s'est rapproché de sa valeur de départ dans 54,73\,\% des cas pour le portefeuille principal (717 sur 1\,310), contre 50,20\,\% pour l'univers (2\,142 sur 4\,267). Ces observations se chevauchent : nous ne testons donc pas si l'écart est significatif.
 \graphique{fig/f8}{Valeur calculée au départ maintenue fixe. Les observations sont suivies même après la vente du titre.}
 \begin{table}[H]\small\centering
 \setlength{\tabcolsep}{3.6pt}
@@ -344,17 +344,17 @@ Univers éligible & 17,25\,\% & 4,27 & 9,83 & 2,54 & 0,61\\
 \cmidrule(lr){5-7}\cmidrule(lr){8-9}
 Version & / cours & distribuée & Risque & Rendement & Écart & $t$ & Moyenne & $t$\\
 \midrule
-\textbf{Modèle principal} & $\checkmark$ & $\checkmark$ & $\checkmark$ & \textbf{18,95\,\%} & \textbf{+2,86} & \textbf{0,87} & \textbf{0,13} & \textbf{2,16}\\
-Sans la part distribuée & $\checkmark$ & & $\checkmark$ & 22,63\,\% & +6,55 & 2,15 & 0,15 & 2,22\\
-Sans le risque & $\checkmark$ & $\checkmark$ &  & 20,22\,\% & +4,14 & 1,41 & 0,10 & 2,15\\
-Bénéfice / cours seul & $\checkmark$ & &  & 20,23\,\% & +4,15 & 1,44 & 0,14 & 2,23\\
+\textbf{Modèle principal} & $\checkmark$ & $\checkmark$ & $\checkmark$ & \textbf{18,62\,\%} & \textbf{+2,68} & \textbf{0,83} & \textbf{0,13} & \textbf{2,20}\\
+Sans la part distribuée & $\checkmark$ & & $\checkmark$ & 22,61\,\% & +6,67 & 2,26 & 0,15 & 2,22\\
+Sans le risque & $\checkmark$ & $\checkmark$ &  & 19,75\,\% & +3,81 & 1,28 & 0,10 & 2,23\\
+Bénéfice / cours seul & $\checkmark$ & &  & 19,93\,\% & +3,99 & 1,34 & 0,14 & 2,27\\
 \midrule
-Risque seul &  & & $\checkmark$ & 17,25\,\% & +1,17 & 0,35 & 0,05 & 0,80\\
-Sans le bénéfice &  & $\checkmark$ & $\checkmark$ & 10,43\,\% & $-5{,}65$ & $-1{,}79$ & $-0{,}07$ & $-1{,}76$\\
-Part distribuée seule &  & $\checkmark$ &  & 12,34\,\% & $-3{,}74$ & $-0{,}97$ & $-0{,}10$ & $-3{,}18$\\
+Risque seul &  & & $\checkmark$ & 18,58\,\% & +2,64 & 0,82 & 0,04 & 0,78\\
+Sans le bénéfice &  & $\checkmark$ & $\checkmark$ & 11,53\,\% & $-4{,}41$ & $-1{,}29$ & $-0{,}06$ & $-1{,}57$\\
+Part distribuée seule &  & $\checkmark$ &  & 12,34\,\% & $-3{,}60$ & $-0{,}91$ & $-0{,}10$ & $-2{,}93$\\
 \bottomrule
 \end{tabular}
-\caption{Les sept combinaisons des trois parties de l'équation (3), sur les mêmes 4\,684 valorisations. Risque : $(1+r_f)/(k_e-g)=(1+r_f)/[\beta(ERP+CRP)]$, où $k_e-g$ est le coût des fonds propres diminué de la croissance. Rendement net annuel du portefeuille principal, trois tranches, après frais, janvier 2015 -- novembre 2026. Écart en points par an avec l'univers éligible (16,08\,\%). Corrélation de rang moyenne entre le classement et le rendement des douze mois suivants, 131 mois. Statistiques $t$ de Newey et West : à partir de 2 en valeur absolue, le résultat est significatif.}\label{tab:ablation}
+\caption{Les sept combinaisons des trois parties de l'équation (3), sur les mêmes 4\,756 valorisations. Risque : $(1+r_f)/(k_e-g)=(1+r_f)/[\beta(ERP+CRP)]$, où $k_e-g$ est le coût des fonds propres diminué de la croissance. Rendement net annuel du portefeuille principal, trois tranches, après frais, janvier 2015 -- novembre 2026. Écart en points par an avec l'univers éligible (15,94\,\%). Corrélation de rang moyenne entre le classement et le rendement des douze mois suivants, 131 mois. Statistiques $t$ de Newey et West : à partir de 2 en valeur absolue, le résultat est significatif.}\label{tab:ablation}
 \end{table}
 
 \begin{table}[H]\small
@@ -362,37 +362,37 @@ Part distribuée seule &  & $\checkmark$ &  & 12,34\,\% & $-3{,}74$ & $-0{,}97$ 
 \toprule
 Classement par & Valorisations & Corrélation & Principal & Écart & $t$ & Signif.\\
 \midrule
-Modèle principal & 4\,684 & 0,13 & 18,95\,\% & $+2{,}86$ & 0,87 & non\\
-Sans la part distribuée & 4\,684 & 0,15 & 22,63\,\% & $+6{,}55$ & 2,15 & oui\\
-Bénéfice / cours seul & 4\,684 & 0,14 & 20,23\,\% & $+4{,}15$ & 1,44 & non\\
-Sans le risque & 4\,684 & 0,10 & 20,22\,\% & $+4{,}14$ & 1,41 & non\\
-Sans la part distribuée, sociétés sans dividende comprises & 5\,151 & 0,16 & 23,32\,\% & $+7{,}23$ & 1,89 & non\\
+Modèle principal & 4\,756 & 0,13 & 18,62\,\% & $+2{,}68$ & 0,83 & non\\
+Sans la part distribuée & 4\,756 & 0,15 & 22,61\,\% & $+6{,}67$ & 2,26 & oui\\
+Bénéfice / cours seul & 4\,756 & 0,14 & 19,93\,\% & $+3{,}99$ & 1,34 & non\\
+Sans le risque & 4\,756 & 0,10 & 19,75\,\% & $+3{,}81$ & 1,28 & non\\
+Sans la part distribuée, sociétés sans dividende comprises & 5\,223 & 0,16 & 22,51\,\% & $+6{,}57$ & 1,85 & non\\
 \bottomrule
 \end{tabularx}
-\caption{Corrélation de rang à douze mois et portefeuille principal (trois tranches, après frais) selon ce qui sert à classer. Écart avec l'univers éligible du modèle principal (16,08\,\%), en points par an. Le modèle principal rapporte 3,68 points de moins que la version sans la part distribuée ($t=-1{,}19$) et 1,29 point de moins que le classement par le bénéfice ($t=-0{,}42$).}\label{tab:source}
+\caption{Corrélation de rang à douze mois et portefeuille principal (trois tranches, après frais) selon ce qui sert à classer. Écart avec l'univers éligible du modèle principal (15,94\,\%), en points par an. Le modèle principal rapporte 3,99 points de moins que la version sans la part distribuée ($t=-1{,}22$) et 1,31 point de moins que le classement par le bénéfice ($t=-0{,}39$).}\label{tab:source}
 \end{table}
 
-\apar{D3}{D.3}{Ce que Gordon ajoute au bénéfice (Fama et MacBeth).}Gordon et le bénéfice rapporté au cours choisissent souvent les mêmes titres. Pour savoir ce que Gordon ajoute, nous expliquons chaque mois le rang du rendement futur par les deux rangs à la fois, $\mathrm{rang}(R_{i,t+12})=a_t+b_t\,\mathrm{rang}(V/P)_{i,t}+c_t\,\mathrm{rang}(BPA/P)_{i,t}+e_{i,t}$, puis faisons la moyenne des 131 effets $b_t$, avec l'intervalle de confiance de Newey et West (annexe~B.2). Seul, l'effet de Gordon est sa corrélation de rang, 0,13 ($t=2{,}16$). À côté du bénéfice sur cours, il n'en a plus que 0,05 ($t=0{,}96$) : plus de la moitié de ce qu'il voit, le bénéfice sur cours le voit déjà. Avec ses trois parties ensemble, les effets valent 0,10, $-0{,}05$ et $-0{,}02$, sans qu'aucun se distingue de zéro : elles sont probablement trop liées entre elles pour être séparées avec une trentaine de titres par mois.
+\apar{D3}{D.3}{Ce que Gordon ajoute au bénéfice (Fama et MacBeth).}Gordon et le bénéfice rapporté au cours choisissent souvent les mêmes titres. Pour savoir ce que Gordon ajoute, nous expliquons chaque mois le rang du rendement futur par les deux rangs à la fois, $\mathrm{rang}(R_{i,t+12})=a_t+b_t\,\mathrm{rang}(V/P)_{i,t}+c_t\,\mathrm{rang}(BPA/P)_{i,t}+e_{i,t}$, puis faisons la moyenne des 131 effets $b_t$, avec l'intervalle de confiance de Newey et West (annexe~B.2). Seul, l'effet de Gordon est sa corrélation de rang, 0,13 ($t=2{,}20$). À côté du bénéfice sur cours, il n'en a plus que 0,06 ($t=1{,}04$) : plus de la moitié de ce qu'il voit, le bénéfice sur cours le voit déjà. Avec ses trois parties ensemble, les effets valent 0,10, $-0{,}05$ et $-0{,}02$, sans qu'aucun se distingue de zéro : elles sont probablement trop liées entre elles pour être séparées avec une trentaine de titres par mois.
 
 Pour voir ce que chaque partie change au classement, nous l'ajoutons aussi aux autres et mesurons, sur les mêmes mois, de combien la corrélation de rang varie (tableau~\ref{tab:apport}). Le bénéfice sur cours l'augmente nettement dans les trois cas. Une fois le bénéfice présent, ni la part distribuée ni le risque ne la changent de façon significative. L'information du classement vient donc du bénéfice sur cours.
 
 \begin{table}[H]\centering\small
 \begin{tabular}{llrr}\toprule
 Partie ajoutée & Ajoutée à & Changement de la corrélation & $t$\\\midrule
-Bénéfice / cours & Part distribuée & $+0{,}20$ & 3,06\\
- & Risque & $+0{,}10$ & 2,31\\
+Bénéfice / cours & Part distribuée & $+0{,}20$ & 3,04\\
+ & Risque & $+0{,}10$ & 2,27\\
  & Part distribuée et risque & $+0{,}19$ & 3,46\\\midrule
-Part distribuée & Bénéfice / cours & $-0{,}04$ & $-1{,}41$\\
- & Risque & $-0{,}11$ & $-2{,}43$\\
- & Bénéfice / cours et risque & $-0{,}02$ & $-0{,}92$\\\midrule
-Risque & Bénéfice / cours & $+0{,}01$ & 0,44\\
- & Part distribuée & $+0{,}04$ & 1,11\\
- & Bénéfice / cours et part distribuée & $+0{,}03$ & 0,84\\\bottomrule
+Part distribuée & Bénéfice / cours & $-0{,}04$ & $-1{,}30$\\
+ & Risque & $-0{,}11$ & $-2{,}37$\\
+ & Bénéfice / cours et risque & $-0{,}02$ & $-0{,}72$\\\midrule
+Risque & Bénéfice / cours & $+0{,}01$ & 0,28\\
+ & Part distribuée & $+0{,}04$ & 1,10\\
+ & Bénéfice / cours et part distribuée & $+0{,}02$ & 0,78\\\bottomrule
 \end{tabular}
-\caption{Changement moyen de la corrélation de rang à douze mois quand on ajoute une partie de l'équation (3), sur les mêmes 4\,684 valorisations ; les corrélations à douze mois reposent sur 4\,237 observations réparties sur 131 mois de départ ; $t$ de Newey et West à 11 retards. Script \texttt{verification/ajout\_des\_parties.py}.}\label{tab:apport}
+\caption{Changement moyen de la corrélation de rang à douze mois quand on ajoute une partie de l'équation (3), sur les mêmes 4\,756 valorisations ; les corrélations à douze mois reposent sur 4\,298 observations réparties sur 131 mois de départ ; $t$ de Newey et West à 11 retards. Script \texttt{verification/ajout\_des\_parties.py}.}\label{tab:apport}
 \end{table}
 
-\apar{D4}{D.4}{Les titres communs.}Deux portefeuilles de dix titres à parts égales qui ont six titres en commun ont 40\,\% du capital à déplacer pour passer de l'un à l'autre, $\frac12\sum_i|w^{\text{Gordon}}_i-w^{B/P}_i|$. Le nombre de titres communs est calculé par tranche. Pour le capital à déplacer, nous agrégeons les positions des trois tranches à leur poids effectif au début de chaque mois. Les portefeuilles de Gordon et du bénéfice sur cours ont en moyenne 6,29 titres en commun et 36,27\,\% du capital à déplacer.
+\apar{D4}{D.4}{Les titres communs.}Deux portefeuilles de dix titres à parts égales qui ont six titres en commun ont 40\,\% du capital à déplacer pour passer de l'un à l'autre, $\frac12\sum_i|w^{\text{Gordon}}_i-w^{B/P}_i|$. Le nombre de titres communs est calculé par tranche. Pour le capital à déplacer, nous agrégeons les positions des trois tranches à leur poids effectif au début de chaque mois. Les portefeuilles de Gordon et du bénéfice sur cours ont en moyenne 6,11 titres en commun et 38,10\,\% du capital à déplacer.
 
 \apar{D5}{D.5}{La prévision du dividende.}Pour chaque société qui verse un dividende deux années de suite, nous comparons au dividende suivant la prévision du modèle, $BPA\times d\times(1+g)$, et le dernier dividende connu. Reconduire le dernier dividende se trompe moins que le modèle, chez les banques comme ailleurs (tableau~\ref{tab:prevision}).
 
@@ -402,41 +402,41 @@ Risque & Bénéfice / cours & $+0{,}01$ & 0,44\\
  & Paires & Modèle & Dernier dividende & Années où le dernier dividende fait mieux\\
 \midrule
 Autres sociétés & 215 & 25,32\,\% & 20,00\,\% & 10 sur 12\\
-Banques & 115 & 21,48\,\% & 17,41\,\% & 10 sur 12\\
+Banques & 118 & 21,55\,\% & 17,58\,\% & 10 sur 12\\
 \bottomrule
 \end{tabularx}
-\caption{Erreur absolue médiane rapportée au dividende suivant. Première valorisation une fois le dividende de l'exercice connu et avant l'annonce suivante, sur 330 paires d'exercices à dividendes positifs (acomptes additionnés). Montants ajustés des opérations sur actions. Prévision du modèle $BPA\,d\,(1+g)$.}\label{tab:prevision}
+\caption{Erreur absolue médiane rapportée au dividende suivant. Première valorisation une fois le dividende de l'exercice connu et avant l'annonce suivante, sur 333 paires d'exercices à dividendes positifs (acomptes additionnés). Montants ajustés des opérations sur actions. Prévision du modèle $BPA\,d\,(1+g)$.}\label{tab:prevision}
 \end{table}
 
 \enlargethispage{1.4\baselineskip}
-\apar{D6}{D.6}{Une distribution cohérente avec la croissance.}En croissance stable, la part distribuée devrait valoir $d=1-g/ROE$ (Damodaran, 2012) : une société qui croît de 3\,\% avec une rentabilité des fonds propres de 15\,\% garde 20\,\% de son bénéfice. Avec $g=r_f$, faible, cette part vaut 96,77\,\% en médiane, et le classement retient en grande partie les mêmes titres que la version sans la part distribuée (99 décisions sur 141). Sur l'échantillon où ce calcul est possible, de mai 2015 à novembre 2026, le portefeuille principal ainsi classé rapporte 21,97\,\% par an, contre 21,78\,\% avec la version sans la part distribuée et 17,96\,\% avec le modèle principal.
+\apar{D6}{D.6}{Une distribution cohérente avec la croissance.}En croissance stable, la part distribuée devrait valoir $d=1-g/ROE$ (Damodaran, 2012) : une société qui croît de 3\,\% avec une rentabilité des fonds propres de 15\,\% garde 20\,\% de son bénéfice. Avec $g=r_f$, faible, cette part vaut 96,60\,\% en médiane, et le classement retient en grande partie les mêmes titres que la version sans la part distribuée (117 décisions sur 141). Sur l'échantillon où ce calcul est possible, de mai 2015 à novembre 2026, le portefeuille principal ainsi classé rapporte 21,69\,\% par an, contre 22,47\,\% avec la version sans la part distribuée et 18,65\,\% avec le modèle principal.
 
 \clearpage
 \section*{Annexe E. Les familles de secteurs (section 7)}\addcontentsline{toc}{section}{Annexe E. Les familles de secteurs}
 
 Cette annexe mesure le classement à l'intérieur de chaque famille et sépare l'effet du choix des familles de celui du choix des titres.
 
-\apar{E1}{E.1}{Le classement par famille.}La corrélation d'une famille est calculée chaque mois où elle compte au moins quatre titres valorisés. Ses statistiques $t$ valent 2,23 pour l'industrie, la distribution et les services, 1,33 pour les banques et la finance, $-0{,}75$ pour l'agro-industrie et $-0{,}68$ pour l'énergie, les télécoms et l'eau, mais 2,31 dans cette dernière famille pour le bénéfice sur cours seul. À l'intérieur des familles, la corrélation moyenne vaut 0,07 ($t=1{,}79$). La différence de corrélation entre le premier groupe et les banques est de 0,031 ($t=0{,}35$). Dans l'énergie, les télécoms et l'eau, l'écart entre Gordon et le bénéfice sur cours est de $-0{,}197$ ($t=-3{,}45$). Ces deux comparaisons appariées, effectuées après examen des résultats, sont exploratoires.
+\apar{E1}{E.1}{Le classement par famille.}La corrélation d'une famille est calculée chaque mois où elle compte au moins quatre titres valorisés. Ses statistiques $t$ valent 2,24 pour l'industrie, la distribution et les services, 1,40 pour les banques et la finance, $-0{,}80$ pour l'agro-industrie et $-0{,}66$ pour l'énergie, les télécoms et l'eau, mais 2,31 dans cette dernière famille pour le bénéfice sur cours seul. À l'intérieur des familles, la corrélation moyenne vaut 0,08 ($t=1{,}91$). La différence de corrélation entre le premier groupe et les banques est de 0,02 ($t=0{,}25$). Dans l'énergie, les télécoms et l'eau, l'écart entre Gordon et le bénéfice sur cours est de $-0{,}20$ ($t=-3{,}37$). Ces deux comparaisons appariées, effectuées après examen des résultats, sont exploratoires.
 
-\apar{E2}{E.2}{Le poids des familles.}Le portefeuille principal détient en moyenne 53,75\,\% de banques, contre 34,25\,\% pour l'univers. Pour voir si son avance vient de ce penchant, nous gardons ses parts de familles mais achetons tous les titres de chaque famille à parts égales : ce portefeuille rapporte 15,63\,\% par an, moins que l'univers. Le penchant pour les banques n'explique donc pas l'avance. Imposer au contraire les parts de l'univers, en prenant dans chaque famille ses titres les mieux classés, donne les résultats du tableau~\ref{tab:quotas}.
+\apar{E2}{E.2}{Le poids des familles.}Le portefeuille principal détient en moyenne 54,99\,\% de banques, contre 35,17\,\% pour l'univers. Pour voir si son avance vient de ce penchant, nous gardons ses parts de familles mais achetons tous les titres de chaque famille à parts égales : ce portefeuille rapporte 15,28\,\% par an, moins que l'univers. Le penchant pour les banques n'explique donc pas l'avance. Imposer au contraire les parts de l'univers, en prenant dans chaque famille ses titres les mieux classés, donne les résultats du tableau~\ref{tab:quotas}.
 
 \begin{table}[H]\small
 \begin{tabularx}{\textwidth}{Yrr}
 \toprule
 Portefeuille & Rendement net annuel & Écart avec l'univers\\
 \midrule
-Univers éligible & 16,08\,\% & \\
-Parts de familles du principal, tous les titres à parts égales & 15,63\,\% & $-0{,}45$\\
-Variante stricte, sans contrainte & 19,31\,\% & $+3{,}23$\\
-Variante stricte, parts de l'univers & 19,86\,\% & $+3{,}77$\\
-Portefeuille principal, sans contrainte & 18,95\,\% & $+2{,}86$\\
-Portefeuille principal, parts de l'univers & 17,20\,\% & $+1{,}12$\\
+Univers éligible & 15,94\,\% & \\
+Parts de familles du principal, tous les titres à parts égales & 15,28\,\% & $-0{,}66$\\
+Variante stricte, sans contrainte & 19,35\,\% & $+3{,}41$\\
+Variante stricte, parts de l'univers & 19,98\,\% & $+4{,}03$\\
+Portefeuille principal, sans contrainte & 18,62\,\% & $+2{,}68$\\
+Portefeuille principal, parts de l'univers & 17,26\,\% & $+1{,}31$\\
 \bottomrule
 \end{tabularx}
 \caption{Portefeuilles selon le poids donné aux familles de secteurs, trois tranches, après frais. Avec les parts de l'univers, le portefeuille principal garde un titre tant qu'il figure parmi les $q+\lceil q/2\rceil$ premiers de sa famille, $q$ étant le nombre de places de la famille (avec quatre places, jusqu'au sixième rang de la famille) : la baisse mêle l'effet des parts et celui de la règle de vente.}\label{tab:quotas}
 \end{table}
 
-\apar{E3}{E.3}{Le partage de l'avance.}Prenons deux familles, avec des chiffres ronds. Dans l'univers, les banques pèsent 34\,\% et rapportent 15\,\%, les autres sociétés 66\,\% et 16\,\% : l'univers rapporte 15,66\,\%. Le portefeuille met 52\,\% en banques, qui y rapportent 25\,\%, et 48\,\% ailleurs, à 20\,\% : il rapporte 22,60\,\%, soit 6,94 points de plus. L'effet de poids garde les rendements de l'univers et compare les poids : le portefeuille met 18 points de plus en banques et 18 points de moins ailleurs, $0{,}18\times15-0{,}18\times16=-0{,}18$ point. Comme les banques rapportent un point de moins que le reste dans l'univers, ce choix de poids coûte 0,18 point. L'effet de choix garde les poids du portefeuille et compare les rendements dans chaque famille, $0{,}52\times10+0{,}48\times4=7{,}12$ points. Les deux font bien 6,94 points. Ce partage en deux termes s'inspire de Brinson, Hood et Beebower (1986), en comptant dans l'effet de choix leur troisième terme, l'interaction, c'est-à-dire le gain d'être à la fois plus lourd et meilleur dans une même famille. Nous faisons ce partage chaque mois, avant frais. Sur les 3,55 points d'avance, le poids des familles n'en apporte que 0,10 point et le choix des titres 3,45. Par famille, avec la méthode de Brinson et Fachler (1985), l'industrie, la distribution et les services apportent 2,78 points et les banques et la finance 1,99 point.
+\apar{E3}{E.3}{Le partage de l'avance.}Prenons deux familles, avec des chiffres ronds. Dans l'univers, les banques pèsent 34\,\% et rapportent 15\,\%, les autres sociétés 66\,\% et 16\,\% : l'univers rapporte 15,66\,\%. Le portefeuille met 52\,\% en banques, qui y rapportent 25\,\%, et 48\,\% ailleurs, à 20\,\% : il rapporte 22,60\,\%, soit 6,94 points de plus. L'effet de poids garde les rendements de l'univers et compare les poids : le portefeuille met 18 points de plus en banques et 18 points de moins ailleurs, $0{,}18\times15-0{,}18\times16=-0{,}18$ point. Comme les banques rapportent un point de moins que le reste dans l'univers, ce choix de poids coûte 0,18 point. L'effet de choix garde les poids du portefeuille et compare les rendements dans chaque famille, $0{,}52\times10+0{,}48\times4=7{,}12$ points. Les deux font bien 6,94 points. Ce partage en deux termes s'inspire de Brinson, Hood et Beebower (1986), en comptant dans l'effet de choix leur troisième terme, l'interaction, c'est-à-dire le gain d'être à la fois plus lourd et meilleur dans une même famille. Nous faisons ce partage chaque mois, avant frais. L'avance calculée avant arrondi atteint 3,33 points. Le choix des titres apporte 3,43 points et le poids des familles en retire 0,11. Par famille, avec la méthode de Brinson et Fachler (1985), l'industrie, la distribution et les services apportent 2,53 points et les banques et la finance 1,97 point.
 
 \apar{E4}{E.4}{Le dividende des banques.}Chaque exercice, nous coupons les banques en deux à la médiane de leurs fonds propres rapportés à leurs crédits à la clientèle, et comparons la part distribuée médiane des deux groupes. Les banques les mieux capitalisées distribuent davantage chaque année de 2013 à 2025 (figure~\ref{fig:a_banques}).
 
@@ -450,14 +450,14 @@ Portefeuille principal, parts de l'univers & 17,20\,\% & $+1{,}12$\\
 
 Cette annexe détaille trois limites : les plus fortes hausses manquées, le retraitement du résultat et la date de publication des comptes.
 
-\apar{F1}{F.1}{Les plus fortes hausses.}Chaque année, nous prenons les cinq titres dont le cours, dividendes compris, monte le plus parmi les titres éligibles à au moins un rééquilibrage de l'année ou de décembre précédent, et regardons si le portefeuille principal les détenait (calendrier mars, juin, septembre, décembre). Le portefeuille en a détenu 20 sur 60, dont dix pendant toute la période annuelle observée (figure~\ref{fig:a_hausses}). Les autres étaient surtout classés au-delà du quinzième rang en début d'année (25 cas). Six étaient dans les quinze premiers sans être achetés, sept n'étaient pas encore valorisés, souvent parce que la société sortait d'une perte, et deux étaient valorisés mais échangés moins de cinq séances dans le mois. La période observée va de février 2015 à novembre 2026. Le rendement annuel de chaque titre est calculé sur les mois disponibles, un mois manquant étant traité comme un rendement nul.
+\apar{F1}{F.1}{Les plus fortes hausses.}Chaque année, nous prenons les cinq titres dont le cours, dividendes compris, monte le plus parmi les titres éligibles à au moins un rééquilibrage de l'année ou de décembre précédent, et regardons si le portefeuille principal les détenait (calendrier mars, juin, septembre, décembre). Le portefeuille en a détenu 21 sur 60, dont dix pendant toute la période annuelle observée (figure~\ref{fig:a_hausses}). Les autres étaient surtout classés au-delà du quinzième rang en début d'année (24 cas). Sept étaient dans les quinze premiers sans être achetés, six n'étaient pas encore valorisés, souvent parce que la société sortait d'une perte, et deux étaient valorisés mais échangés moins de cinq séances dans le mois. La période observée va de février 2015 à novembre 2026. Le rendement annuel de chaque titre est calculé sur les mois disponibles, un mois manquant étant traité comme un rendement nul.
 
 \begin{figure}[H]\centering
 \includegraphics[width=0.92\textwidth]{figA/a_hausses.pdf}
 \caption{Les cinq plus fortes hausses de chaque année, 2015 -- 2026, et leur détention par le portefeuille principal.}\label{fig:a_hausses}
 \end{figure}
 
-\apar{F2}{F.2}{Avec et sans retraitement du résultat.}Le retrait des éléments non courants est un choix, et il faut vérifier que le résultat n'en dépend pas entièrement. Les trois versions du bénéfice classent les titres presque aussi bien (corrélation de 0,13 dans les trois cas). Le retraitement change surtout le portefeuille : avec le résultat net complet, le portefeuille principal ne devance l'univers que de 1,88 point (tableau~\ref{tab:retraitement}).
+\apar{F2}{F.2}{Avec et sans retraitement du résultat.}Le retrait des éléments non courants est un choix, et il faut vérifier que le résultat n'en dépend pas entièrement. Les trois versions du bénéfice classent les titres presque aussi bien (corrélation de 0,13 à 0,14). Le retraitement change surtout le portefeuille : avec le résultat net complet, le portefeuille principal ne devance l'univers que de 2,23 points (tableau~\ref{tab:retraitement}).
 
 \begin{table}[H]\small
 \begin{tabularx}{\textwidth}{Yrrrrrr}
@@ -465,12 +465,12 @@ Cette annexe détaille trois limites : les plus fortes hausses manquées, le ret
  & & & \multicolumn{2}{c}{Variante stricte} & \multicolumn{2}{c}{Portefeuille principal}\\
 Bénéfice utilisé & Valorisations & Corrélation & Écart & $t$ & Écart & $t$\\
 \midrule
-Résultat net complet & 4\,712 & 0,13 & $+1{,}49$ & 0,58 & $+1{,}88$ & 0,56\\
-Sans le résultat HAO & 4\,696 & 0,13 & $+3{,}45$ & 1,21 & $+2{,}58$ & 0,77\\
-Résultat courant (modèle principal) & 4\,684 & 0,13 & $+3{,}23$ & 1,13 & $+2{,}86$ & 0,87\\
+Résultat net complet & 4\,784 & 0,13 & $+1{,}89$ & 0,71 & $+2{,}23$ & 0,66\\
+Sans le résultat HAO & 4\,768 & 0,14 & $+3{,}47$ & 1,21 & $+2{,}62$ & 0,79\\
+Résultat courant (modèle principal) & 4\,756 & 0,13 & $+3{,}41$ & 1,18 & $+2{,}68$ & 0,83\\
 \bottomrule
 \end{tabularx}
 \caption{Modèle de Gordon selon le bénéfice utilisé. Écart de rendement annuel de chaque portefeuille avec l'univers du modèle principal, après frais, en points de pourcentage.}\label{tab:retraitement}
 \end{table}
 
-\apar{F3}{F.3}{La date de publication.}Fin avril, de 2015 à 2025, la corrélation atteint 0,13 chez les sociétés qui ont déjà publié les comptes de l'exercice précédent, et $-0{,}05$ chez les autres. Il y a 127 observations de retardataires, dont 115 classées à la fois fin avril et fin juin. Pour ces 115, la corrélation passe de $-0{,}05$ fin avril à 0,17 fin juin ; 90 d'entre elles utilisent alors les comptes de l'exercice précédent. Des comptes plus récents semblent donc rendre le classement plus utile. Cette comparaison est exploratoire : les sociétés sans date connue en sont exclues.
+\apar{F3}{F.3}{La date de publication.}Fin avril, de 2015 à 2025, la corrélation atteint 0,13 chez les sociétés qui ont déjà publié les comptes de l'exercice précédent, et $-0{,}03$ chez les autres. Il y a 129 observations de retardataires, dont 117 classées à la fois fin avril et fin juin. Pour ces 117, la corrélation passe de $-0{,}05$ fin avril à 0,16 fin juin ; 91 d'entre elles utilisent alors les comptes de l'exercice précédent. Des comptes plus récents semblent donc rendre le classement plus utile. Cette comparaison est exploratoire : les sociétés sans date connue en sont exclues.
