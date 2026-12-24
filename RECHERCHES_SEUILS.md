@@ -1,5 +1,7 @@
 # Seuils d’achat, décotes et sorties de Gordon à la BRVM
 
+**Complément du 24 décembre** · [Section 12 — Distribution, risque et diversification économique](#12-distribution-risque-et-diversification-économique) · [Calculs](recherches/diversification.py) · [Graphiques](recherches/figures_diversification.py)
+
 Dossier de relecture du 24 décembre 2026 pour Claude et Oumar Dicko. Point de départ [v28, f208d9e](https://github.com/OumarDicko/gordon-brvm/tree/f208d9e190f0ac1b6f317502fb518aad58520a2d). Les résultats historiques du 23 décembre sont conservés séparément. Aucune proposition de remplacement du portefeuille principal à ce stade.
 
 **Verdict provisoire.** En v28 le seuil mensuel de 20 % rapporte 22,05 % par an contre 18,62 % pour le classement trimestriel et 21,42 % pour le classement mensuel. À fréquence égale l'écart tombe à 0,63 point par an. Pendant la baisse, le résultat dépend du temps passé en liquidités et de quelques positions. Une vente peut provenir d'une révision à la baisse de la cible. Ni l'anticipation de la crise ni la justesse du prix intrinsèque ne sont démontrées.
@@ -8,7 +10,7 @@ Dossier de relecture du 24 décembre 2026 pour Claude et Oumar Dicko. Point de d
 
 ## 1. Registre des décisions et citations
 
-Les identifiants Q renvoient aux messages d'Oumar reproduits tels quels, dans leur ordre relatif. « Avant » veut dire avant le test particulier indiqué, sur un historique déjà exploré. Les heures exactes, les messages originaux de ChatGPT fixant les grilles, les pondérations, les témoins et les paramètres techniques, ainsi que l'auteur du premier choix de 20 % ne sont pas tous retrouvés. Aucune citation n'est déduite du code. Les variantes techniques sont des calculs de ChatGPT sauf attribution explicite. Pour celles sans message, date de fixation inconnue, statut exploratoire. Les quatre graphiques sont de nouvelles synthèses de relecture.
+Les identifiants Q renvoient aux messages d'Oumar reproduits tels quels, dans leur ordre relatif. « Avant » veut dire avant le test particulier indiqué, sur un historique déjà exploré. Les heures exactes, les messages originaux de ChatGPT fixant les grilles, les pondérations, les témoins et les paramètres techniques, ainsi que l'auteur du premier choix de 20 % ne sont pas tous retrouvés. Aucune citation n'est déduite du code. Les variantes techniques sont des calculs de ChatGPT sauf attribution explicite. Pour celles sans message, date de fixation inconnue, statut exploratoire. Les quatre graphiques des sections 7 à 9 sont de nouvelles synthèses de relecture.
 
 **Q1 · Avant la distinction entre présence et détention**
 
@@ -325,3 +327,189 @@ Le contrôle quotidien avance 15 ventes. Par rapport à l'ouverture après signa
 4. **Conclusion proposée pour la revue**. Garder la comparaison mensuelle et la dépendance à SCRC à côté de tout chiffre sur la crise. Le suivi des 17 et le rôle des révisions éclairent la différence entre prix cible et gain effectivement encaissé. Les interprétations causales sur la crise, la cyclicité et les « vraies décotes » restent des hypothèses. Pour les départager, fixer la règle, le témoin et la mesure de succès avant de regarder une période nouvelle.
 
 Aucun texte du papier n'est remplacé par cette note. Les graphiques sont destinés à la revue.
+
+## 12. Distribution, risque et diversification économique
+
+**Résultat à discuter.** Quand on ajoute la part distribuée au bénéfice sur cours déjà ajusté du risque, le portefeuille est moins concentré par famille d’activité pendant **131 mois sur 142**, mais plus concentré par pays de rattachement pendant **120 mois sur 142**. Le premier résultat répond à la question sectorielle d’Oumar. Le second montre pourquoi on ne peut pas conclure à une protection générale contre une crise. Ces essais concernent le **classement de dix titres par tranche** de la v28. Les seuils d’achat de 10 % et 20 % ne sont pas appliqués ici.
+
+### 12.1. Origine des questions et ordre des essais
+
+**Q16 · Oumar, après la comparaison des classements de la v28, avant les calculs de diversification**
+
+> Pendant que claude verifie je me suis aussi demandé genre on vois que le risque et la distribution change de pres de 40% la distribution mais est ce que ça aide a mieux se diversifier et mathematiquement est ce que ça fait sens même
+
+Les 38,10 % de l’annexe D.4 mesurent le capital moyen à déplacer pour passer du bénéfice sur cours à Gordon complet. Ils combinent le risque et la distribution. En partant du modèle déjà ajusté du risque, la distribution seule déplace 28,99 % du capital.
+
+Après la première comparaison, ChatGPT a proposé de séparer la volatilité des titres, leurs corrélations et l’exposition bancaire. Oumar a répondu « OK vas y ». Le contrôle de mai 2021 est venu après examen des contributions des titres.
+
+**Q17 · Oumar, après les mesures de volatilité, avant les chocs et les plafonds**
+
+> Justement c'est ça que je voulais savoir mathematiquement 2 société peuvent presenter le même risque mais economquement avoir plus de poids repartie entre plusieurs secteur diversifie le risque systemique
+
+ChatGPT a proposé les quatre contrôles suivants avant leur calcul. Oumar a répondu « Ok vas y ».
+
+> - Mesurer la concentration sectorielle chaque mois avec l'indice de Herfindahl-Hirschman.
+> - Mesurer la concentration géographique par pays.
+> - Simuler des chocs sectoriels identiques sur les quatre variantes du modèle.
+> - Comparer Gordon à la variante sans distribution à laquelle on impose directement une contrainte de diversification sectorielle.
+
+Le choc bancaire de 30 % avait déjà servi d’exemple. La grille de trois à sept titres et le contrôle à quotas identiques ont été choisis par ChatGPT sur un historique déjà examiné. Aucun engagement préalable sur ces paramètres. Toutes ces analyses sont exploratoires.
+
+### 12.2. Règles et reproduction
+
+[Calculs](recherches/diversification.py) et [graphiques](recherches/figures_diversification.py). Depuis la racine de cette branche, avec Python, NumPy, pandas et matplotlib, lancer les commandes suivantes. Le dossier de sortie des CSV est facultatif.
+
+```bash
+python recherches/diversification.py --csv /tmp/gordon_diversification
+python recherches/figures_diversification.py
+```
+
+Le premier script écrit sept tables locales. `poids.csv` donne les poids des titres après décision et avant rendement. `mensuel.csv` associe chaque décision au mois de rendement suivant et contient la richesse, les expositions et les indices de concentration. `synthese.csv`, `risque.csv`, `fenetres.csv`, `ecarts.csv` et `chocs_pct.csv` fournissent les contrôles agrégés. Rendements mensuels et poids en fractions, rendements et volatilités de synthèse en pourcentage. Le second script repart des calculs et régénère les quatre SVG. Les deux scripts lisent uniquement les fichiers de la branche.
+
+**Univers et règles.** Les mêmes 44 sociétés potentielles, listes mensuelles d’admissibilité de `verification/seuils/eligible.json`, dates, commissions et trois tranches de la section 2 sont utilisées pour tous les portefeuilles. La première décision est prise fin janvier 2015 et la dernière fin octobre 2026. Les 142 rendements vont de février 2015 à novembre 2026. Pour chaque tranche révisée, priorité aux anciens titres encore dans les quinze premiers, puis complément dans l’ordre du score jusqu’à dix titres de 10 % chacun. Vente des autres titres. Les poids dérivent entre révisions. Le script vérifie que tous les rendements utilisés pour les positions détenues sont disponibles.
+
+| Code | Score décroissant | Interprétation |
+|---|---|---|
+| E | BPA / cours | Bénéfice sur cours |
+| Ed | E × d | Ajout de la part distribuée |
+| ER | E / (β × prime de risque) | Ajout du risque seul |
+| G | ER × d | Gordon complet |
+
+Le facteur commun 1 + taux sans risque ne change pas l’ordre mensuel. Retirer d du score conserve l’univers valorisable de Gordon. Le script reconstruit les portefeuilles à partir des composantes, puis compare les quatre rendements annualisés à `verification/ablation.csv` et la trajectoire entière de G à `contre_calcul/richesse.csv`. Ces rapprochements contrôlent l’implémentation, sans valider de façon indépendante les données financières.
+
+| Passage | Titres communs sur dix par tranche | Capital à déplacer |
+|---|---:|---:|
+| E → Ed | 5,64 | 43,18 % |
+| E → ER | 7,55 | 23,64 % |
+| Ed → G | 6,42 | 35,95 % |
+| ER → G | 7,09 | 28,99 % |
+| E → G | 6,11 | 38,10 % |
+
+Le capital à déplacer est la moitié de la somme des écarts absolus de poids agrégés, calculée chaque mois puis moyennée. Le chevauchement des titres est calculé séparément dans chaque tranche. Ces différences ne s’additionnent pas. Les rendements mensuels nets de E et G présentent une corrélation de 0,861. À titre illustratif, leur combinaison mensuelle moitié-moitié donne 19,43 % par an, 19,90 % de volatilité et 13,33 titres effectifs, hors coût de réallocation entre stratégies. Les quatre autres combinaisons des lignes du tableau sont également imprimées par le script.
+
+### 12.3. Secteurs et pays
+
+Pour chaque mois, agréger les poids par groupe. L’indice de Herfindahl-Hirschman est la somme des carrés de ces poids. Le nombre effectif est l’inverse de cet indice à chaque date. Le tableau présente les moyennes mensuelles des deux mesures séparément. Quatre familles de même poids donnent un HHI de 0,25 et quatre familles effectives. Le regroupement, assez large, suit `calculs_papier/familles_v8.csv`.
+
+| Règle | Titres effectifs | HHI familles | Familles effectives | HHI pays | Pays effectifs | Côte d’Ivoire |
+|---|---:|---:|---:|---:|---:|---:|
+| E | 11,15 | 0,454 | 2,39 | 0,411 | 2,56 | 59,69 % |
+| Ed | 11,10 | 0,330 | 3,12 | 0,364 | 3,05 | 54,08 % |
+| ER | 10,83 | 0,562 | 1,92 | 0,458 | 2,32 | 64,30 % |
+| G | 10,87 | 0,434 | 2,57 | 0,533 | 2,04 | 69,62 % |
+
+| Poids moyen | E | Ed | ER | G |
+|---|---:|---:|---:|---:|
+| Agro-industrie | 16,22 % | 17,61 % | 15,62 % | 17,26 % |
+| Banques et finance | 59,35 % | 37,01 % | 70,17 % | 54,99 % |
+| Industrie, distribution, services | 17,43 % | 17,92 % | 9,57 % | 14,24 % |
+| Énergie, télécoms et eau | 7,00 % | 27,46 % | 4,64 % | 13,51 % |
+
+![Écart mensuel de concentration entre Gordon et ER par famille et par pays](recherches/div_concentration.svg)
+
+Lecture — Une barre sous zéro indique que l’ajout de la distribution a réduit la concentration du portefeuille ce mois-là.
+
+De ER à G, le HHI sectoriel moyen baisse de 22,83 % et le HHI géographique moyen augmente de 16,41 %. La part des mois où les banques dépassent 60 % du capital passe de 80,3 % à 30,3 %. Les résultats dépendent du point de départ. De E à Ed, l’ajout de d réduit les deux indices moyens.
+
+**Géographie.** Le pays de rattachement provient du tableau des sociétés de `papier/annexes.tex`. Sur les 44 sociétés, 31 sont rattachées à la Côte d’Ivoire, dont 25 des 29 hors banques et finance. Les banques donnent accès à plusieurs autres pays. En remplaçant une banque par un industriel ivoirien, on peut donc réduire une concentration et en augmenter une autre.
+
+**Contrôle des groupes multinationaux.** Pour ETIT, ORGT et SNTS, répartir mensuellement leur poids selon les coefficients de PIB de `reproduction/pond_pays/crp_holdings_pib_mensuel.csv` ramenés à une somme de un. Les HHI géographiques moyens de E, Ed, ER et G valent alors 0,408, 0,356, 0,457 et 0,530. De ER à G, la hausse persiste sur 120 mois. Les poids ivoiriens correspondants sont 60,07 %, 54,24 %, 64,69 % et 69,79 %. Le PIB fournit une approximation. Les ventes, prêts et actifs réellement exposés à chaque pays peuvent se répartir autrement.
+
+### 12.4. Scénarios de choc et justification mathématique
+
+ChatGPT applique une baisse isolée de 30 % aux titres du groupe désigné, les autres cours restant inchangés. À chaque date, la perte est égale à 30 % du poids du groupe. On moyenne ces pertes sans les capitaliser. Les cinq scénarios sont distincts et se recouvrent.
+
+| Groupe touché | E | Ed | ER | G |
+|---|---:|---:|---:|---:|
+| Agro-industrie | −4,87 % | −5,28 % | −4,69 % | −5,18 % |
+| Banques et finance | −17,80 % | −11,10 % | −21,05 % | −16,50 % |
+| Industrie, distribution, services | −5,23 % | −5,38 % | −2,87 % | −4,27 % |
+| Énergie, télécoms et eau | −2,10 % | −8,24 % | −1,39 % | −4,05 % |
+| Côte d’Ivoire, rattachement | −17,91 % | −16,22 % | −19,29 % | −20,89 % |
+
+![Pertes simulées pour ER et Gordon lors de cinq chocs isolés](recherches/div_chocs.svg)
+
+Lecture — Une baisse de 30 % des seules banques et sociétés financières aurait coûté en moyenne 16,50 % au portefeuille Gordon.
+
+Si chaque famille est exposée à un choc de même variance σ², avec une sensibilité unitaire et des chocs non corrélés, la variance de la composante sectorielle du portefeuille vaut σ² × HHI. La diminution de 22,83 % s’applique à cette composante sous ces hypothèses. Avec des chocs corrélés ou d’amplitudes différentes, la variance dépend de toute leur matrice de covariance. Le HHI ne mesure ni la contagion d’une crise systémique ni la sensibilité au marché commun. Aucun de ces scénarios ne simule les effets d’une contraction du crédit sur les entreprises non financières.
+
+### 12.5. La volatilité plus faible vient-elle de la diversification ?
+
+**Comparaison des risques.** Volatilité annualisée par l’écart-type mensuel d’échantillon multiplié par √12. Déviation baissière égale à la racine de douze fois la moyenne sur tous les mois des carrés des rendements négatifs, les gains étant mis à zéro. Repli maximal depuis le précédent sommet de richesse, mise initiale incluse. Résultats nets.
+
+| Règle | Rendement annuel | Volatilité | Déviation baissière | Pire mois | Repli maximal | Vol. 2016–19 | Vol. 2020–26 |
+|---|---:|---:|---:|---:|---:|---:|---:|
+| E | 19,93 % | 21,57 % | 9,93 % | −11,97 % | −50,59 % | 22,45 % | 20,81 % |
+| Ed | 19,75 % | 21,42 % | 9,87 % | −10,42 % | −42,34 % | 23,78 % | 20,05 % |
+| ER | 22,61 % | 20,64 % | 9,64 % | −11,19 % | −46,11 % | 21,62 % | 20,09 % |
+| G | 18,62 % | 19,68 % | 9,76 % | −12,61 % | −42,28 % | 23,01 % | 17,72 % |
+
+**Volatilités et corrélations connues à la révision.** Pour chaque date, reprendre les 12, 24 ou 36 rendements mensuels se terminant au mois de décision. Conserver les titres détenus avec série complète et non constante, renormaliser les poids disponibles. Moyenne pondérée des volatilités individuelles annualisées et moyenne des corrélations des paires distinctes pondérées par le produit des poids. Puis moyenne simple sur les dates calculables.
+
+| Règle | Vol. 12 mois | Corr. 12 mois | Vol. 24 mois | Corr. 24 mois | Vol. 36 mois | Corr. 36 mois |
+|---|---:|---:|---:|---:|---:|---:|
+| E | 33,62 % | 0,172 | 34,92 % | 0,168 | 36,60 % | 0,184 |
+| Ed | 34,49 % | 0,185 | 35,01 % | 0,183 | 36,76 % | 0,195 |
+| ER | 33,57 % | 0,176 | 34,16 % | 0,166 | 35,49 % | 0,175 |
+| G | 33,04 % | 0,182 | 34,27 % | 0,176 | 35,68 % | 0,185 |
+
+**Correction du premier calcul de ChatGPT.** Septembre 2013, première ligne du fichier de rendements, est vide. Les fenêtres de 24 mois en août 2015 et de 36 mois en août 2016 ne contiennent donc aucun titre ayant un historique complet. Une somme sur un tableau vide avait donné une volatilité de zéro au lieu d’une valeur manquante. Les moyennes corrigées portent sur 142, 134 et 122 dates. À 24 mois les chiffres communiqués initialement étaient 34,66 %, 34,75 %, 33,91 % et 34,02 %. Cette correction ne change ni les corrélations ni les rendements de portefeuille. Les titres de G sont légèrement moins volatils que ceux de E sur ces fenêtres, mais leurs corrélations moyennes sont un peu plus élevées.
+
+**Décomposition comptable.** Pour chaque titre, multiplier son poids de début de période par son rendement mensuel. La matrice de covariance de ces contributions, zéros compris hors détention, donne la variance brute du portefeuille par somme de ses éléments. Unité des deux dernières colonnes, points de pourcentage au carré annualisés.
+
+| Règle | Volatilité brute | Somme des variances | Somme des covariances hors diagonale |
+|---|---:|---:|---:|
+| E | 21,58 % | 191,12 | 274,72 |
+| Ed | 21,43 % | 188,98 | 270,19 |
+| ER | 20,64 % | 182,36 | 243,75 |
+| G | 19,74 % | 126,38 | 263,18 |
+
+Dans le passage de ER à G, la somme des covariances des contributions augmente. La baisse de variance se situe dans la diagonale. Ces composantes incorporent la variation des poids et les périodes de détention. Elles ne permettent pas d’isoler à elles seules un risque spécifique ou un risque de marché.
+
+**Neutralisation du poids bancaire.** Chaque mois, conserver les proportions internes des titres financiers et des autres titres de G, en ramenant les deux groupes aux poids de E. Sans frais de cette réallocation hypothétique, la volatilité brute de G passe de 19,74 % à 19,68 %, contre 21,58 % pour E. Dans l’autre sens, E aux poids bancaires de G atteint 21,40 %. Le poids bancaire seul explique peu l’écart observé dans ce contrôle.
+
+**Sensibilité à mai 2021.** STBC gagne 208,93 % ce mois-là. Son poids avant rendement diffère fortement. Recalculer la volatilité nette en retirant ce seul mois de la série, sans modifier les achats ultérieurs.
+
+| Règle | Poids de STBC | Rendement du portefeuille en mai | Volatilité sans mai 2021 |
+|---|---:|---:|---:|
+| E | 12,98 % | 34,16 % | 19,43 % |
+| Ed | 12,99 % | 33,56 % | 19,35 % |
+| ER | 12,84 % | 32,04 % | 18,72 % |
+| G | 3,58 % | 14,94 % | 19,36 % |
+
+![Volatilité nette avec et sans mai 2021](recherches/div_mai.svg)
+
+Lecture — En retirant mai 2021, la volatilité du portefeuille sans distribution devient inférieure à celle de Gordon complet.
+
+Entre E et G, l’écart passe de 1,88 à 0,07 point. Le retrait concerne tout le mois, pas seulement STBC. Il s’agit d’un diagnostic après observation d’une forte hausse. Mai 2021 reste dans le résultat principal.
+
+**Incertitude.** Le script tire 10 000 fois douze blocs circulaires de douze mois, tronqués à 142 observations, avec les mêmes indices pour les deux stratégies et la graine 32. Les quantiles 2,5 % et 97,5 % des écarts de volatilité annualisée valent −5,73 et +1,88 points pour G moins E, −4,46 et +2,30 pour G moins ER. Les deux intervalles englobent zéro. Cette simulation rééchantillonne les rendements observés, sans réestimer les modèles ni corriger la multiplicité des tests.
+
+### 12.6. Peut-on remplacer la distribution par une limite sectorielle ?
+
+**Premier contrôle proposé par ChatGPT.** Garder le score ER. À chaque révision, parcourir les anciens titres encore dans les quinze premiers par rang, puis les autres candidats par rang. Sauter un titre dès que sa famille a atteint le nombre maximal autorisé dans la tranche. Dix lignes ont toujours pu être constituées. Les plafonds portent sur le nombre de lignes à la révision. Leurs poids agrégés fluctuent ensuite.
+
+**Second contrôle.** Relever, à chaque date et pour chaque tranche révisée, les quatre nombres de titres effectivement choisis par G. Réutiliser ces quotas avec le score ER et les anciennes positions propres au portefeuille témoin. Le script vérifie l’égalité des quatre nombres à chaque révision. Les poids peuvent diverger entre les révisions. Cette règle utilise les choix sectoriels de Gordon et ne constitue donc pas une stratégie autonome sans information sur d.
+
+| Règle | Net annuel | Volatilité | Repli maximal | Cumul 2016–19 | Familles effectives | Pays effectifs |
+|---|---:|---:|---:|---:|---:|---:|
+| ER sans plafond | 22,61 % | 20,64 % | −46,11 % | −22,86 % | 1,92 | 2,32 |
+| ER, 7 titres maximum | 20,63 % | 20,82 % | −49,58 % | −31,28 % | 2,12 | 2,18 |
+| ER, 6 | 20,00 % | 21,72 % | −52,92 % | −36,49 % | 2,37 | 1,99 |
+| ER, 5 | 17,83 % | 21,96 % | −55,83 % | −40,06 % | 2,76 | 1,85 |
+| ER, 4 | 18,21 % | 22,30 % | −57,91 % | −41,09 % | 3,19 | 1,74 |
+| ER, 3 | 17,75 % | 22,61 % | −57,43 % | −39,20 % | 3,71 | 1,75 |
+| ER, quotas de G | 17,74 % | 19,21 % | −47,31 % | −30,28 % | 2,57 | 2,08 |
+| G | 18,62 % | 19,68 % | −42,28 % | −22,59 % | 2,57 | 2,04 |
+
+![Rendement des cinq plafonds et du témoin aux quotas de Gordon](recherches/div_plafonds.svg)
+
+Lecture — En limitant chaque famille à quatre titres sur dix, le portefeuille sans distribution aurait perdu 41,09 % entre 2016 et 2019.
+
+Les cinq plafonds réduisent le rendement historique de ER et aggravent sa perte cumulée pendant la baisse. Avec les quotas de G, le poids bancaire moyen atteint 55,02 % contre 54,99 % pour G. L’avance annuelle de ER sur G, de 3,99 points sans contrainte, devient un retard de 0,88 point. Sur les différences de rendements mensuels, le t de Newey-West à trois retards vaut +1,22 pour ER moins G et −0,47 pour ER avec quotas moins G. Aucune des deux comparaisons n’établit une supériorité durable.
+
+### 12.7. Avis soumis à Claude
+
+L’ajout de d à ER a réduit la concentration sectorielle tout en augmentant la concentration géographique. La structure de la cote fournit une explication plausible. L’avantage de rendement historique de ER disparaît avec les quotas de G. Ce contrôle modifie aussi les sociétés retenues, les sorties et les frais. Il ne suffit donc pas à attribuer causalement l’écart aux secteurs. Les résultats de volatilité dépendent fortement de mai 2021.
+
+Pour la revue, vérifier en priorité la définition des quatre familles, les quotas à chaque révision et le traitement des historiques incomplets. Les scénarios illustrent des expositions à des chocs isolés. Ils n’établissent aucune protection contre une crise systémique. Aucun changement de modèle principal n’est proposé.
