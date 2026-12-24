@@ -1,0 +1,236 @@
+<?xml version="1.0" encoding="utf-8" standalone="no"?>
+<!DOCTYPE svg PUBLIC "-//W3C//DTD SVG 1.1//EN"
+  "http://www.w3.org/Graphics/SVG/1.1/DTD/svg11.dtd">
+<svg xmlns:xlink="http://www.w3.org/1999/xlink" width="778.830156pt" height="237.241937pt" viewBox="0 0 778.830156 237.241937" xmlns="http://www.w3.org/2000/svg" version="1.1">
+ <metadata>
+  <rdf:RDF xmlns:dc="http://purl.org/dc/elements/1.1/" xmlns:cc="http://creativecommons.org/ns#" xmlns:rdf="http://www.w3.org/1999/02/22-rdf-syntax-ns#">
+   <cc:Work>
+    <dc:type rdf:resource="http://purl.org/dc/dcmitype/StillImage"/>
+    <dc:format>image/svg+xml</dc:format>
+    <dc:creator>
+     <cc:Agent>
+      <dc:title>Matplotlib v3.10.8, https://matplotlib.org/</dc:title>
+     </cc:Agent>
+    </dc:creator>
+   </cc:Work>
+  </rdf:RDF>
+ </metadata>
+ <defs>
+  <style type="text/css">*{stroke-linejoin: round; stroke-linecap: butt}</style>
+ </defs>
+ <g id="figure_1">
+  <g id="patch_1">
+   <path d="M 0 237.241937 
+L 778.830156 237.241937 
+L 778.830156 0 
+L 0 0 
+z
+" style="fill: #ffffff"/>
+  </g>
+  <g id="axes_1">
+   <g id="patch_2">
+    <path d="M 157.830156 230.041937 
+L 436.830156 230.041937 
+L 436.830156 33.229937 
+L 157.830156 33.229937 
+z
+" style="fill: #ffffff"/>
+   </g>
+   <g id="matplotlib.axis_1"/>
+   <g id="matplotlib.axis_2">
+    <g id="ytick_1">
+     <g id="line2d_1"/>
+     <g id="text_1">
+      <text style="font-size: 11px; font-family: 'DejaVu Sans'; text-anchor: end" x="154.330156" y="56.117973" transform="rotate(-0 154.330156 56.117973)">Classement, trois tranches</text>
+     </g>
+    </g>
+    <g id="ytick_2">
+     <g id="line2d_2"/>
+     <g id="text_2">
+      <text style="font-size: 11px; font-family: 'DejaVu Sans'; text-anchor: end" x="154.330156" y="95.966526" transform="rotate(-0 154.330156 95.966526)">Classement mensuel</text>
+     </g>
+    </g>
+    <g id="ytick_3">
+     <g id="line2d_3"/>
+     <g id="text_3">
+      <text style="font-size: 11px; font-family: 'DejaVu Sans'; text-anchor: end" x="154.330156" y="135.815078" transform="rotate(-0 154.330156 135.815078)">Seuil de 0 %</text>
+     </g>
+    </g>
+    <g id="ytick_4">
+     <g id="line2d_4"/>
+     <g id="text_4">
+      <text style="font-size: 11px; font-family: 'DejaVu Sans'; text-anchor: end" x="154.330156" y="175.66363" transform="rotate(-0 154.330156 175.66363)">Seuil de 10 %</text>
+     </g>
+    </g>
+    <g id="ytick_5">
+     <g id="line2d_5"/>
+     <g id="text_5">
+      <text style="font-size: 11px; font-family: 'DejaVu Sans'; text-anchor: end" x="154.330156" y="215.512183" transform="rotate(-0 154.330156 215.512183)">Seuil de 20 %</text>
+     </g>
+    </g>
+   </g>
+   <g id="patch_3">
+    <path d="M 157.830156 42.175937 
+L 325.412933 42.175937 
+L 325.412933 61.701728 
+L 157.830156 61.701728 
+z
+" clip-path="url(#p7dd2a8855f)" style="fill: #878787"/>
+   </g>
+   <g id="patch_4">
+    <path d="M 157.830156 82.02449 
+L 350.588215 82.02449 
+L 350.588215 101.55028 
+L 157.830156 101.55028 
+z
+" clip-path="url(#p7dd2a8855f)" style="fill: #878787"/>
+   </g>
+   <g id="patch_5">
+    <path d="M 157.830156 121.873042 
+L 293.45662 121.873042 
+L 293.45662 141.398833 
+L 157.830156 141.398833 
+z
+" clip-path="url(#p7dd2a8855f)" style="fill: #404040"/>
+   </g>
+   <g id="patch_6">
+    <path d="M 157.830156 161.721595 
+L 319.153864 161.721595 
+L 319.153864 181.247385 
+L 157.830156 181.247385 
+z
+" clip-path="url(#p7dd2a8855f)" style="fill: #404040"/>
+   </g>
+   <g id="patch_7">
+    <path d="M 157.830156 201.570147 
+L 356.3062 201.570147 
+L 356.3062 221.095937 
+L 157.830156 221.095937 
+z
+" clip-path="url(#p7dd2a8855f)" style="fill: #141414"/>
+   </g>
+   <g id="line2d_6">
+    <path d="M 157.830156 230.041937 
+L 157.830156 33.229937 
+" clip-path="url(#p7dd2a8855f)" style="fill: none; stroke: #000000; stroke-width: 0.7; stroke-linecap: square"/>
+   </g>
+   <g id="text_6">
+    <text style="font-size: 11px; font-family: 'DejaVu Sans'; text-anchor: start" x="330.812933" y="54.974145" transform="rotate(-0 330.812933 54.974145)">18,62 %</text>
+   </g>
+   <g id="text_7">
+    <text style="font-size: 11px; font-family: 'DejaVu Sans'; text-anchor: start" x="355.988215" y="94.822698" transform="rotate(-0 355.988215 94.822698)">21,42 %</text>
+   </g>
+   <g id="text_8">
+    <text style="font-size: 11px; font-family: 'DejaVu Sans'; text-anchor: start" x="298.85662" y="134.67125" transform="rotate(-0 298.85662 134.67125)">15,07 %</text>
+   </g>
+   <g id="text_9">
+    <text style="font-size: 11px; font-family: 'DejaVu Sans'; text-anchor: start" x="324.553864" y="174.519802" transform="rotate(-0 324.553864 174.519802)">17,92 %</text>
+   </g>
+   <g id="text_10">
+    <text style="font-size: 11px; font-family: 'DejaVu Sans'; text-anchor: start" x="361.7062" y="214.368355" transform="rotate(-0 361.7062 214.368355)">22,05 %</text>
+   </g>
+   <g id="text_11">
+    <text style="font-weight: 700; font-size: 13.2px; font-family: 'DejaVu Sans'; text-anchor: start" x="157.830156" y="17.229937" transform="rotate(-0 157.830156 17.229937)">Par an de 2015 à 2026</text>
+   </g>
+  </g>
+  <g id="axes_2">
+   <g id="patch_8">
+    <path d="M 492.630156 230.041937 
+L 771.630156 230.041937 
+L 771.630156 33.229937 
+L 492.630156 33.229937 
+z
+" style="fill: #ffffff"/>
+   </g>
+   <g id="matplotlib.axis_3"/>
+   <g id="matplotlib.axis_4">
+    <g id="ytick_6">
+     <g id="line2d_7"/>
+    </g>
+    <g id="ytick_7">
+     <g id="line2d_8"/>
+    </g>
+    <g id="ytick_8">
+     <g id="line2d_9"/>
+    </g>
+    <g id="ytick_9">
+     <g id="line2d_10"/>
+    </g>
+    <g id="ytick_10">
+     <g id="line2d_11"/>
+    </g>
+   </g>
+   <g id="patch_9">
+    <path d="M 624.112915 42.175937 
+L 551.668459 42.175937 
+L 551.668459 61.701728 
+L 624.112915 61.701728 
+z
+" clip-path="url(#pff98a2fc82)" style="fill: #878787"/>
+   </g>
+   <g id="patch_10">
+    <path d="M 624.112915 82.02449 
+L 553.98656 82.02449 
+L 553.98656 101.55028 
+L 624.112915 101.55028 
+z
+" clip-path="url(#pff98a2fc82)" style="fill: #878787"/>
+   </g>
+   <g id="patch_11">
+    <path d="M 624.112915 121.873042 
+L 549.309009 121.873042 
+L 549.309009 141.398833 
+L 624.112915 141.398833 
+z
+" clip-path="url(#pff98a2fc82)" style="fill: #404040"/>
+   </g>
+   <g id="patch_12">
+    <path d="M 624.112915 161.721595 
+L 608.102273 161.721595 
+L 608.102273 181.247385 
+L 624.112915 181.247385 
+z
+" clip-path="url(#pff98a2fc82)" style="fill: #404040"/>
+   </g>
+   <g id="patch_13">
+    <path d="M 624.112915 201.570147 
+L 713.49413 201.570147 
+L 713.49413 221.095937 
+L 624.112915 221.095937 
+z
+" clip-path="url(#pff98a2fc82)" style="fill: #141414"/>
+   </g>
+   <g id="line2d_12">
+    <path d="M 624.112915 230.041937 
+L 624.112915 33.229937 
+" clip-path="url(#pff98a2fc82)" style="fill: none; stroke: #000000; stroke-width: 0.7; stroke-linecap: square"/>
+   </g>
+   <g id="text_12">
+    <text style="font-size: 11px; font-family: 'DejaVu Sans'; text-anchor: end" x="546.216735" y="54.974145" transform="rotate(-0 546.216735 54.974145)">−22,59 %</text>
+   </g>
+   <g id="text_13">
+    <text style="font-size: 11px; font-family: 'DejaVu Sans'; text-anchor: end" x="548.534836" y="94.822698" transform="rotate(-0 548.534836 94.822698)">−21,87 %</text>
+   </g>
+   <g id="text_14">
+    <text style="font-size: 11px; font-family: 'DejaVu Sans'; text-anchor: end" x="543.857285" y="134.67125" transform="rotate(-0 543.857285 134.67125)">−23,33 %</text>
+   </g>
+   <g id="text_15">
+    <text style="font-size: 11px; font-family: 'DejaVu Sans'; text-anchor: end" x="602.650549" y="174.519802" transform="rotate(-0 602.650549 174.519802)">−4,99 %</text>
+   </g>
+   <g id="text_16">
+    <text style="font-size: 11px; font-family: 'DejaVu Sans'; text-anchor: start" x="718.945854" y="214.368355" transform="rotate(-0 718.945854 214.368355)">27,87 %</text>
+   </g>
+   <g id="text_17">
+    <text style="font-weight: 700; font-size: 13.2px; font-family: 'DejaVu Sans'; text-anchor: start" x="492.630156" y="17.229937" transform="rotate(-0 492.630156 17.229937)">Cumul de 2016 à 2019</text>
+   </g>
+  </g>
+ </g>
+ <defs>
+  <clipPath id="p7dd2a8855f">
+   <rect x="157.830156" y="33.229937" width="279" height="196.812"/>
+  </clipPath>
+  <clipPath id="pff98a2fc82">
+   <rect x="492.630156" y="33.229937" width="279" height="196.812"/>
+  </clipPath>
+ </defs>
+</svg>
