@@ -2,19 +2,19 @@
 
 Code et données du papier SANKORE (Oumar Dicko, décembre 2026). Le papier applique le modèle de Gordon de la même façon aux sociétés de la BRVM qui versent un dividende, de 2015 à 2026, et mesure l'information qu'il apporte sur les rendements des douze mois suivants.
 
-**Version 28 · décembre 2026 · base b427**
+**Version 30 · décembre 2026 · base b427**
 
-[Article, 13 pages](papier/Gordon_BRVM.pdf) · [Annexes techniques, 18 pages](papier/Gordon_BRVM_Annexes.pdf) · [Calculs et révisions](verification/LISEZMOI.md)
+[Article, 14 pages](papier/Gordon_BRVM.pdf) · [Annexes techniques, 19 pages](papier/Gordon_BRVM_Annexes.pdf) · [Calculs et révisions](verification/LISEZMOI.md)
 
 [Changements de la v28](verification/CHANGEMENTS_V28.md) · [Revue des seuils et des figures](verification/seuils/LISEZMOI.md) · [Comparaison historique des figures de la v27](papier/Comparaison_figures.pdf)
 
-Cette édition reprend la [v26 de référence](https://github.com/OumarDicko/brvm-ddm/tree/b0ea014b57feedf5e1f333e85152c911b467da18). Les deux PDF se compilent séparément. Les graphiques utilisent le noir, le gris et le blanc. Les 15 références de résultat corrigées ne changent aucune valorisation. Les résultats des tests exploratoires et leurs limites figurent dans les annexes B et E. Le test exploratoire des seuils est présenté dans la section 8.
+Cette édition reprend la [v26 de référence](https://github.com/OumarDicko/brvm-ddm/tree/b0ea014b57feedf5e1f333e85152c911b467da18). Les deux PDF se compilent séparément. Les graphiques utilisent le noir, le gris et le blanc. Les 15 références de résultat corrigées ne changent aucune valorisation. Les résultats des tests exploratoires et leurs limites figurent dans les annexes B et E. Le portefeuille avec marge est présenté dans la section 8 et l'annexe C.9.
 
 ## Organisation
 
 | Dossier | Contenu |
 |---|---|
-| `papier/` | Source LaTeX du papier (`gordon_brvm_xelatex.tex` et `annexes_xelatex.tex`), figures (`fig/`, `figA/`) et scripts qui les produisent à partir des fichiers de calcul (`figures_texte.py`, `figures_annexes.py`, `figures_v27.py`, `figures_lecture.py`) |
+| `papier/` | Source LaTeX du papier (`gordon_brvm_xelatex.tex` et `annexes_xelatex.tex`), figures (`fig/`, `figA/`) et scripts qui les produisent à partir des fichiers de calcul (`figures_texte.py`, `figures_annexes.py`, `figures_v27.py`, `figures_lecture.py`, `figures_banques_et_marge.py`) |
 | `brvm_ddm/` | Références des sociétés (pays, banque ou non, secteur de Damodaran, nombre d'actions) et lecture datée des comptes |
 | `donnees/` | Un classeur, `donnees_papier.xlsx` : une feuille par table (comptes par document avec leur emplacement dans le PDF, dates de publication, éléments non courants, totaux reconstitués, part du groupe de Sonatel, Oragroup et ETI) et une feuille `lisez_moi` qui décrit chacune |
 | `moteur_papier/` | Le moteur de valorisation : `lancer_base.py` produit les valorisations mensuelles d'une version du modèle |
@@ -50,8 +50,11 @@ python verification/un_seul_etat.py
 python verification/seuils/calcul.py
 python verification/seuils/complements_seuils.py
 python verification/seuils/rebond_2019.py
+python verification/seuils/rang_du_seuil.py    # classement à douze mois des titres au-dessus de la marge (annexe C.9)
+python verification/poids_banques.py           # part des banques selon le classement (figure 10)
+python verification/parts_et_betas.py          # part distribuée et bêta médians par famille (section 6)
 python verification/complements_v28.py
-cd papier && python figures_texte.py && python figures_annexes.py && python figures_v27.py && python figures_lecture.py
+cd papier && python figures_texte.py && python figures_annexes.py && python figures_v27.py && python figures_lecture.py && python figures_banques_et_marge.py
 for document in gordon_brvm_xelatex annexes_xelatex; do
   xelatex -halt-on-error "$document.tex" && xelatex -halt-on-error "$document.tex" || exit 1
 done
@@ -71,7 +74,7 @@ La durée dépend du processeur et des démarrages de LibreOffice. Le test des r
 ## Sources des données
 
 - Cours, dividendes, fractionnements et attributions : bases publiques de l'auteur sur Hugging Face (`OumarDicko/brvm-prix-historiques`, `OumarDicko/brvm-dividendes`, `OumarDicko/brvm-fractionnements`).
-- États financiers : base harmonisée des états financiers des sociétés de la BRVM, exercices 2013 à 2025 (publication en préparation).
+- États financiers : base harmonisée des états financiers des sociétés de la BRVM, exercices 2013 à 2025 (`OumarDicko/brvm-etats-financiers`).
 - Bêtas sectoriels, primes de risque : fichiers annuels d'Aswath Damodaran, gardés tels quels dans `reproduction/damo/`.
 - Taux sans risque : Banque centrale européenne. Produit intérieur brut : Banque mondiale.
 

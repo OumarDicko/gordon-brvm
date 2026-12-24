@@ -1,4 +1,4 @@
-"""Figures des sections 6 et 8. Lancer avec python papier/figures_v29.py."""
+"""Figures des sections 6 et 8. Lancer avec python papier/figures_banques_et_marge.py."""
 from pathlib import Path
 import sys
 import matplotlib
@@ -11,7 +11,7 @@ ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT / "verification"))
 from poids_banques import calcul
 
-plt.rcParams.update({"font.size": 10, "pdf.fonttype": 42, "axes.spines.top": False,
+plt.rcParams.update({"font.family": "DejaVu Sans", "font.size": 10, "pdf.fonttype": 42, "axes.spines.top": False,
                      "axes.spines.left": False, "axes.spines.right": False,
                      "axes.spines.bottom": False, "ytick.major.size": 0,
                      "xtick.major.size": 0, "text.color": ".08"})
@@ -48,7 +48,7 @@ def seuils(nom):
 
 
 banques = calcul().mean() * 100
-barres("banques_v29", "La distribution réduit le poids des banques, le risque l’augmente",
+barres("banques", "La distribution réduit le poids des banques, le risque l’augmente",
        ["Bénéfice / cours", "Avec la distribution", "Avec le risque", "Gordon complet", "Univers éligible"],
        banques.to_numpy(), [fr(x)+" %" for x in banques], 1.64, .265,
        [".48", ".48", ".48", ".08", ".73"], 3)
@@ -58,9 +58,9 @@ p = p[p.regle == "0.1"]
 n = [sum(p.comparaison_achat == s) for s in ["Cible initiale atteinte à la vente",
      "Cours en hausse sous la cible initiale", "Cours stable ou en baisse", "Hors calcul"]]
 assert n[-1] == (p.motif == "En cours").sum() and sum(n) == len(p)
-barres("achats_v29", f"Marge de 10 %  ·  Sur {len(p)} achats, {n[0]} ventes à la cible initiale ou au-dessus",
-       ["Vente à la cible initiale ou au-dessus", "Vente en hausse sous la cible initiale",
-        "Vente à un cours stable ou en baisse", "Position encore ouverte"],
+barres("achats", f"Marge de 10 %. Sur {len(p)} achats, {n[0]} ont atteint la valeur estimée à l’achat",
+       ["Vendu à cette valeur ou au-dessus", "Vendu en hausse, sous cette valeur",
+        "Vendu à un cours stable ou en baisse", "Encore détenu"],
        n, [str(i) for i in n], 1.40, .507, [".14", ".42", ".42", ".72"], 0)
 
 h = seuils("mensuel").pivot(index="mois", columns="regle", values="richesse")
@@ -76,6 +76,7 @@ ax.set_yticks([0, 300, 600, 900, 1200], ["0", "300", "600", "900", "1 200 F"])
 ax.grid(axis="y", color=".87", lw=.65)
 ax.set_axisbelow(True)
 ax.set_xticks([0, 36, 72, 108, 142], ["Janv. 2015", "2018", "2021", "2024", "Nov. 2026"])
+ax.tick_params(axis="x", pad=9)
 for k, label, color, style, lw, y in [
     ("univers", "Univers", ".67", "-", 1.4, 378),
     ("Rang", "Principal", ".32", (0,(4,2)), 1.25, 870),
@@ -87,4 +88,4 @@ for k, label, color, style, lw, y in [
     ax.text(151, y, label, va="center", size=9.1, weight="bold" if k=="0.1" else "normal")
     ax.text(199, y, fr(courbe[-1])+" F", va="center", ha="right", size=9.1,
             weight="bold" if k=="0.1" else "normal")
-export(fig, "marges_v29")
+export(fig, "marges")
