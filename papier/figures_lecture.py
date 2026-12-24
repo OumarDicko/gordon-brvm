@@ -49,14 +49,23 @@ def comparison(data,labels,pc):
   for j,(x,v) in enumerate(zip([870,962,1050,1140],[r.gordon,r.hasard,r.ecart,r.t])):
    text(x,y,(sign(v) if j>=2 else fmt(v))+(' %' if pc and j<2 else ' pts' if pc and j==2 else ''),10.5,j==0,h='center')
  text(625,428,'t = statistique du test de l’écart moyen entre Gordon et le hasard.',9,c='.35')
-start('gagnants','Dix meilleurs rendements à douze mois • 131 classements mensuels')
-text(625,176,'Population où sont classés les gagnants / population où se fait le tirage au hasard.',9.6)
-comparison(D.iloc[3:],['Valorisés / valorisés','Cote / cote','Cote / valorisés'],False)
+start('gagnants','Combien des dix meilleurs rendements Gordon retrouve-t-il ?')
+text(625,176,'Moyenne de 131 classements mensuels, selon l’endroit où l’on cherche les gagnants.',9.5)
+for x,h in zip([625,748,895,975,1058,1140],['Gagnants pris dans','Hasard tiré dans','Gordon','Hasard','Écart','t']):
+    text(x,209,h,10,True,h='left' if x<800 else 'center')
+for i,((_,r),a,b) in enumerate(zip(D.iloc[3:].iterrows(),['Titres valorisés','Toute la cote','Toute la cote'],['Titres valorisés','Toute la cote','Titres valorisés'])):
+    y=251+i*52
+    f.add_artist(Line2D([625/1200,1160/1200],[1-(y-26)/600]*2,color='.8',lw=.5,transform=f.transFigure))
+    text(625,y,a,10.2);text(748,y,b,10.2)
+    for j,(x,v) in enumerate(zip([895,975,1058,1140],[r.gordon,r.hasard,r.ecart,r.t])):
+        text(x,y,sign(v) if j>=2 else fmt(v),10.5,j==0,h='center')
+text(625,392,'t = statistique du test de l’écart moyen entre Gordon et le hasard.',9,c='.35')
 q=pd.read_csv('../verification/titres_retrouves_cote.csv')
 counts=[q.communs.sum(),(10-q.communs-q.hors_ddm).sum(),q.hors_ddm.sum()]
 assert counts==[366,556,388]
-for i,(n,label) in enumerate(zip(counts,['Top 10 de Gordon','Valorisés hors du top 10','Non valorisés par Gordon'])):
-    text(625+i*182,463,f'{n}  {label}',9.4,True)
+text(625,428,'Où étaient les 1 310 gagnants de toute la cote (10 par mois, 131 mois) ?',10,True)
+for i,(n,label) in enumerate(zip(counts,['dans le top 10 de Gordon','valorisés, hors du top 10','non valorisés par Gordon'])):
+    text(625+i*186,456,f'{n}',10.2,True);text(652+i*186,456,label,9.4)
 save()
 start('selection','Part moyenne des dix choix de Gordon par catégorie de rendement')
 text(625,176,'Rendements à douze mois sur toute la cote. Les trois critères se recoupent.',9.5)

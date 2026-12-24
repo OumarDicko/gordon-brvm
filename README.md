@@ -2,7 +2,7 @@
 
 Code et données du papier SANKORE (Oumar Dicko, décembre 2026). Le papier applique le modèle de Gordon de la même façon aux sociétés de la BRVM qui versent un dividende, de 2015 à 2026, et mesure l'information qu'il apporte sur les rendements des douze mois suivants.
 
-**Version 30 · décembre 2026 · base b427**
+**Version 31 · décembre 2026 · base b427**
 
 [Article, 14 pages](papier/Gordon_BRVM.pdf) · [Annexes techniques, 19 pages](papier/Gordon_BRVM_Annexes.pdf) · [Calculs et révisions](verification/LISEZMOI.md)
 
