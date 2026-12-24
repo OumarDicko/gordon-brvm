@@ -1,0 +1,268 @@
+{
+ "principal contre univers": [
+  17.95,
+  15.94,
+  2.01,
+  0.4
+ ],
+ "principal contre dix premiers": [
+  17.95,
+  18.62,
+  -0.67,
+  -0.24
+ ],
+ "sharpe marge": 0.92,
+ "sharpe univers": 0.8,
+ "sharpe dix premiers": 0.91,
+ "rotation %": 63.57,
+ "sans frais": [
+  19.86,
+  17.08,
+  2.78,
+  0.56
+ ],
+ "calendriers": {
+  "0": 17.09,
+  "1": 19.21,
+  "2": 17.44
+ },
+ "sans plafond": {
+  "valeur": 773.33,
+  "rendement": 18.87,
+  "volatilite": 24.53,
+  "perte": -47.72,
+  "poids_max": 55.15,
+  "achats": 82
+ },
+ "marge 0": {
+  "valeur": 619.21,
+  "rendement": 16.66,
+  "volatilite": 18.75,
+  "perte": -39.88,
+  "poids_max": 14.82,
+  "achats": 109
+ },
+ "marge 20": {
+  "valeur": 871.14,
+  "rendement": 20.07,
+  "volatilite": 18.55,
+  "perte": -25.46,
+  "poids_max": 17.67,
+  "achats": 70
+ },
+ "titres": 39,
+ "cinq premiers %": [
+  41.44,
+  {
+   "BOAC": 9.24,
+   "STBC": 8.76,
+   "SIBC": 8.55,
+   "NSBC": 7.48,
+   "SEMC": 7.41
+  }
+ ],
+ "négatifs": {
+  "UNXC": -0.03,
+  "BNBC": -0.15,
+  "BOAM": -0.26,
+  "NEIC": -0.39,
+  "SOGC": -0.45
+ },
+ "dix premiers contributeurs %": 66.32,
+ "contribution par famille %": {
+  "agro-industrie": 17.25,
+  "banques et finance": 47.59,
+  "industrie, distribution, services": 24.83,
+  "énergie, télécoms, eau": 10.33
+ },
+ "retraits : écart positif": 44,
+ "retraits : rendement min/max": [
+  16.65,
+  "STBC",
+  18.88,
+  "SOGC"
+ ],
+ "sans SAPH SOGB PALM": [
+  19.2,
+  16.39,
+  2.8,
+  0.49
+ ],
+ "sans SEMC": [
+  17.53,
+  15.94,
+  1.58,
+  0.28
+ ],
+ "résultat net complet": [
+  4784,
+  18.69,
+  15.94,
+  2.75,
+  0.56
+ ],
+ "sans HAO": [
+  4768,
+  18.04,
+  15.94,
+  2.09,
+  0.41
+ ],
+ "sans 112 dates": [
+  112,
+  18.48,
+  16.19,
+  2.29,
+  0.43
+ ],
+ "sans 346 dates": [
+  346,
+  19.25,
+  16.48,
+  2.77,
+  0.54
+ ],
+ "séance suivante": [
+  17.89,
+  15.9,
+  1.99,
+  0.39
+ ],
+ "séance suivante, jours sans échange": [
+  17.29,
+  15.12,
+  2.18,
+  0.44
+ ],
+ "ordres sans échange": [
+  46,
+  1536
+ ],
+ "impact 10 M capital de départ": [
+  16.9,
+  15.44,
+  1.45
+ ],
+ "impact 50 M capital de départ": [
+  15.98,
+  15.03,
+  0.95
+ ],
+ "impact 100 M capital de départ": [
+  15.37,
+  14.76,
+  0.61
+ ],
+ "impact 10 M capital accumulé": [
+  16.64,
+  15.4,
+  1.24
+ ],
+ "impact 50 M capital accumulé": [
+  15.55,
+  14.95,
+  0.59
+ ],
+ "impact 100 M capital accumulé": [
+  14.85,
+  14.66,
+  0.19
+ ],
+ "ventes sans valeur finale": 0,
+ "origine du gain, moyenne log %": {
+  "div": 12.58,
+  "valeur": -49.94,
+  "rapproche": 77.34
+ },
+ "total log": 39.98,
+ "origine, ventes en gain": [
+  62,
+  {
+   "div": 13.73,
+   "valeur": -30.77,
+   "rapproche": 68.76
+  }
+ ],
+ "origine, ventes en perte": [
+  12,
+  {
+   "div": 6.63,
+   "valeur": -148.96,
+   "rapproche": 121.68
+  }
+ ],
+ "part des ventes où la valeur a baissé": 75.68,
+ "sort": [
+  34,
+  23,
+  17,
+  8
+ ],
+ "bat le titre médian %": 57.32,
+ "ETI achetée": [
+  [
+   "2018-03",
+   "2022-08",
+   0.11493055555555531
+  ]
+ ],
+ "NTLC": [
+  [
+   "2021-07",
+   "2021-12",
+   0.24627875507442498
+  ],
+  [
+   "2022-07",
+   "2023-03",
+   -0.005763688760806462
+  ],
+  [
+   "2024-01",
+   "2025-10",
+   1.2803067163857587
+  ],
+  [
+   "2025-12",
+   "2026-07",
+   0.5492957746478868
+  ]
+ ],
+ "premier achat": "2017-09",
+ "poids moyens depuis le premier achat": {
+  "industrie, distribution, services": [
+   16.16,
+   26.14
+  ],
+  "banques et finance": [
+   46.79,
+   37.74
+  ],
+  "énergie, télécoms, eau": [
+   10.58,
+   20.86
+  ],
+  "agro-industrie": [
+   17.68,
+   15.27
+  ]
+ },
+ "espèces": 8.79,
+ "écart mensuel moyen annualisé depuis le premier achat, avant frais": {
+  "total": 4.82,
+  "poids_et_especes": 3.16,
+  "titres": 1.65,
+  "t_titres": 0.6,
+  "par_famille": {
+   "industrie, distribution, services": 0.33,
+   "banques et finance": 1.94,
+   "énergie, télécoms, eau": -0.62,
+   "agro-industrie": 0.01
+  }
+ },
+ "dix meilleurs du mois": {
+  "détenu": 347.6,
+  "valorisé non détenu": 717.05,
+  "non valorisé": 355.36
+ }
+}

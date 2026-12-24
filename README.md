@@ -1,20 +1,18 @@
 # Le modèle de Gordon apporte-t-il de l'information à la BRVM ?
 
-Code et données du papier SANKORE (Oumar Dicko, décembre 2026). Le papier applique le modèle de Gordon de la même façon aux sociétés de la BRVM qui versent un dividende, de 2015 à 2026, et mesure l'information qu'il apporte sur les rendements des douze mois suivants.
+Code et données du papier SANKORE (Oumar Dicko, décembre 2026). Le papier applique le modèle de Gordon de la même façon aux sociétés de la BRVM qui versent un dividende, de 2015 à 2026, et mesure l'information qu'il apporte sur leurs rendements futurs.
 
-**Version 31 · décembre 2026 · base b427**
+**Version 32 · décembre 2026**
 
-[Article, 14 pages](papier/Gordon_BRVM.pdf) · [Annexes techniques, 19 pages](papier/Gordon_BRVM_Annexes.pdf) · [Calculs et révisions](verification/LISEZMOI.md)
+[Article, 13 pages](papier/Gordon_BRVM.pdf) · [Annexes techniques, 10 pages](papier/Gordon_BRVM_Annexes.pdf) · [D'où vient chaque chiffre](verification/LISEZMOI.md)
 
-[Changements de la v28](verification/CHANGEMENTS_V28.md) · [Revue des seuils et des figures](verification/seuils/LISEZMOI.md) · [Comparaison historique des figures de la v27](papier/Comparaison_figures.pdf)
-
-Cette édition reprend la [v26 de référence](https://github.com/OumarDicko/brvm-ddm/tree/b0ea014b57feedf5e1f333e85152c911b467da18). Les deux PDF se compilent séparément. Les graphiques utilisent le noir, le gris et le blanc. Les 15 références de résultat corrigées ne changent aucune valorisation. Les résultats des tests exploratoires et leurs limites figurent dans les annexes B et E. Le portefeuille avec marge est présenté dans la section 8 et l'annexe C.9.
+Le classement est jugé sur le rendement du mois suivant. Le portefeuille principal achète un titre quand Gordon l'estime plus de 10 % au-dessus de son cours, avec 10 % du capital au plus par titre, et le vend quand le cours rejoint la valeur. Les dix premiers titres servent de comparaison.
 
 ## Organisation
 
 | Dossier | Contenu |
 |---|---|
-| `papier/` | Source LaTeX du papier (`gordon_brvm_xelatex.tex` et `annexes_xelatex.tex`), figures (`fig/`, `figA/`) et scripts qui les produisent à partir des fichiers de calcul (`figures_texte.py`, `figures_annexes.py`, `figures_v27.py`, `figures_lecture.py`, `figures_banques_et_marge.py`) |
+| `papier/` | Source LaTeX du papier (`gordon_brvm_xelatex.tex` et `annexes_xelatex.tex`), figures (`fig/`, `figA/`) et scripts qui les produisent à partir des fichiers de calcul (`figures.py`, `figures_annexes.py`) |
 | `brvm_ddm/` | Références des sociétés (pays, banque ou non, secteur de Damodaran, nombre d'actions) et lecture datée des comptes |
 | `donnees/` | Un classeur, `donnees_papier.xlsx` : une feuille par table (comptes par document avec leur emplacement dans le PDF, dates de publication, éléments non courants, totaux reconstitués, part du groupe de Sonatel, Oragroup et ETI) et une feuille `lisez_moi` qui décrit chacune |
 | `moteur_papier/` | Le moteur de valorisation : `lancer_base.py` produit les valorisations mensuelles d'une version du modèle |
@@ -50,19 +48,26 @@ python verification/un_seul_etat.py
 python verification/seuils/calcul.py
 python verification/seuils/complements_seuils.py
 python verification/seuils/rebond_2019.py
-python verification/seuils/rang_du_seuil.py    # classement à douze mois des titres au-dessus de la marge (annexe C.9)
-python verification/poids_banques.py           # part des banques selon le classement (figure 10)
-python verification/parts_et_betas.py          # part distribuée et bêta médians par famille (section 6)
+python verification/seuils/rang_du_seuil.py    # classement à douze mois des titres au-dessus de la marge (version précédente)
+python verification/poids_banques.py           # part des banques selon le classement (annexe D.2)
+python verification/parts_et_betas.py          # part distribuée et bêta médians par famille (annexe D.2)
 python verification/complements_v28.py
-cd papier && python figures_texte.py && python figures_annexes.py && python figures_v27.py && python figures_lecture.py && python figures_banques_et_marge.py
-for document in gordon_brvm_xelatex annexes_xelatex; do
-  xelatex -halt-on-error "$document.tex" && xelatex -halt-on-error "$document.tex" || exit 1
-done
+python verification/portefeuille_marge.py      # portefeuille avec marge (section 5)
+python verification/mois_suivant.py            # tests du mois suivant (sections 4, 6 et 7)
+python verification/ventes_sans_gain.py        # cinq groupes, ventes et changements de valeur
+python verification/controles_marge.py         # risque, retraits, frais, exécution, impact
+python verification/mois_suivant_variantes.py  # autres bénéfices, dates imputées
+python verification/mois_suivant_retraits.py   # sans une société, sans une année
+python papier/figures.py && python papier/figures_annexes.py
+cd papier
+for passe in 1 2; do for document in annexes_xelatex gordon_brvm_xelatex; do   # l'article lit les pages des annexes
+  xelatex -halt-on-error "$document.tex" || exit 1
+done; done
 cp gordon_brvm_xelatex.pdf Gordon_BRVM.pdf
 cp annexes_xelatex.pdf Gordon_BRVM_Annexes.pdf
 ```
 
-La durée dépend du processeur et des démarrages de LibreOffice. Le test des retraits simule 9 000 tirages.
+La durée dépend du processeur et des démarrages de LibreOffice.
 
 ## Règles de calcul
 

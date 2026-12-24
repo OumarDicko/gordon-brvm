@@ -8,6 +8,7 @@
 \usepackage{booktabs,array,tabularx,longtable}
 \usepackage{caption}
 \captionsetup{font=small,labelfont=bf,labelsep=period,justification=raggedright,singlelinecheck=false}
+\usepackage{xr-hyper}
 \usepackage[hidelinks]{hyperref}
 \emergencystretch=3em
 \setlength{\parindent}{0pt}\setlength{\parskip}{0.45em}
@@ -23,3 +24,6 @@
 \hypersetup{pdfauthor={Oumar Dicko},pdftitle={Gordon à la BRVM}}
 \newcommand{\graphique}[3][0.94]{\begin{figure}[H]\centering
 \includegraphics[width=#1\textwidth]{#2}\caption{#3}\end{figure}}
+
+% renvoi en note de bas de page : \note{B1}{B.1}{ce qu'on y trouve}
+\newcommand{\note}[3]{\footnote{Annexe #2, page~\pageref*{X-an:#1} des annexes : #3}}
