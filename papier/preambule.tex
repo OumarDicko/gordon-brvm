@@ -1,0 +1,29 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[left=2.3cm,right=2.3cm,top=2.15cm,bottom=2.2cm]{geometry}
+\usepackage{fontspec}\setmainfont{Latin Modern Roman}\usepackage{polyglossia}\setmainlanguage{french}\setotherlanguage{english}
+\usepackage{microtype}
+\usepackage{graphicx}
+\usepackage{float}
+\usepackage{amsmath,amssymb}
+\usepackage{booktabs,array,tabularx,longtable}
+\usepackage{caption}
+\captionsetup{font=small,labelfont=bf,labelsep=period,justification=raggedright,singlelinecheck=false}
+\usepackage{xr-hyper}
+\usepackage[hidelinks]{hyperref}
+\emergencystretch=3em
+\setlength{\parindent}{0pt}\setlength{\parskip}{0.45em}
+\renewcommand{\arraystretch}{1.2}
+\newcolumntype{Y}{>{\raggedright\arraybackslash}X}
+\newcolumntype{R}{>{\raggedleft\arraybackslash}X}
+\pagestyle{plain}
+\usepackage{url}
+\addto\captionsfrench{\renewcommand{\figurename}{Figure}\renewcommand{\tablename}{Tableau}}
+\raggedbottom
+\setlength{\intextsep}{9pt plus 2pt minus 1pt}
+\setlength{\abovecaptionskip}{3pt}
+\hypersetup{pdfauthor={Oumar Dicko},pdftitle={Le modèle de Gordon apporte-t-il de l'information à la BRVM ?}}
+\newcommand{\graphique}[3][0.94]{\begin{figure}[H]\centering
+\includegraphics[width=#1\textwidth]{#2}\caption{#3}\end{figure}}
+
+% renvoi en note de bas de page : \note{B1}{B.1}{ce qu'on y trouve}
+\newcommand{\note}[3]{\footnote{Annexe #2, page~\pageref*{X-an:#1} des annexes : #3}}

@@ -1,0 +1,266 @@
+{
+ "principal contre univers": [
+  17.52,
+  15.94,
+  1.58,
+  0.28
+ ],
+ "principal contre dix premiers": [
+  17.52,
+  18.52,
+  -1.0,
+  -0.31
+ ],
+ "sharpe marge": 0.91,
+ "sharpe univers": 0.8,
+ "sharpe dix premiers": 0.92,
+ "rotation %": 74.14,
+ "sans frais": [
+  19.74,
+  17.08,
+  2.66,
+  0.51
+ ],
+ "calendriers": {
+  "0": 17.73,
+  "1": 17.41,
+  "2": 17.42
+ },
+ "sans plafond": {
+  "valeur": 753.51,
+  "rendement": 18.61,
+  "volatilite": 24.5,
+  "perte": -40.76,
+  "poids_max": 55.34,
+  "achats": 103
+ },
+ "marge 0": {
+  "valeur": 601.25,
+  "rendement": 16.37,
+  "volatilite": 19.3,
+  "perte": -38.79,
+  "poids_max": 13.95,
+  "achats": 149
+ },
+ "marge 20": {
+  "valeur": 805.63,
+  "rendement": 19.28,
+  "volatilite": 18.72,
+  "perte": -29.09,
+  "poids_max": 17.04,
+  "achats": 79
+ },
+ "titres": 39,
+ "cinq premiers %": [
+  38.34,
+  {
+   "BOAC": 9.26,
+   "SIBC": 8.9,
+   "STBC": 8.66,
+   "NTLC": 5.92,
+   "SEMC": 5.59
+  }
+ ],
+ "négatifs": {
+  "CBIBF": -0.0,
+  "UNXC": -0.11,
+  "NEIC": -0.46
+ },
+ "dix premiers contributeurs %": 63.42,
+ "contribution par famille %": {
+  "agro-industrie": 19.85,
+  "banques et finance": 46.76,
+  "industrie, distribution, services": 22.06,
+  "énergie, télécoms, eau": 11.33
+ },
+ "retraits : écart positif": 44,
+ "retraits : rendement min/max": [
+  16.49,
+  "STBC",
+  18.18,
+  "PALC"
+ ],
+ "sans SAPH SOGB PALM": [
+  18.58,
+  16.39,
+  2.18,
+  0.35
+ ],
+ "sans SEMC": [
+  17.19,
+  15.94,
+  1.25,
+  0.2
+ ],
+ "résultat net complet": [
+  4784,
+  18.4,
+  15.94,
+  2.46,
+  0.49
+ ],
+ "sans HAO": [
+  4768,
+  17.72,
+  15.94,
+  1.77,
+  0.33
+ ],
+ "sans 112 dates": [
+  112,
+  17.05,
+  16.19,
+  0.86,
+  0.14
+ ],
+ "sans 346 dates": [
+  346,
+  17.7,
+  16.48,
+  1.22,
+  0.22
+ ],
+ "séance suivante": [
+  17.57,
+  15.9,
+  1.67,
+  0.31
+ ],
+ "séance suivante, jours sans échange": [
+  17.53,
+  15.12,
+  2.41,
+  0.49
+ ],
+ "ordres sans échange": [
+  43,
+  1420
+ ],
+ "impact 10 M capital de départ": [
+  16.26,
+  15.44,
+  0.82
+ ],
+ "impact 50 M capital de départ": [
+  15.18,
+  15.03,
+  0.15
+ ],
+ "impact 100 M capital de départ": [
+  14.46,
+  14.76,
+  -0.3
+ ],
+ "impact 10 M capital accumulé": [
+  15.97,
+  15.4,
+  0.57
+ ],
+ "impact 50 M capital accumulé": [
+  14.7,
+  14.95,
+  -0.25
+ ],
+ "impact 100 M capital accumulé": [
+  13.9,
+  14.66,
+  -0.76
+ ],
+ "ventes sans valeur finale": 0,
+ "origine du gain, moyenne log %": {
+  "div": 8.98,
+  "valeur": -36.34,
+  "rapproche": 58.35
+ },
+ "total log": 30.99,
+ "origine, ventes en gain": [
+  78,
+  {
+   "div": 10.43,
+   "valeur": -18.05,
+   "rapproche": 50.05
+  }
+ ],
+ "origine, ventes en perte": [
+  19,
+  {
+   "div": 3.03,
+   "valeur": -111.46,
+   "rapproche": 92.41
+  }
+ ],
+ "part des ventes où la valeur a baissé": 70.1,
+ "sort": [
+  42,
+  29,
+  26,
+  6
+ ],
+ "bat le titre médian %": 63.11,
+ "ETI achetée": [
+  [
+   "2018-03",
+   "2022-06",
+   -0.06111111111111123
+  ]
+ ],
+ "NTLC": [
+  [
+   "2021-07",
+   "2021-10",
+   0.40730717185385656
+  ],
+  [
+   "2022-07",
+   "2023-01",
+   -0.006484149855907284
+  ],
+  [
+   "2024-01",
+   "2025-08",
+   1.025772125435541
+  ],
+  [
+   "2025-12",
+   "2026-06",
+   0.45492957746478835
+  ]
+ ],
+ "premier achat": "2017-09",
+ "poids moyens depuis le premier achat": {
+  "industrie, distribution, services": [
+   15.93,
+   26.14
+  ],
+  "banques et finance": [
+   45.06,
+   37.74
+  ],
+  "énergie, télécoms, eau": [
+   10.07,
+   20.86
+  ],
+  "agro-industrie": [
+   18.39,
+   15.27
+  ]
+ },
+ "espèces": 10.55,
+ "écart mensuel moyen annualisé depuis le premier achat, avant frais": {
+  "total": 4.67,
+  "poids_et_especes": 2.27,
+  "titres": 2.4,
+  "t_titres": 0.81,
+  "par_famille": {
+   "industrie, distribution, services": 0.11,
+   "banques et finance": 2.9,
+   "énergie, télécoms, eau": -0.54,
+   "agro-industrie": -0.07
+  }
+ },
+ "dix meilleurs du mois": {
+  "détenu": 310.6,
+  "valorisé non détenu": 754.05,
+  "non valorisé": 355.36
+ }
+}

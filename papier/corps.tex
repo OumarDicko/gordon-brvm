@@ -1,0 +1,180 @@
+\section{La question}
+
+Le modèle de Gordon (1962) estime la valeur d'une action par les dividendes qu'elle versera, en supposant qu'ils croissent à un rythme constant. C'est la version la plus simple des modèles d'actualisation des dividendes présentés par Aswath Damodaran. Damodaran ne l'applique pas à toutes les sociétés. Il choisit le modèle selon la politique de distribution et la structure financière de chacune, et réserve le modèle des dividendes aux sociétés qui distribuent à peu près ce qu'elles peuvent distribuer.
+
+Nous posons une question plus étroite. Appliqué de la même façon aux sociétés que les données permettent de valoriser, le modèle de Gordon apporte-t-il de l'information sur les rendements futurs des actions de la BRVM, et d'où vient cette information ? Nous cherchons aussi à comprendre pourquoi il marche et pourquoi il ne marche pas, selon les secteurs, les sociétés et ce que devient leur bénéfice après l'achat. Un seul modèle pour toutes les sociétés rend le test simple à reproduire, mais il juge mal les sociétés qui distribuent peu par rapport à leur bénéfice.
+
+\textbf{Repères.} Basu (1977) étudie les rendements selon le rapport cours sur bénéfice. Hammar (2014) examine plusieurs multiples à Johannesburg. Nous isolons le bénéfice rapporté au cours dans la formule de Gordon pour mesurer ce que la distribution et le risque changent au classement. Fama et French (2007) distinguent la croissance des fondamentaux et la variation des multiples. Nous reprenons cette distinction en suivant séparément le cours et la valeur calculée.
+
+\section{Données et univers de comparaison}
+\textbf{Cours, dividendes et opérations sur le capital.} Les cours de clôture et les volumes viennent des bulletins officiels de la cote de la BRVM. Les dividendes, avec leur date de détachement et leur date d'annonce, et les fractionnements et attributions gratuites d'actions viennent de nos bases publiques, où chaque ligne renvoie au document officiel qui la prouve. Les rendements mensuels comprennent les dividendes.
+
+\textbf{Comptes.} Le résultat net, les fonds propres et le chiffre d'affaires viennent de notre base des états financiers des sociétés cotées, exercices 2013 à 2025. Chaque montant y est lu sur le document publié, et les totaux imprimés sont recalculés à partir des postes identifiés, dans certaines limites.\note{A1}{A.1}{comment chaque ligne des états est codée et chaque total recalculé.} Quand une société publie des comptes consolidés, nous prenons le résultat et les fonds propres part du groupe, sinon ses comptes sociaux. Un total que la société n'imprime pas, comme les fonds propres de certaines banques, est reconstitué à partir de ses postes imprimés.
+
+\textbf{Résultat courant.} Le modèle utilise le résultat courant, c'est-à-dire le résultat net sans les éléments qui ne se répètent pas, comme la vente d'une activité, une restructuration ou la plus-value sur un immeuble cédé. Ces éléments sont retirés avant impôt.\note{A2}{A.2}{la liste des éléments retirés par plan comptable.}
+
+\textbf{Information disponible.} Nous utilisons les comptes annuels déjà publiés, en privilégiant les comptes consolidés. Pour chaque montant, nous retenons la dernière publication disponible qui le contient. Lorsque le document ne porte pas de date propre, nous utilisons la première date de publication connue pour l'exercice. Cette convention concerne 112 valorisations pour le dernier exercice et 234 autres pour les exercices antérieurs entrant dans la part distribuée.\note{A7}{A.7}{les résultats sans les valorisations dont un document n'a pas de date propre.}
+
+\textbf{Quatre ensembles de titres.} De janvier 2015 à novembre 2026, nous obtenons 4\,756 valorisations de 44 sociétés. Selon la question posée, le papier compare Gordon à l'un des quatre ensembles suivants.
+
+\begin{center}\small
+\begin{tabularx}{\textwidth}{@{}l>{\raggedright\arraybackslash}Xr@{}}
+\toprule
+Ensemble & Titres retenus & Par mois\\
+\midrule
+Titres valorisés & Cours, bêta, dernier résultat courant positif et au moins un dividende connu sur cinq exercices & 35\\
+Univers éligible & Titres valorisés échangés au moins cinq séances dans le mois & 33\\
+Toute la cote & Tous les titres qui ont un rendement le mois suivant, valorisés ou non & 43\\
+Cote liquide & Tous les titres échangés au moins cinq séances dans le mois, valorisés ou non & 42\\
+\bottomrule
+\end{tabularx}
+\end{center}
+Le premier nombre est une médiane, les trois autres des moyennes. Gordon choisit toujours ses titres dans l'univers éligible.
+
+\section{Le modèle}
+
+\textbf{Valeur.} La valeur par action est
+\begin{equation}
+V=\frac{BPA\times d\times(1+g)}{k_e-g},
+\end{equation}
+où $BPA$ est le dernier résultat courant publié divisé par le nombre d'actions, $d$ la part distribuée, $g$ la croissance stable et $k_e$ le coût des fonds propres. La part distribuée est la médiane, sur les cinq derniers exercices au plus, du dividende de l'exercice divisé par son résultat courant, bornée entre 0 et 100\,\%. Seuls les exercices à résultat courant positif et à dividende connu à la date du calcul comptent. Le dividende est net de retenue à la source. Damodaran recommande une croissance stable qui ne dépasse pas le taux sans risque, et nous retenons $g=r_f$. Le potentiel d'un titre est $V/P-1$, où $P$ est le dernier cours du mois.
+
+\textbf{Coût des fonds propres.} Il suit la formule de Damodaran,
+\begin{equation}
+k_e=r_f+\beta\,(ERP+CRP),
+\end{equation}
+où $ERP$ est la prime de risque d'un marché mature et $CRP$ la prime de risque du pays. Pour un groupe présent dans plusieurs pays, la prime pays est la moyenne des primes de ses pays, pondérée par leur produit intérieur brut. Le bêta est le bêta sectoriel mondial publié par Damodaran, recalculé avec l'endettement et le taux d'impôt de la société, sauf pour les banques, qui reçoivent directement le bêta de leur secteur. Ce bêta sectoriel sert dans 95,33\,\% des valorisations. Pour 4,67\,\%, le bêta vient d'une régression sur cinq ans des rendements mensuels du titre sur ceux du marché ; sans 24 mois de cours, le titre n'est pas valorisé. Les régressions concernent Servair et SMB, qui n'ont pas de secteur adapté.
+
+\textbf{Paramètres.} Le taux sans risque $r_f$ est le taux à dix ans des obligations d'État de la zone euro notées AAA publié par la Banque centrale européenne, en fin de mois, le franc CFA étant arrimé à l'euro. La prime de risque d'un marché mature, les primes de risque des pays et les bêtas sectoriels viennent des fichiers que Damodaran publie chaque année, dans l'édition disponible le mois du calcul.
+
+\textbf{Ce que classe le modèle.} Avec $g=r_f$, le dénominateur devient $k_e-g=\beta(ERP+CRP)$ : le taux sans risque disparaît du dénominateur. Par exemple, avec $r_f=3\,\%$, $\beta=0{,}8$, $ERP=4{,}5\,\%$ et $CRP=5\,\%$, le coût des fonds propres vaut $k_e=3\,\%+0{,}8\times9{,}5\,\%=10{,}6\,\%$, et $k_e-g=10{,}6\,\%-3\,\%=7{,}6\,\%=0{,}8\times9{,}5\,\%$. Il reste le facteur $1+r_f$, le même pour tous les titres un mois donné, qui ne change donc pas le classement. Classer les titres par $V/P$ revient à les classer par
+\begin{equation}
+\frac{V}{P}=\frac{BPA}{P}\times d\times\frac{1+r_f}{\beta\,(ERP+CRP)}.
+\end{equation}
+Le classement combine donc trois choses, le bénéfice rapporté au cours, la part distribuée et le risque, mesuré par l'écart entre le coût des fonds propres et la croissance. À bénéfice et distribution égaux, une société moins risquée paraît plus sous-évaluée. La section~6 mesure ce que chacune de ces trois parties apporte.
+
+\textbf{Contrôle.} Les calculs reproduisent le fichier ddmst.xls de Damodaran. Sur 15 valorisations saisies dans son fichier, nos valeurs sont identiques aux siennes, au milliardième de franc CFA près.
+
+\textbf{Période.} Le test commence en janvier 2015, lorsque les primes nécessaires à la couverture de plusieurs pays de l'UEMOA deviennent disponibles. La dernière clôture retenue est celle du 27 novembre 2026.\note{A3}{A.3 à A.6}{le secteur attribué à chaque société, les primes de risque, le nombre d'actions et les dividendes.}
+
+\section{Le classement prédit-il les rendements ?}
+
+Les tests de ce papier cherchent à comprendre où le modèle de Gordon marche et où il ne marche pas. Chaque version testée répond à une question économique. Nous retenons la plus simple et la plus fidèle au modèle, et non la plus rentable.
+
+Chaque fin de mois, de janvier 2015 à octobre 2026, nous classons les titres éligibles selon leur potentiel. Nous regardons ensuite ce que deviennent les dix premiers le mois suivant. Cela donne 142 classements.\note{B1}{B.1}{comment les tiers sont formés, et le détail des quatre mesures.}
+
+\textbf{Gordon choisit-il de meilleurs titres que la cote ?} Il choisit surtout moins de mauvais titres. Chaque mois, nous rangeons les titres de la cote selon leur rendement et les coupons en trois groupes de même taille, les trois tiers. Nous appelons mauvais titres ceux du dernier tiers, les moins rentables, soit 32,67\,\% des titres en moyenne.\footnote{Le nombre de titres ne se divise pas toujours par trois. Avec 43 titres, le dernier tiers en compte 14, soit 32,56\,\%. Annexe B.1, page~\pageref*{X-an:B1} des annexes.} Les dix premiers de Gordon n'en font partie que dans 25,21\,\% des cas ($t=-8{,}07$). Ils battent la médiane dans 54,93\,\% des cas, contre 49,08\,\% pour l'ensemble de la cote ($t=4{,}82$).
+
+\graphique[1]{fig/tiers_mois_suivant}{Répartition des titres selon leur rendement du mois suivant, moyenne de 142 classements mensuels.}
+
+La statistique $t$ compare un écart à son incertitude. Au-delà de 2 en valeur absolue, l'écart est dit \emph{significatif}. Si le modèle n'apportait rien, $t$ ne dépasserait 2 qu'environ une fois sur vingt.\note{B2}{B.2}{le calcul de $t$ quand les mesures se ressemblent d'un mois à l'autre (Newey et West).}
+
+Gordon ne repère pas pour autant les plus fortes hausses. Les dix meilleurs rendements du mois comptent 22,61\,\% de ses titres, contre 23,30\,\% pour l'ensemble de la cote. Son avantage vient des mauvais titres qu'il évite.
+
+\textbf{Est-ce de la chance ?} Une bonne année peut être due à la chance. Mais chacune des douze années, les titres choisis par Gordon finissent moins souvent parmi les mauvais que l'ensemble de la cote. S'il y avait une chance sur deux chaque année, une telle série n'arriverait qu'une fois sur 4\,096. Le résultat tient aussi quand on retire une société, quelle qu'elle soit.\note{B3}{B.3}{le même test sans une société, avec d'autres bénéfices et sans les dates de publication incertaines.}
+
+\graphique[1]{fig/annees_mois_suivant}{Moyenne des classements mensuels de chaque année. L'année 2026 s'arrête au classement d'octobre.}
+
+\textbf{Le reste du classement suit-il la même logique ?} Nous coupons les titres éligibles en cinq groupes, du plus décoté au plus cher. La part des mauvais titres monte à chaque groupe, de 24,78\,\% à 37,48\,\%. Le classement informe donc aussi sur les titres que Gordon juge trop chers ($t=3{,}20$ pour ce dernier groupe).
+
+\graphique[1]{fig/cinquiemes}{Titres éligibles coupés en cinq groupes chaque mois selon leur potentiel, moyenne de 142 classements mensuels.}
+
+\textbf{Combien de temps cette information dure-t-elle ?} Nous comparons maintenant le classement de Gordon à celui des rendements cumulés sur une durée de un à douze mois. La corrélation de Spearman vaut 1 pour deux classements identiques, 0 sans lien et $-1$ pour deux classements inversés.\note{B4}{B.4}{un exemple de corrélation sur cinq titres et le détail par durée.} Elle passe de 0,06 après un mois à 0,13 après douze mois, et reste significative à chaque durée. Sur une échelle de $-1$ à 1, ces niveaux paraissent faibles. Pour des prévisions de rendement, Grinold et Kahn (2000) jugent pourtant une corrélation de 0,05 bonne, de 0,10 très bonne et de 0,15 parmi les meilleures. Nous nous arrêtons à douze mois, car les comptes annuels suivants remplacent alors l'estimation.
+
+\graphique[1]{fig/correlation_duree}{Corrélation de Spearman moyenne sur toutes les sociétés valorisées. Les repères en gris viennent de Grinold et Kahn (2000).}
+
+\section{Que rapporte un portefeuille fidèle à Gordon ?}
+
+Le classement montre que Gordon contient de l'information. Mais le modèle ne dit pas d'acheter les dix premiers titres. Il donne une valeur. On achète un titre quand son cours est nettement sous cette valeur, et on le vend quand le cours la rejoint.
+
+Le portefeuille suit cette logique. Il achète ou renforce une action qui cote 100 F seulement si Gordon l'estime à plus de 110 F. Cette marge de 10\,\% est une pratique courante avec les modèles de valorisation. Il consacre au plus 10\,\% du capital à chaque titre et garde le reste en espèces. Chaque fin de mois, il vend les titres dont le cours a rejoint la valeur. L'argent reste en espèces, sauf si un nouveau titre offre la marge demandée. Une fois par trimestre, les titres qui offrent encore cette marge sont remis à parts égales. Le capital est coupé en trois tranches, rééquilibrées à des mois différents, pour que le résultat ne dépende pas d'un calendrier particulier.\note{C1}{C.1}{les règles complètes, chaque calendrier pris seul et les règles voisines.} Les frais sont de 1,26\,\% du montant à l'achat et à la vente, ce qu'a facturé notre société de gestion et d'intermédiation sur un ordre de 2026, commission et autres frais compris.
+
+\textbf{Que deviennent 100 F placés en janvier 2015 ?} Ils deviennent 675,51 F en novembre 2026, soit 17,52\,\% par an, contre 575,75 F et 15,94\,\% pour l'univers éligible à parts égales. Cet écart de 1,58 point par an n'est pas significatif ($t=0{,}28$). La cote liquide, avec les mêmes frais, rapporte 18,99\,\%. Elle contient des sociétés que Gordon ne valorise pas, dont certaines ont fortement monté.
+
+Les dix premiers titres du classement, gardés tant qu'ils restent parmi les quinze premiers, rapportent 18,52\,\% par an. Ce portefeuille achète pourtant des titres que Gordon juge trop chers, dans 20 cas sur 56. Il sert ici de comparaison.\note{C2}{C.2}{la règle des dix premiers et ses résultats, année par année.}
+
+\graphique[1]{fig/valeur_100f}{Portefeuille avec marge, dix premiers titres du classement et univers éligible, janvier 2015 -- novembre 2026.}
+
+\textbf{Pourquoi le portefeuille reste-t-il en espèces jusqu'en 2017 ?} Aucun titre éligible n'offre la marge demandée avant septembre 2017. Le portefeuille manque donc la hausse de 2015, où l'univers gagne 45,32\,\%, mais il évite aussi une grande partie de la baisse de 2017 et de 2018.
+
+\graphique[1]{fig/part_investie}{Part du capital placée en actions chaque mois, trois tranches réunies.}
+
+\textbf{Que deviennent les achats ?} Sur 103 achats, 82 sont en gain, dividendes compris, avec un rendement médian de 22,89\,\%. Un titre vendu a été gardé sept mois en médiane. Dans 42 cas, il est vendu à la valeur estimée au départ ou au-dessus.
+
+\graphique[1]{fig/devenir_achats}{Achats du portefeuille avec marge, trois tranches réunies. Cours corrigés des opérations sur le capital, hors dividendes.}
+
+Au moment de la vente, le cours dépasse la valeur de 11,10\,\% en médiane. Les titres ne sont revus qu'une fois par mois, et le cours peut franchir la valeur entre deux dates. De nouveaux comptes peuvent aussi abaisser la valeur d'un coup.
+
+Le cours ne fait pas tout le chemin. Dans 68 ventes sur 97, Gordon a baissé son estimation entre l'achat et la vente. Le cours et la valeur se rejoignent donc souvent parce que l'un monte et que l'autre baisse. L'attente peut aussi coûter cher. Les neuf achats gardés entre un et deux ans gagnent 29,58\,\% en médiane, moins que le titre médian de la cote sur la même durée (55,00\,\%).\note{C3}{C.3}{ce que gagnent les achats selon leur durée, et ce qui fait changer la valeur.}
+
+\textbf{Quel risque pour ce rendement ?} La perte maximale est de 33,97\,\%, contre 58,87\,\% pour l'univers. La volatilité est proche, 18,55\,\% contre 19,50\,\%, et le ratio de Sharpe atteint 0,91 contre 0,80.\note{C4}{C.4}{ce que mesure le ratio de Sharpe, et le tableau complet du risque.}
+
+\textbf{Le portefeuille fait-il mieux chaque année ?} Il devance l'univers huit années sur douze. Ses deux plus fortes avances, en 2017 et en 2018, viennent en grande partie des espèces gardées pendant la baisse.
+
+\graphique[1]{fig/ecart_annuel}{Écart de rendement annuel après commissions, en points de pourcentage. 2015 commence en février et 2026 s'arrête en novembre.}
+
+\textbf{Le résultat tient-il à quelques titres ?} En partie seulement. Le portefeuille a détenu 39 sociétés. Cinq d'entre elles, BOA Côte d'Ivoire, SIB, Sitab, Nestlé et Crown Siem, apportent 38,34\,\% du gain. Quand on retire une société, quelle qu'elle soit, le portefeuille rapporte encore entre 16,49\,\% et 18,18\,\% par an et garde une avance sur l'univers.\note{C5}{C.5}{la contribution de chaque société et le portefeuille sans elle.}
+
+\textbf{Que coûtent les frais et l'exécution ?} Sans les commissions, le rendement passe de 17,52\,\% à 19,74\,\%, et celui de l'univers de 15,94\,\% à 17,08\,\%. Les calculs supposent des ordres exécutés à la clôture qui sert au classement. À la clôture de la séance suivante, le rendement change à peine, à 17,57\,\%. Un gros ordre fait aussi bouger le cours. Avec 10 millions de F CFA, l'avance sur l'univers passe de 1,58 à 0,82 point par an. Avec 50 millions, elle tombe à 0,15 point, et avec 100 millions, elle disparaît ($-0{,}30$ point).\note{C6}{C.6}{l'exécution le lendemain, la mesure du coût sur quinze séances de carnets d'ordres et un exemple chiffré.}
+
+\section{D'où vient l'information ?}
+
+L'équation (3) combine trois parties, le bénéfice sur cours, la part distribuée et le risque. Nous classons les mêmes titres avec chacune des sept combinaisons possibles, et regardons à chaque fois où finissent les dix premiers le mois suivant.
+
+\textbf{Que vaut chaque partie ?} Le bénéfice sur cours porte une grande partie de l'information. Seul, il choisit déjà 27,18\,\% de mauvais titres, contre 32,67\,\% pour la cote. Gordon complet descend à 25,21\,\%, et cette différence de 1,97 point est significative ($t=-2{,}17$).
+
+\graphique[1]{fig/parties}{Dix premiers titres éligibles selon chaque classement, moyenne de 142 classements mensuels.}
+
+Cet apport vient du risque. Ajouter le risque au bénéfice sur cours suffit pour atteindre 25,21\,\%, autant que Gordon complet. La distribution, elle, n'ajoute rien sur ce point.\note{D1}{D.1}{les sept combinaisons, avec leurs corrélations et leurs $t$.} Nous la gardons, car le modèle de Gordon valorise les dividendes versés et non tout le bénéfice.
+
+\textbf{À quoi sert alors la distribution ?} Elle change les secteurs détenus. Les sociétés d'énergie, de télécoms et d'eau versent une grande part de leur bénéfice, et la distribution les fait remonter dans le classement. Le risque agit en sens inverse et rapproche des banques, dont le bêta est plus bas. Ensemble, les deux portent la part de l'énergie, des télécoms et de l'eau de 7,00\,\% à 14,06\,\%. Gordon et le bénéfice sur cours seul n'ont ainsi que 6,13 titres en commun sur dix.\note{D2}{D.2}{la part de chaque famille selon le classement, la part distribuée et le bêta de chaque famille.}
+
+\graphique[1]{fig/poids_familles}{Dix premiers titres du classement, gardés tant qu'ils restent parmi les quinze premiers, trois tranches.}
+
+\textbf{Le modèle prévoit-il le prochain dividende mieux que le dernier dividende versé ?} Non. Nous comparons au dividende suivant la prévision du modèle, $BPA\times d\times(1+g)$, et le dernier dividende connu. Lorsque la société verse un dividende deux années de suite, l'erreur médiane du modèle atteint 21,55\,\% chez les banques et 25,32\,\% ailleurs. Reconduire le dernier dividende donne des erreurs de 17,58\,\% et 20,00\,\%. Cette règle simple fait mieux dix années sur douze chez les banques comme ailleurs.\note{D3}{D.3}{les 333 paires d'exercices comparées.} Ce test ne couvre pas les interruptions de dividende.
+
+\section{Où le modèle marche-t-il ?}
+
+Damodaran classe les sociétés dans des secteurs très fins. Hormis les banques, aucun ne compte plus de trois de nos sociétés, comme les télécoms avec Sonatel, Orange CI et Onatel. C'est trop peu pour mesurer un classement. Nous regroupons donc les 44 sociétés valorisées en quatre familles : les banques et la finance (15), l'industrie, la distribution et les services (14), l'énergie, les télécoms et l'eau (8), et l'agro-industrie (7). Nous mesurons ensuite la corrélation de Spearman à l'intérieur de chacune, avec le rendement du mois suivant.
+
+\textbf{Dans quelles familles Gordon classe-t-il bien ?} Dans les banques et la finance d'abord ($t=4{,}73$), puis dans l'industrie, la distribution et les services ($t=2{,}73$). Dans l'énergie, les télécoms et l'eau, le lien est trop faible pour conclure ($t=1{,}52$), alors que le bénéfice sur cours seul y atteint 0,09 ($t=3{,}26$). Dans l'agro-industrie, Gordon ne classe pas bien les titres.\note{E1}{E.1}{la corrélation de chaque famille, pour Gordon et pour le bénéfice sur cours.}
+
+\graphique[1]{fig/correlation_familles}{Corrélation de Spearman moyenne, les mois où la famille compte au moins quatre titres valorisés.}
+
+\textbf{Les achats du portefeuille le confirment-ils ?} Les banques comptent 29 achats en gain sur 38, et apportent 46,76\,\% du gain total pour 45,06\,\% du capital. L'énergie, les télécoms et l'eau ne comptent qu'une perte sur 21 achats. Dans l'agro-industrie, 15 achats sur 19 sont en gain alors que le classement n'y informe pas. La hausse générale de la cote a donc aussi porté ces achats.
+
+\graphique[1]{fig/achats_familles}{Achats du portefeuille avec marge par famille de secteurs, positions encore ouvertes comprises.}
+
+\textbf{Pourquoi les banques conviennent-elles à ce modèle ?} Leur distribution est plus régulière. Elle varie de plus de 20 points d'une année à l'autre dans 15,62\,\% des cas, contre 28,27\,\% pour les autres sociétés. Elle suit aussi leur solidité. Chaque année de 2013 à 2025, les banques qui ont le plus de fonds propres par rapport à leurs crédits à la clientèle distribuent davantage que les autres, avec une part médiane de 59,17\,\% du bénéfice en moyenne sur les treize exercices, contre 45,17\,\%.\note{E2}{E.2}{la part distribuée des banques selon leurs fonds propres, année par année.}
+
+\section{Ce qu'un investisseur peut en faire}
+
+\textbf{À quoi sert le classement ?} Il fournit une liste de sociétés à étudier. Son intérêt apparaît quand on considère les dix premières ensemble, car un titre pris seul peut finir parmi les derniers. Il signale aussi les titres à éviter, ceux que Gordon juge les plus chers.
+
+\textbf{Que surveiller après l'achat ?} Le bénéfice. Huit ventes perdent plus de 10\,\%, et dans les huit cas, la première cause est la chute du bénéfice. Un bénéfice en hausse depuis plusieurs années ne protège pas toujours. Celui de SMB montait depuis 2015 avant de presque disparaître en 2019. Avant d'acheter, l'analyste doit donc chercher ce qui pourrait faire chuter le bénéfice. Une hausse du risque pays abaisse aussi la valeur, comme en janvier 2023, mais les ventes qu'elle provoque ne perdent jamais plus de 5\,\%.
+
+\textbf{Que faire quand les classements divergent ?} Pour chaque société, l'analyste peut examiner ce que changent la distribution, le risque et le choix du bénéfice. Un écart important avec le classement par bénéfice sur cours invite à vérifier la politique de dividendes et le caractère durable du résultat.
+
+\section{Ce que le modèle ne voit pas}
+
+Chaque mois, les dix meilleurs rendements de la cote offrent dix places, soit 1\,420 places de février 2015 à novembre 2026. Un quart, 25,03\,\%, revient à des sociétés que Gordon ne valorise pas. Une faible distribution et les sociétés cycliques expliquent une partie des autres hausses manquées.
+
+\textbf{Une faible distribution.} Le modèle est appliqué de la même façon à toutes les sociétés. Les sociétés qui ne versent pas de dividende ne sont pas valorisées, et celles qui distribuent peu par rapport à leur bénéfice sont jugées chères. Ecobank Transnational en est l'exemple. Fin 2025, son bénéfice courant représente plus du tiers de son cours, mais elle distribue 11,87\,\% de son bénéfice. Le modèle la classe 28\textsuperscript{e} et son action rapporte 122,38\,\% de janvier au 27 novembre 2026, dividendes compris. Dans la version sans la part distribuée, elle est classée première.
+
+\textbf{Les redressements.} Une société dont le résultat courant du dernier exercice publié est négatif ou nul ne peut pas être valorisée. Or plusieurs des plus fortes hausses sont des sociétés qui sortent d'une perte, comme Nestlé Côte d'Ivoire, dont l'action rapporte 1\,480,70\,\% en 2021, dividendes compris, après une perte en 2019.
+
+\textbf{Les sociétés cycliques.} Le dernier bénéfice de SAPH, SOGB et PALM CI peut refléter un pic ou un creux des prix des matières premières, d'où l'intérêt de normaliser les bénéfices sur le cycle (Damodaran, 2009, p.~7--8). Lorsqu'on retire ces trois sociétés de la sélection et de l'univers de référence, le rendement annuel net du portefeuille passe de 17,52\,\% à 18,58\,\% et celui de l'univers de 15,94\,\% à 16,39\,\%.
+
+\textbf{Les données.} Le résultat dépend peu du traitement du bénéfice. Avec le résultat net complet, le portefeuille rapporte 18,40\,\% par an.\note{F1}{F.1}{le modèle avec le résultat net complet et sans le résultat hors activités ordinaires.} Sans les 346 valorisations qui utilisent une date de publication imputée, il rapporte 17,70\,\%, contre 16,48\,\% pour l'univers correspondant.
+
+\textbf{Autres limites.} Le modèle n'utilise que les comptes annuels. Fin avril, il classe moins bien les sociétés qui n'ont pas encore publié leurs comptes de l'exercice précédent.\note{F2}{F.2}{la corrélation fin avril et fin juin, selon que la société a déjà publié ou non.} Pour les sociétés en IFRS, la totalité des autres produits et charges opérationnels est retirée du résultat net, ce qui peut écarter des éléments récurrents, et le retrait avant impôt peut surestimer l'ajustement. Enfin, $g=r_f$ donne la même croissance à toutes les sociétés, et le ROE historique peut s'écarter de la rentabilité des nouveaux investissements. Pour les banques, une distribution soutenable dépend aussi du capital réglementaire requis.
+
+\section{Conclusion}
+
+À la BRVM, le modèle de Gordon apporte de l'information. Chacune des douze années, les titres qu'il classe en tête finissent moins souvent parmi les mauvais que l'ensemble de la cote. Il ne repère pas les plus fortes hausses. Il aide surtout à éviter les mauvais titres, ce qui est utile pour constituer une première liste de sociétés à analyser.
+
+Une grande partie de cette information se retrouve dans le bénéfice rapporté au cours. Le risque réduit encore la part des mauvais titres, et la distribution ouvre le portefeuille à d'autres secteurs. Le modèle convient le mieux aux banques et ne classe pas bien l'agro-industrie.
+
+Un portefeuille qui achète sous la valeur et vend quand le cours la rejoint rapporte 17,52\,\% par an après commissions, avec 82 achats en gain sur 103. Ses plus grosses pertes viennent de bénéfices qui ont chuté brusquement après l'achat. Ces observations ne démontrent ni une surperformance durable ni la précision des valeurs calculées.
+
+\textbf{Reproduction.} Annexes, données et code sur \url{https://github.com/OumarDicko/gordon-brvm}.

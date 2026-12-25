@@ -1,0 +1,9 @@
+# Versions avec lesquelles les chiffres du papier ont été produits (22/12/2026).
+# Avec pandas 2.x, verification/composition_du_bas.csv peut différer sur des ex aequo ; le reste est identique à 1e-12 près.
+pandas==3.0.5
+numpy==2.5.3
+scipy==1.18.1
+matplotlib==3.11.2
+openpyxl==3.1.5
+xlrd==2.0.2
+pyarrow==26.0.1
