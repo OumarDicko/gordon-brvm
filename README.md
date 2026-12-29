@@ -1,5 +1,7 @@
 # Le modèle de Gordon apporte-t-il de l'information à la BRVM ?
 
+> **Mise à jour du 29 décembre 2026.** 50 dates de publication corrigées et 110 ajoutées (`donnees/dates_verifiees.csv`, 896 documents, avec la source de chaque date). Tous les calculs, le texte, les tableaux et les figures sont refaits. Le portefeuille avec marge rapporte 17,70 % par an au lieu de 17,52 %, l'univers 15,86 % au lieu de 15,94 %. Les conclusions ne changent pas. [Version précédente](https://github.com/OumarDicko/gordon-brvm/tree/838247e).
+
 Code et données du papier SANKORE (Oumar Dicko, décembre 2026). Le papier applique le modèle de Gordon de la même façon aux sociétés de la BRVM qui versent un dividende, de 2015 à 2026, et mesure l'information qu'il apporte sur leurs rendements futurs.
 
 [Article, 13 pages](<papier/Le modèle de Gordon apporte-t-il de l information à la BRVM.pdf>) · [Annexes techniques, 10 pages](<papier/Le modèle de Gordon apporte-t-il de l information à la BRVM - Annexes.pdf>) · [D'où vient chaque chiffre](verification/LISEZMOI.md)
@@ -43,6 +45,7 @@ python contre_calcul/extensions/tests.py
 for s in seuils_de_sortie tirages_et_attribution titres_retrouves titres_retrouves_cote variantes_du_modele plus_fortes_hausses prevision_dividende part_distribuee_et_avril_juin documents_sans_date parts_des_familles toute_la_cote rang_du_premier dividende_reel_sur_cours parties_seules ablation ajout_des_parties annees_retirees bas_du_classement composition_du_bas regle_du_quinzieme top10_contre_cote elements_non_courants controle_ddmst dates_imputees_anciens societes_retirees sans_les_meilleurs comparaisons_v27; do python verification/$s.py; done
 python verification/controle_v27.py
 python verification/un_seul_etat.py
+python verification/seuils/eligibles.py       # titres éligibles de chaque mois, à refaire quand les valorisations changent
 python verification/seuils/calcul.py
 python verification/seuils/complements_seuils.py
 python verification/seuils/rebond_2019.py

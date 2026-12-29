@@ -22,8 +22,8 @@ f,a=cadre('12 années sur 12, Gordon choisit moins de mauvais titres que la cote
 a.bar(range(12),an.mal,color='.15',width=.66,label='Dix premiers titres de Gordon'); a.plot(range(12),an.hmal,'s--',color='.5',mfc='white',mec='.1',ms=4.5,lw=1.1,label='Ensemble de la cote')
 for i,v in enumerate(an.mal): a.text(i,v-1.2,fr(v),ha='center',va='top',color='white',size=7.6,weight='bold')
 a.set(xticks=range(12),xticklabels=an.index,xlabel='Année du classement',ylabel='% des titres choisis',ylim=(0,44)); a.legend(frameon=False,ncol=2,loc='upper right',fontsize=8.8); fin(f,'annees_mois_suivant')
-q=pd.read_csv('verification/cinquiemes_mois_suivant.csv'); v=100*q.groupby('g').mal.mean(); h0=100*q.cote.mean(); assert v.is_monotonic_increasing
-f,a=cadre('Plus un titre est décoté, moins il finit parmi les mauvais','Part des titres qui font partie du tiers le moins rentable de la cote le mois suivant, selon le rang de Gordon',f'dans le cinquième des titres que Gordon juge les plus chers, {fr(v[5])} % font partie du tiers le moins rentable, contre {fr(v[1])} % dans le cinquième le plus décoté.',3.05)
+q=pd.read_csv('verification/cinquiemes_mois_suivant.csv'); v=100*q.groupby('g').mal.mean(); h0=100*q.cote.mean(); assert v.idxmin()==1 and v.idxmax()==5  # dates vérifiées : 3e et 4e cinquièmes à 0,3 point l’un de l’autre, dans l’ordre inverse
+f,a=cadre('Les titres les plus décotés finissent moins souvent parmi les mauvais','Part des titres qui font partie du tiers le moins rentable de la cote le mois suivant, selon le rang de Gordon',f'dans le cinquième des titres que Gordon juge les plus chers, {fr(v[5])} % font partie du tiers le moins rentable, contre {fr(v[1])} % dans le cinquième le plus décoté.',3.05)
 a.bar(range(5),v,color=['.1','.32','.5','.64','.78'],width=.62); a.axhline(h0,color='.3',ls='--',lw=1); a.text(-.5,h0+.8,'Ensemble de la cote '+fr(h0)+' %',ha='left',size=8.6)
 for i,y in enumerate(v): a.text(i,y-(1.2 if i<4 else -.6),fr(y)+' %',ha='center',va='top' if i<4 else 'bottom',color='white' if i<4 else '.05',weight='bold',size=9.4)
 a.set(xticks=range(5),xticklabels=['Les plus décotés','2e cinquième','3e cinquième','4e cinquième','Les plus chers'],ylabel='% des titres',ylim=(0,42),xlim=(-.55,4.65)); a.tick_params(axis='x',length=0); fin(f,'cinquiemes')
@@ -37,9 +37,9 @@ a.set(xticks=x,xlabel='Mois après le classement',ylabel='Corrélation de Spearm
 h=pd.read_csv('verification/marge_mensuel.csv',index_col=0); A=pd.read_csv('verification/achats_marge.csv'); D=['2015-01',*h.index]; n=len(D); jan=[D.index(f'{y}-01') for y in range(2015,2027,2)]; ans=list(range(2015,2027,2))
 s={k:100*np.r_[1,h[k]] for k in ('marge','univers','dix_premiers')}
 f,a=cadre(f'100 F placés en janvier 2015 deviennent {fr(s["marge"][-1])} F','Valeur des portefeuilles, dividendes réinvestis et commissions déduites',f'en novembre 2026, le portefeuille avec marge vaut {fr(s["marge"][-1])} F, contre {fr(s["univers"][-1])} F pour l’univers éligible.',3.5,.095,.765)
-for k,col,ls,t,p in (('univers','.64','-','Univers éligible',520),('dix_premiers','.42',(0,(4,2)),'Dix premiers',830),('marge','.05','-','Avec marge',675)):
+for k,col,ls,t,p in (('univers','.64','-','Univers éligible',500),('dix_premiers','.42',(0,(4,2)),'Dix premiers',985),('marge','.05','-','Avec marge',735)):
     a.plot(s[k],color=col,ls=ls,lw=1.9 if k=='marge' else 1.2); a.text(n+1.5,p,f'{t}\n{fr(s[k][-1])} F',va='center',size=8.8,weight='bold' if k=='marge' else 'normal')
-a.set(xticks=jan,xticklabels=ans,xlim=(0,n-1),ylim=(0,920),ylabel='Valeur, en F CFA',xlabel='Année'); a.grid(axis='y',color='.88',lw=.7); a.set_axisbelow(True); fin(f,'valeur_100f')
+a.set(xticks=jan,xticklabels=ans,xlim=(0,n-1),ylim=(0,1200),ylabel='Valeur, en F CFA',xlabel='Année'); a.grid(axis='y',color='.88',lw=.7); a.set_axisbelow(True); fin(f,'valeur_100f')
 y=100*h.investi; m18=y['2018-01':'2018-12'].mean()
 f,a=cadre('Le portefeuille attend septembre 2017 pour acheter','Part du portefeuille placée en actions, le reste étant gardé en espèces',f'en 2018, {fr(m18)} % du portefeuille est placé en actions en moyenne, faute de titres assez décotés.',2.75)
 a.fill_between(range(1,n),y,color='.35',step='mid',lw=0,zorder=2); a.set(xticks=jan,xticklabels=ans,xlim=(0,n-1),ylim=(0,103),yticks=[0,50,100],ylabel='% en actions',xlabel='Année'); a.grid(axis='y',color='.88',lw=.7); fin(f,'part_investie')
@@ -70,7 +70,7 @@ FA=Z['FA']; o=['banques et finance','industrie, distribution, services','énergi
 f,a=cadre('Gordon classe bien les banques et l’industrie, pas l’agro-industrie','Corrélation entre le classement de Gordon et le rendement du mois suivant, à l’intérieur de chaque famille',f'dans les banques et la finance, la corrélation atteint {fr(v[0])} et elle est significative (t = {fr(t[0])}).',2.6,.29)
 a.barh([k[0].upper()+k[1:] for k in o],v,color=['.1' if abs(q)>=2 else '.72' for q in t],height=.6); a.invert_yaxis(); a.axvline(0,color='.2',lw=.8)
 for i,(q,w) in enumerate(zip(v,t)): a.text(max(q,0)+.002,i,f'{fr(q)}   (t = {fr(w)})',va='center',size=8.8,weight='bold' if abs(w)>=2 else 'normal')
-a.set(xlabel='Corrélation de Spearman (en noir, significative)',xlim=(-.025,.142),xticks=[0,.05,.1],xticklabels=['0','0,05','0,10']); a.tick_params(axis='y',length=0); fin(f,'correlation_familles')
+a.set(xlabel='Corrélation de Spearman (en noir, significative)',xlim=(-.025,.152),xticks=[0,.05,.1],xticklabels=['0','0,05','0,10']); a.tick_params(axis='y',length=0); fin(f,'correlation_familles')
 B=Z['A'].loc[['banques et finance','énergie, télécoms, eau','industrie, distribution, services','agro-industrie']]; assert (B.gain/B.achats>=.70).all()
 f,a=cadre('Dans chaque famille, au moins sept achats sur dix sont en gain',f'Les {B.achats.sum()} achats du portefeuille avec marge, dividendes compris, avant commissions',f'dans l’énergie, les télécoms et l’eau, {B.gain.iloc[1]} achats sur {B.achats.iloc[1]} sont en gain, avec un gain médian de {fr(100*B["median"].iloc[1])} % par achat.',2.6,.29)
 l=[k[0].upper()+k[1:] for k in B.index]; a.barh(l,B.gain,color='.15',height=.6,label='En gain'); a.barh(l,B.achats-B.gain,left=B.gain,color='.75',height=.6,label='En perte'); a.invert_yaxis()

@@ -33,22 +33,22 @@ for name in ['gordon_payout_un','gordon_payout_un_tous','_benef_cours','_div_cou
     check_sources(name,'resultat_courant')
 for name in ['gordon_dernier_benef','gordon_dernier_benef_sans_hao']:
     check_sources(name,'resultat_net')
-assert len(g)==4756 and g.ticker.nunique()==44
+assert len(g)==4766 and g.ticker.nunique()==44
 np.testing.assert_allclose(g.eps*g.payout*(1+g.rf)/(g.ke-g.rf)/g.cours-1,g.potentiel,atol=1e-12,rtol=0)
 s = g.pivot(index='mois',columns='ticker',values='potentiel')
 r = pd.read_csv('reproduction/moteur/rendements_mensuels.csv',index_col=0)
 y = (1+r).rolling(12).apply(np.prod,raw=True).shift(-12).reindex_like(s)-1
 x = s.where(y.notna())
 rho = x.rank(axis=1).corrwith(y.where(x.notna()).rank(axis=1),axis=1).dropna()
-assert x.count().sum()==4298 and len(rho)==131
+assert x.count().sum()==4301 and len(rho)==131
 np.testing.assert_allclose(rho,pd.read_csv('contre_calcul/correlations.csv').rho,rtol=0,atol=1e-10)
 v=Path('verification')
 f=pd.read_csv(v/'dates_imputees_anciens.csv')
-assert (f.ancien_impute|f.dernier_impute).sum()==346 and f.dernier_impute.sum()==112
+assert (f.ancien_impute|f.dernier_impute).sum()==72 and f.dernier_impute.sum()==24
 # Couverture géographique des groupes, avant renormalisation des poids.
 pays = pd.read_csv('reproduction/pond_pays/crp_holdings_pib_mensuel.csv')
 val = pd.read_csv(root / 'gordon_dernier_benef_courant.csv').dropna(subset=['potentiel'])
 groupes = val.merge(pays, on=['ticker','mois'],validate='1:1')
-assert groupes[groupes.couverture_pib < 1-1e-12].ticker.value_counts().to_dict() == {'ETIT':100, 'ORGT':58}
+assert groupes[groupes.couverture_pib < 1-1e-12].ticker.value_counts().to_dict() == {'ETIT':88, 'ORGT':58}
 np.testing.assert_allclose([pays.couverture_pib.min(),groupes.couverture_pib.min()],[.8539,.8888],atol=.00005)
 print('Contrôles réussis.')

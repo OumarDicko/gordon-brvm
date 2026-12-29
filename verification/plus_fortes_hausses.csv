@@ -1,13 +1,13 @@
 annee,ticker,hausse,mois_detenus,cas
 2015,UNXC,267.95,0,au-delà
 2015,PRSC,155.68,0,non échangée
-2015,BNBC,137.24,11,toute l'année
+2015,BNBC,137.24,5,une partie
 2015,ONTBF,132.47,11,toute l'année
 2015,ABJC,122.11,0,non valorisée
 2016,SHEC,118.47,0,au-delà
 2016,BOAC,40.03,12,toute l'année
 2016,SOGC,36.25,12,toute l'année
-2016,BOAB,35.21,6,une partie
+2016,BOAB,35.21,9,une partie
 2016,ABJC,27.89,0,au-delà
 2017,SOGC,38.0,12,toute l'année
 2017,CBIBF,21.6,0,non valorisée
@@ -30,7 +30,7 @@ annee,ticker,hausse,mois_detenus,cas
 2020,ONTBF,19.63,12,toute l'année
 2020,SDCC,17.96,0,au-delà
 2021,NTLC,1480.7,0,non valorisée
-2021,STBC,1222.51,6,une partie
+2021,STBC,1222.51,9,une partie
 2021,SEMC,289.7,0,top 15
 2021,SPHC,284.34,0,au-delà
 2021,BNBC,262.5,0,au-delà

@@ -6,11 +6,12 @@ Les commandes, dans l'ordre, sont dans le `README.md` à la racine. Les chiffres
 |---|---|
 | Tiers, médiane, dix meilleurs, années, durées, sept combinaisons, familles, poids par famille (sections 4, 6 et 7, annexes B, D.1, D.2, E.1) | `mois_suivant.py` → `mois_suivant.pkl` |
 | Cinq groupes du classement, ventes, changements du bénéfice, de la distribution et du risque (sections 4, 5 et 8, annexe C.3) | `ventes_sans_gain.py` → `cinquiemes_mois_suivant.csv`, `ventes_marge.csv` |
-| Portefeuille avec marge, 103 achats (section 5, annexe C.1) | `portefeuille_marge.py` → `achats_marge.csv`, `marge_mensuel.csv` |
+| Portefeuille avec marge, 105 achats (section 5, annexe C.1) | `portefeuille_marge.py` → `achats_marge.csv`, `marge_mensuel.csv` |
 | Risque, années, règles voisines, contributions, retraits, autres bénéfices, exécution, impact, places parmi les dix meilleurs (sections 5 et 9, annexes C et F.1) | `controles_marge.py` → `controles_marge.json`, `marge_*.csv` |
 | Autres bénéfices, dates imputées, univers éligible (annexe B.3) | `mois_suivant_variantes.py` |
 | Sans une société, sans une année, $t$ sans correction, achats des dix premiers au-dessus de leur valeur (annexes B.2, B.3 et C.2) | `mois_suivant_retraits.py` → `mois_suivant_retraits.csv` |
 | Titres communs entre Gordon et le bénéfice sur cours (section 6) | `seuils_de_sortie.py` |
+| Dix premiers titres sans Sitab, 18,41 % (section 5) | `contre_calcul/audit.py` → `retraits.csv` |
 | Cote liquide, 18,99 % (annexe C.4) | `toute_la_cote.py` → `cote_liquide.csv` |
 | Prévision du dividende (section 6, annexe D.3) | `prevision_dividende.py` |
 | Part distribuée et bêta par famille (annexe D.2) | `parts_et_betas.py` |

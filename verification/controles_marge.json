@@ -1,202 +1,202 @@
 {
  "principal contre univers": [
-  17.52,
-  15.94,
-  1.58,
-  0.28
+  17.7,
+  15.86,
+  1.84,
+  0.35
  ],
  "principal contre dix premiers": [
-  17.52,
-  18.52,
-  -1.0,
-  -0.31
+  17.7,
+  21.3,
+  -3.59,
+  -0.98
  ],
  "sharpe marge": 0.91,
  "sharpe univers": 0.8,
- "sharpe dix premiers": 0.92,
- "rotation %": 74.14,
+ "sharpe dix premiers": 0.96,
+ "rotation %": 75.45,
  "sans frais": [
-  19.74,
-  17.08,
-  2.66,
-  0.51
+  19.97,
+  16.99,
+  2.97,
+  0.59
  ],
  "calendriers": {
-  "0": 17.73,
-  "1": 17.41,
-  "2": 17.42
+  "0": 17.77,
+  "1": 17.87,
+  "2": 17.46
  },
  "sans plafond": {
-  "valeur": 753.51,
-  "rendement": 18.61,
-  "volatilite": 24.5,
-  "perte": -40.76,
+  "valeur": 776.55,
+  "rendement": 18.91,
+  "volatilite": 24.62,
+  "perte": -40.78,
   "poids_max": 55.34,
-  "achats": 103
+  "achats": 105
  },
  "marge 0": {
-  "valeur": 601.25,
-  "rendement": 16.37,
-  "volatilite": 19.3,
-  "perte": -38.79,
-  "poids_max": 13.95,
-  "achats": 149
+  "valeur": 590.12,
+  "rendement": 16.19,
+  "volatilite": 19.12,
+  "perte": -40.09,
+  "poids_max": 14.58,
+  "achats": 150
  },
  "marge 20": {
-  "valeur": 805.63,
-  "rendement": 19.28,
-  "volatilite": 18.72,
+  "valeur": 830.54,
+  "rendement": 19.59,
+  "volatilite": 18.95,
   "perte": -29.09,
-  "poids_max": 17.04,
+  "poids_max": 16.86,
   "achats": 79
  },
  "titres": 39,
  "cinq premiers %": [
-  38.34,
+  39.67,
   {
-   "BOAC": 9.26,
-   "SIBC": 8.9,
-   "STBC": 8.66,
-   "NTLC": 5.92,
-   "SEMC": 5.59
+   "BOAC": 10.62,
+   "SIBC": 8.77,
+   "STBC": 8.61,
+   "SEMC": 5.84,
+   "NTLC": 5.82
   }
  ],
  "négatifs": {
   "CBIBF": -0.0,
-  "UNXC": -0.11,
-  "NEIC": -0.46
+  "UNXC": -0.12,
+  "NEIC": -0.45
  },
- "dix premiers contributeurs %": 63.42,
+ "dix premiers contributeurs %": 64.43,
  "contribution par famille %": {
-  "agro-industrie": 19.85,
-  "banques et finance": 46.76,
-  "industrie, distribution, services": 22.06,
-  "énergie, télécoms, eau": 11.33
+  "agro-industrie": 19.13,
+  "banques et finance": 47.05,
+  "industrie, distribution, services": 22.32,
+  "énergie, télécoms, eau": 11.5
  },
  "retraits : écart positif": 44,
  "retraits : rendement min/max": [
-  16.49,
+  16.68,
   "STBC",
-  18.18,
+  18.42,
   "PALC"
  ],
  "sans SAPH SOGB PALM": [
-  18.58,
-  16.39,
-  2.18,
-  0.35
+  19.06,
+  16.23,
+  2.82,
+  0.48
  ],
  "sans SEMC": [
-  17.19,
-  15.94,
-  1.25,
-  0.2
+  17.26,
+  15.86,
+  1.4,
+  0.24
  ],
  "résultat net complet": [
-  4784,
-  18.4,
-  15.94,
-  2.46,
-  0.49
+  4795,
+  18.82,
+  15.86,
+  2.96,
+  0.62
  ],
  "sans HAO": [
-  4768,
-  17.72,
-  15.94,
-  1.77,
-  0.33
+  4778,
+  17.91,
+  15.86,
+  2.05,
+  0.41
  ],
  "sans 112 dates": [
-  112,
-  17.05,
-  16.19,
-  0.86,
-  0.14
+  24,
+  17.51,
+  15.85,
+  1.67,
+  0.32
  ],
  "sans 346 dates": [
-  346,
-  17.7,
-  16.48,
-  1.22,
-  0.22
+  72,
+  17.17,
+  15.76,
+  1.42,
+  0.27
  ],
  "séance suivante": [
-  17.57,
-  15.9,
-  1.67,
-  0.31
+  17.68,
+  15.81,
+  1.87,
+  0.37
  ],
  "séance suivante, jours sans échange": [
-  17.53,
-  15.12,
-  2.41,
-  0.49
+  17.86,
+  15.14,
+  2.73,
+  0.58
  ],
  "ordres sans échange": [
-  43,
-  1420
+  44,
+  1424
  ],
  "impact 10 M capital de départ": [
-  16.26,
-  15.44,
-  0.82
+  16.39,
+  15.35,
+  1.04
  ],
  "impact 50 M capital de départ": [
-  15.18,
-  15.03,
-  0.15
+  15.26,
+  14.93,
+  0.33
  ],
  "impact 100 M capital de départ": [
-  14.46,
-  14.76,
-  -0.3
+  14.51,
+  14.65,
+  -0.14
  ],
  "impact 10 M capital accumulé": [
-  15.97,
-  15.4,
-  0.57
+  16.1,
+  15.3,
+  0.8
  ],
  "impact 50 M capital accumulé": [
-  14.7,
-  14.95,
-  -0.25
+  14.79,
+  14.85,
+  -0.06
  ],
  "impact 100 M capital accumulé": [
-  13.9,
-  14.66,
-  -0.76
+  13.97,
+  14.55,
+  -0.59
  ],
  "ventes sans valeur finale": 0,
  "origine du gain, moyenne log %": {
-  "div": 8.98,
-  "valeur": -36.34,
-  "rapproche": 58.35
+  "div": 8.87,
+  "valeur": -36.13,
+  "rapproche": 58.12
  },
- "total log": 30.99,
+ "total log": 30.86,
  "origine, ventes en gain": [
-  78,
+  80,
   {
-   "div": 10.43,
-   "valeur": -18.05,
-   "rapproche": 50.05
+   "div": 10.26,
+   "valeur": -18.27,
+   "rapproche": 50.22
   }
  ],
  "origine, ventes en perte": [
   19,
   {
    "div": 3.03,
-   "valeur": -111.46,
-   "rapproche": 92.41
+   "valeur": -111.37,
+   "rapproche": 91.36
   }
  ],
- "part des ventes où la valeur a baissé": 70.1,
+ "part des ventes où la valeur a baissé": 70.71,
  "sort": [
   42,
-  29,
+  31,
   26,
   6
  ],
- "bat le titre médian %": 63.11,
+ "bat le titre médian %": 63.81,
  "ETI achetée": [
   [
    "2018-03",
@@ -229,38 +229,38 @@
  "premier achat": "2017-09",
  "poids moyens depuis le premier achat": {
   "industrie, distribution, services": [
-   15.93,
-   26.14
+   16.43,
+   26.47
   ],
   "banques et finance": [
-   45.06,
-   37.74
+   44.41,
+   37.37
   ],
   "énergie, télécoms, eau": [
-   10.07,
-   20.86
+   10.49,
+   20.73
   ],
   "agro-industrie": [
-   18.39,
-   15.27
+   18.34,
+   15.43
   ]
  },
- "espèces": 10.55,
+ "espèces": 10.33,
  "écart mensuel moyen annualisé depuis le premier achat, avant frais": {
-  "total": 4.67,
-  "poids_et_especes": 2.27,
-  "titres": 2.4,
-  "t_titres": 0.81,
+  "total": 4.96,
+  "poids_et_especes": 1.97,
+  "titres": 2.99,
+  "t_titres": 1.04,
   "par_famille": {
-   "industrie, distribution, services": 0.11,
-   "banques et finance": 2.9,
-   "énergie, télécoms, eau": -0.54,
-   "agro-industrie": -0.07
+   "industrie, distribution, services": 0.64,
+   "banques et finance": 2.85,
+   "énergie, télécoms, eau": -0.45,
+   "agro-industrie": -0.06
   }
  },
  "dix meilleurs du mois": {
-  "détenu": 310.6,
-  "valorisé non détenu": 754.05,
-  "non valorisé": 355.36
+  "détenu": 315.6,
+  "valorisé non détenu": 753.05,
+  "non valorisé": 351.36
  }
 }
