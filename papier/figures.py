@@ -1,4 +1,4 @@
-"""Toutes les figures de l'article. Lancer depuis la racine après verification/portefeuille_marge.py, mois_suivant.py et ventes_sans_gain.py."""
+"""Toutes les figures de l'article. Lancer depuis la racine après verification/portefeuille_marge.py, mois_suivant.py, ventes_sans_gain.py et contre_cote_liquide.py."""
 import pickle,textwrap,numpy as np,pandas as pd,matplotlib; matplotlib.use('Agg'); import matplotlib.pyplot as plt
 Z=pickle.load(open('verification/mois_suivant.pkl','rb')); G=Z['D']['G']; L=7.6
 plt.rcParams.update({'font.family':'DejaVu Sans','font.size':9.6,'axes.spines.top':False,'axes.spines.right':False,'pdf.fonttype':42,'text.color':'.07'})
@@ -34,10 +34,10 @@ for h,y in zip(x,v): a.text(h,y+.008,fr(y),ha='center',weight='bold',size=9.2)
 for y,n in ((.05,'Bon'),(.10,'Très bon'),(.15,'Parmi les meilleurs')): a.axhline(y,color='.75',lw=.8,ls='--',zorder=0); a.text(14.9,y+.002,n,ha='right',size=8.2,color='.4')
 a.set(xticks=x,xlabel='Mois après le classement',ylabel='Corrélation de Spearman',ylim=(0,.178),xlim=(0,15),yticks=[0,.05,.1,.15],yticklabels=['0','0,05','0,10','0,15']); fin(f,'correlation_duree')
 # --- section 5
-h=pd.read_csv('verification/marge_mensuel.csv',index_col=0); A=pd.read_csv('verification/achats_marge.csv'); D=['2015-01',*h.index]; n=len(D); jan=[D.index(f'{y}-01') for y in range(2015,2027,2)]; ans=list(range(2015,2027,2))
-s={k:100*np.r_[1,h[k]] for k in ('marge','univers','dix_premiers')}
-f,a=cadre(f'100 F placés en janvier 2015 deviennent {fr(s["marge"][-1])} F','Valeur des portefeuilles, dividendes réinvestis et commissions déduites',f'en novembre 2026, le portefeuille avec marge vaut {fr(s["marge"][-1])} F, contre {fr(s["univers"][-1])} F pour l’univers éligible.',3.5,.095,.765)
-for k,col,ls,t,p in (('univers','.64','-','Univers éligible',500),('dix_premiers','.42',(0,(4,2)),'Dix premiers',985),('marge','.05','-','Avec marge',735)):
+h=pd.read_csv('verification/marge_mensuel.csv',index_col=0); hc=pd.read_csv('verification/contre_cote_mensuel.csv',index_col=0); assert (abs(h.marge-hc.marge)<1e-9).all(); h['cote']=hc.cote; A=pd.read_csv('verification/achats_marge.csv'); D=['2015-01',*h.index]; n=len(D); jan=[D.index(f'{y}-01') for y in range(2015,2027,2)]; ans=list(range(2015,2027,2))
+s={k:100*np.r_[1,h[k]] for k in ('marge','cote','dix_premiers')}
+f,a=cadre(f'100 F placés en janvier 2015 deviennent {fr(s["marge"][-1])} F','Valeur des portefeuilles, dividendes réinvestis et commissions déduites',f'en novembre 2026, le portefeuille avec marge vaut {fr(s["marge"][-1])} F, contre {fr(s["cote"][-1])} F pour la cote liquide.',3.5,.095,.765)
+for k,col,ls,t,p in (('cote','.64','-','Cote liquide',800),('dix_premiers','.42',(0,(4,2)),'Dix premiers',1000),('marge','.05','-','Avec marge',610)):
     a.plot(s[k],color=col,ls=ls,lw=1.9 if k=='marge' else 1.2); a.text(n+1.5,p,f'{t}\n{fr(s[k][-1])} F',va='center',size=8.8,weight='bold' if k=='marge' else 'normal')
 a.set(xticks=jan,xticklabels=ans,xlim=(0,n-1),ylim=(0,1200),ylabel='Valeur, en F CFA',xlabel='Année'); a.grid(axis='y',color='.88',lw=.7); a.set_axisbelow(True); fin(f,'valeur_100f')
 y=100*h.investi; m18=y['2018-01':'2018-12'].mean()
@@ -48,8 +48,8 @@ f,a=cadre(f'{cat[0][1]+cat[1][1]} ventes sur {len(v)} se font au-dessus du cours
 a.barh([k for k,_ in cat],[k for _,k in cat],color=['.1','.4','.62','.82'],height=.62); a.invert_yaxis(); a.set_xlabel('Nombre d’achats'); a.set_xlim(0,46)
 for i,(_,k) in enumerate(cat): a.text(k+.4,i,str(k),va='center',weight='bold')
 a.spines['left'].set_visible(False); a.tick_params(axis='y',length=0); fin(f,'devenir_achats')
-e=pd.read_csv('verification/marge_annees.csv',index_col=0)
-f,a=cadre(f'Le portefeuille avec marge devance l’univers {(e.ecart>0).sum()} années sur 12','Rendement du portefeuille moins celui de l’univers éligible',f'en 2018, le portefeuille perd {fr(-e.marge[2018])} % et l’univers {fr(-e.univers[2018])} %, soit {fr(e.ecart[2018])} points d’avance (* année incomplète).',3.2,.095)
+e=pd.read_csv('verification/contre_cote_annees.csv',index_col=0)
+f,a=cadre(f'Le portefeuille avec marge devance la cote liquide {(e.ecart>0).sum()} années sur 12','Rendement du portefeuille moins celui de la cote liquide',f'en 2017, le portefeuille gagne {fr(e.marge[2017])} % et la cote liquide perd {fr(-e.cote[2017])} %, soit {fr(e.ecart[2017])} points d’avance (* année incomplète).',3.2,.095)
 a.bar(range(12),e.ecart,color=['.12' if k>0 else '.7' for k in e.ecart],width=.66); a.axhline(0,color='.2',lw=.8); a.set(xticks=range(12),xticklabels=[f'{k}*' if k in(2015,2026) else k for k in e.index],ylabel='Écart, en points',xlabel='Année',ylim=(-54,34))
 for i,k in enumerate(e.ecart): a.text(i,k+(1.3 if k>0 else -1.3),('+' if k>0 else '')+fr(k),ha='center',va='bottom' if k>0 else 'top',size=8.1)
 fin(f,'ecart_annuel')
@@ -67,7 +67,7 @@ for j,(k,t,col) in enumerate((('E','Bénéfice / cours seul','.6'),('G','Gordon 
 a.set(xticks=range(4),xticklabels=['Énergie, télécoms,\neau','Agro-industrie','Industrie, distribution,\nservices','Banques et finance'],ylabel='% du portefeuille',ylim=(0,68)); a.tick_params(axis='x',length=0); a.legend(frameon=False,loc='upper left',fontsize=8.8); fin(f,'poids_familles')
 # --- section 7
 FA=Z['FA']; o=['banques et finance','industrie, distribution, services','énergie, télécoms, eau','agro-industrie']; v=[FA[(k,'G')][0] for k in o]; t=[FA[(k,'G')][1] for k in o]
-f,a=cadre('Gordon classe bien les banques et l’industrie, pas l’agro-industrie','Corrélation entre le classement de Gordon et le rendement du mois suivant, à l’intérieur de chaque famille',f'dans les banques et la finance, la corrélation atteint {fr(v[0])} et elle est significative (t = {fr(t[0])}).',2.6,.29)
+f,a=cadre('Un lien significatif dans les banques et l’industrie, pas dans les autres familles','Corrélation entre le classement de Gordon et le rendement du mois suivant, à l’intérieur de chaque famille',f'dans les banques et la finance, la corrélation atteint {fr(v[0])} et elle est significative (t = {fr(t[0])}).',2.6,.29)
 a.barh([k[0].upper()+k[1:] for k in o],v,color=['.1' if abs(q)>=2 else '.72' for q in t],height=.6); a.invert_yaxis(); a.axvline(0,color='.2',lw=.8)
 for i,(q,w) in enumerate(zip(v,t)): a.text(max(q,0)+.002,i,f'{fr(q)}   (t = {fr(w)})',va='center',size=8.8,weight='bold' if abs(w)>=2 else 'normal')
 a.set(xlabel='Corrélation de Spearman (en noir, significative)',xlim=(-.025,.152),xticks=[0,.05,.1],xticklabels=['0','0,05','0,10']); a.tick_params(axis='y',length=0); fin(f,'correlation_familles')

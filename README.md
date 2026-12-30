@@ -1,5 +1,7 @@
 # Le modèle de Gordon apporte-t-il de l'information à la BRVM ?
 
+> **Mise à jour du 30 décembre 2026.** Le portefeuille avec marge est maintenant comparé d'abord à la cote liquide, c'est-à-dire tous les titres échangés au moins cinq séances dans le mois, valorisés ou non : 17,70 % par an contre 18,99 %, un écart non significatif, avec une perte maximale de 34,28 % contre 52,00 %. L'univers éligible reste en second (15,86 %). Les valorisations et le classement ne changent pas. Nouveau script : `verification/contre_cote_liquide.py`. [Version précédente](https://github.com/OumarDicko/gordon-brvm/tree/3b489ec).
+
 > **Mise à jour du 29 décembre 2026.** 50 dates de publication corrigées et 110 ajoutées (`donnees/dates_verifiees.csv`, 896 documents, avec la source de chaque date). Tous les calculs, le texte, les tableaux et les figures sont refaits. Le portefeuille avec marge rapporte 17,70 % par an au lieu de 17,52 %, l'univers 15,86 % au lieu de 15,94 %. Les conclusions ne changent pas. [Version précédente](https://github.com/OumarDicko/gordon-brvm/tree/838247e).
 
 Code et données du papier SANKORE (Oumar Dicko, décembre 2026). Le papier applique le modèle de Gordon de la même façon aux sociétés de la BRVM qui versent un dividende, de 2015 à 2026, et mesure l'information qu'il apporte sur leurs rendements futurs.
@@ -57,6 +59,7 @@ python verification/portefeuille_marge.py      # portefeuille avec marge (sectio
 python verification/mois_suivant.py            # tests du mois suivant (sections 4, 6 et 7)
 python verification/ventes_sans_gain.py        # cinq groupes, ventes et changements de valeur
 python verification/controles_marge.py         # risque, retraits, frais, exécution, impact
+python verification/contre_cote_liquide.py    # portefeuille contre la cote liquide : risque, années, retraits, impact, exécution (section 5)
 python verification/mois_suivant_variantes.py  # autres bénéfices, dates imputées
 python verification/mois_suivant_retraits.py   # sans une société, sans une année
 python papier/figures.py && python papier/figures_annexes.py

@@ -1,0 +1,159 @@
+{
+ "titres par mois": {
+  "cote liquide": 42.01,
+  "univers éligible": 33.04
+ },
+ "100 F": {
+  "marge": 688.11,
+  "cote": 782.74,
+  "univers": 570.86,
+  "dix premiers": 982.25
+ },
+ "marge contre cote": [
+  17.7,
+  18.99,
+  -1.29,
+  -0.35
+ ],
+ "dix premiers contre cote": [
+  21.3,
+  18.99,
+  2.31,
+  0.51
+ ],
+ "univers contre cote": [
+  15.86,
+  18.99,
+  -3.13,
+  -1.11
+ ],
+ "risque marge": {
+  "volatilite": 18.72,
+  "perte": -34.28,
+  "sharpe": 0.91
+ },
+ "risque cote": {
+  "volatilite": 20.75,
+  "perte": -52.0,
+  "sharpe": 0.89
+ },
+ "risque univers": {
+  "volatilite": 19.51,
+  "perte": -58.7,
+  "sharpe": 0.8
+ },
+ "perte maximale depuis le premier achat, 2017-09": {
+  "marge": -34.28,
+  "cote": -43.08,
+  "univers": -42.04
+ },
+ "rotation %": {
+  "cote": 41.18,
+  "univers": 38.58
+ },
+ "sans frais": [
+  19.97,
+  20.24,
+  -0.27,
+  -0.14
+ ],
+ "années devant la cote": 6,
+ "retraits, sociétés valorisées": {
+  "n": 44,
+  "devant": 1,
+  "marge": [
+   16.68,
+   18.42
+  ],
+  "cote": [
+   17.19,
+   19.55
+  ],
+  "ecart": [
+   -2.33,
+   "SCRC",
+   0.71,
+   "NEIC"
+  ],
+  "t": [
+   -0.54,
+   0.07
+  ]
+ },
+ "retraits, sociétés jamais valorisées": {
+  "BBGC": {
+   "cote": 19.0,
+   "ecart": -1.3,
+   "t": -0.35
+  },
+  "SAFC": {
+   "cote": 18.51,
+   "ecart": -0.81,
+   "t": -0.25
+  },
+  "SICC": {
+   "cote": 18.66,
+   "ecart": -0.96,
+   "t": -0.29
+  },
+  "SVOC": {
+   "cote": 19.16,
+   "ecart": -1.45,
+   "t": -0.38
+  },
+  "TTRC": {
+   "cote": 18.99,
+   "ecart": -1.29,
+   "t": -0.35
+  },
+  "UNLC": {
+   "cote": 18.85,
+   "ecart": -1.15,
+   "t": -0.32
+  }
+ },
+ "sans SAPH SOGB PALM": [
+  19.06,
+  18.99,
+  0.07,
+  -0.11
+ ],
+ "résultat net complet": [
+  18.82,
+  18.99,
+  -0.17,
+  -0.13
+ ],
+ "sans HAO": [
+  17.91,
+  18.99,
+  -1.08,
+  -0.3
+ ],
+ "sans les dates imputées du dernier exercice": [
+  24,
+  17.51,
+  18.99,
+  -1.48,
+  -0.37
+ ],
+ "sans toutes les dates imputées": [
+  72,
+  17.17,
+  18.99,
+  -1.82,
+  -0.44
+ ],
+ "séance suivante": [
+  17.68,
+  18.83,
+  -1.15,
+  -0.31
+ ],
+ "séance suivante, jours sans échange": [
+  17.86,
+  17.89,
+  -0.02,
+  -0.14
+ ]
+}
