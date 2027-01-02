@@ -162,3 +162,9 @@ Les feuilles de `donnees/donnees_papier.xlsx` sont préparées une fois par `out
   - **Distance à 12 mois** : 2 à 6 observations de plus en fin de période.
   - **Parts de familles** : moyenne des poids en capital de chaque mois.
   - **Valorisations sans date propre** : 87, selon `source_date` de la feuille `comptes_par_document` de `donnees/donnees_papier.xlsx`.
+
+### Contrôles des sections 4, 5 et 9
+
+Depuis la racine, lancer `python verification/fortes_hausses.py` pour les fichiers hausses_mensuelles.csv et hausses_annuelles.csv. Le mois indiqué est celui du classement, le rendement est celui du mois suivant. Les parts sont en pourcentage et les écarts en points (Gordon moins cote). ancien_ecart compte intégralement les ex æquo à la dixième place. ecart_bas concerne le tiers le moins rentable.
+
+Lancer python verification/exposition_comparable.py pour exposition_mensuelle.csv. Le mois indiqué est celui du rendement. Les trois valeurs de portefeuille partent de 1. part_actions et frais_taux sont des fractions du capital au début du mois. Le programme contrôle les séries d'origine et recalcule les commissions du témoin titre par titre.

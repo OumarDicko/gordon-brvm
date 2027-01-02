@@ -98,6 +98,10 @@ Cette annexe explique comment nous mesurons ce que deviennent les titres de Gord
 
 \apar{B1}{B.1}{Les tiers du mois suivant.}Chaque mois, nous rangeons tous les titres de la cote selon leur rendement, dividendes compris. Avec 43 titres, le tiers le moins rentable compte les 14 rendements les plus faibles et le tiers le plus rentable les 14 plus forts. Un tiers contient donc 32,56\,\% des titres, et non 33,33\,\%. Pour la même raison, 21 titres sur 43 dépassent la médiane, soit 48,84\,\%. C'est pourquoi la part de l'ensemble de la cote n'est pas ronde. Les ex æquo reçoivent le même rang.
 
+Pour les dix meilleurs rendements, ici et en section 9, deux titres à égalité pour la dernière place reçoivent chacun une demi-place. Cette règle donne exactement dix places par mois. L'intervalle de confiance à 95\,\% de l'écart moyen va de $-1{,}98$ à $+1{,}67$ point (Newey et West, trois retards).
+
+Par année de classement (tableau~\ref{tab:anneesg}), Gordon est derrière en 2018, 2021, 2022, 2025 et 2026 (dix mois), devant les sept autres années. Sous l'hypothèse de signes annuels indépendants et équiprobables, le test bilatéral des signes donne $p=0{,}77$. Ce repère reste indicatif. Compter intégralement les ex æquo donne 1\,432 places au lieu de 1\,420 et change le signe de 2016 seulement.
+
 \begin{table}[H]\small
 \begin{tabularx}{\textwidth}{Yrrr}
 \toprule
@@ -106,7 +110,7 @@ Le mois suivant & Dix premiers de Gordon & Ensemble de la cote & $t$\\
 Dans le tiers le moins rentable & 24,58\,\% & 32,67\,\% & $-8{,}74$\\
 Au-dessus de la médiane & 54,79\,\% & 49,08\,\% & 4,99\\
 Dans le tiers le plus rentable & 33,38\,\% & 32,54\,\% & 0,76\\
-Parmi les dix meilleurs & 23,03\,\% & 23,30\,\% & $-0{,}29$\\
+Parmi les dix meilleurs & 22,95\,\% & 23,10\,\% & $-0{,}16$\\
 \midrule
 \multicolumn{4}{l}{Titres que Gordon estime plus de 10\,\% au-dessus de leur cours (109 mois)}\\
 Dans le tiers le moins rentable & 26,43\,\% & 32,68\,\% & $-5{,}10$\\
@@ -248,6 +252,8 @@ Univers éligible & 15,86\,\% & 19,51\,\% & 0,80 & $-58{,}70$\,\% & 38,58\,\%\\
 \end{table}
 
 La volatilité et la perte maximale comptent les mois passés en espèces, de février 2015 à septembre 2017. Depuis le premier achat, fin septembre 2017, la perte maximale de la cote liquide est de 43,08\,\%, contre toujours 34,28\,\% pour le portefeuille. L'écart se réduit donc, sans disparaître.
+
+Le témoin reprend chaque mois, avant les rendements, la part globale du portefeuille Gordon placée en actions. Il applique cette part à chacune des trois tranches de la cote liquide, équipondérées à leur révision trimestrielle. Entre deux révisions, les poids relatifs suivent les cours et les dividendes. Le solde en espèces ne rapporte rien. Les achats et ventes, y compris les ajustements mensuels d'exposition, coûtent chacun 1,26\,\% du montant échangé. Le $t$ porte sur les écarts de rendement mensuel (Newey et West, trois retards).
 
 \apar{C5}{C.5}{La contribution de chaque société.}Le portefeuille a détenu 39 sociétés. Les plus fortes contributions au gain viennent de BOA Côte d'Ivoire (10,62\,\%), SIB (8,77\,\%), Sitab (8,61\,\%), Crown Siem (5,84\,\%) et Nestlé (5,82\,\%). Les dix premières apportent 64,43\,\% du gain. Trois sociétés font perdre un peu d'argent, Coris Bank, Uniwax et NEI-CEDA, pour 0,58\,\% du gain en tout.
 
@@ -391,3 +397,35 @@ Résultat courant (modèle principal) & 4\,766 & 17,70\,\% & $-1{,}29$ & $-0{,}3
 \end{table}
 
 \apar{F2}{F.2}{La date de publication.}Nous mesurons ici la corrélation avec les rendements des douze mois suivants. Fin avril, de 2015 à 2025, elle atteint 0,14 chez les sociétés qui ont déjà publié les comptes de l'exercice précédent, et 0,01 chez les autres. Il y a 123 observations de retardataires, dont 112 classées à la fois fin avril et fin juin. Pour ces 112, la corrélation passe de 0,00 fin avril à 0,21 fin juin ; 92 d'entre elles utilisent alors les comptes de l'exercice précédent. Des comptes plus récents semblent donc rendre le classement plus utile. Les sociétés sans date connue sont exclues de cette comparaison.
+
+\section*{Annexe G. Les deux extrêmes du classement (section 4)}\addcontentsline{toc}{section}{Annexe G. Les deux extrêmes du classement}
+
+\begin{table}[H]\small
+\begin{tabularx}{\textwidth}{Yrrrrr}
+\toprule
+ & & \multicolumn{3}{c}{Dix meilleurs rendements} & Tiers le moins rentable\\
+\cmidrule(lr){3-5}
+Année & Mois & Gordon (\%) & Cote (\%) & Écart (points) & Écart (points)\\
+\midrule
+2015 & 12 & 29{,}17 & 26{,}38 & $+2{,}79$ & $-8{,}97$\\
+2016 & 12 & 25{,}83 & 25{,}61 & $+0{,}23$ & $-11{,}78$\\
+2017 & 12 & 24{,}17 & 23{,}63 & $+0{,}54$ & $-6{,}80$\\
+2018 & 12 & 18{,}33 & 22{,}73 & $-4{,}39$ & $-4{,}32$\\
+2019 & 12 & 23{,}93 & 22{,}43 & $+1{,}50$ & $-2{,}89$\\
+2020 & 12 & 23{,}47 & 22{,}95 & $+0{,}52$ & $-9{,}63$\\
+2021 & 12 & 20{,}00 & 22{,}73 & $-2{,}73$ & $-8{,}48$\\
+2022 & 12 & 20{,}83 & 22{,}73 & $-1{,}89$ & $-10{,}98$\\
+2023 & 12 & 25{,}83 & 22{,}22 & $+3{,}61$ & $-7{,}13$\\
+2024 & 12 & 22{,}50 & 22{,}47 & $+0{,}03$ & $-8{,}32$\\
+2025 & 12 & 20{,}00 & 21{,}86 & $-1{,}86$ & $-8{,}80$\\
+2026 & 10 & 21{,}00 & 21{,}19 & $-0{,}19$ & $-9{,}20$\\
+\midrule
+Ensemble & 142 & 22,95 & 23,10 & $-0{,}15$ & $-8{,}09$\\
+\bottomrule
+\end{tabularx}
+\caption{Année du classement, rendement du mois suivant. Les écarts correspondent à la part parmi les dix titres de Gordon moins la part dans la cote. Chaque mois a le même poids. Les écarts sont calculés avant arrondi.}\label{tab:anneesg}
+\end{table}
+
+\textbf{Comment lire les signes ?} Pour les dix meilleurs rendements, un écart positif favorise Gordon. Son avance en 2024 est de 0,03 point, son retard en 2018 de 4,39 points. Compter les signes donne le même poids à ces deux années. Mesurer l'écart moyen tient compte de l'ampleur des différences. La proximité des moyennes ne démontre pas l'équivalence des deux sélections.
+
+Pour le tiers le moins rentable, un écart négatif favorise Gordon. La fréquence est plus faible chacune des douze années observées. L'intervalle de confiance à 95\,\% sur les écarts mensuels va de $-9{,}91$ à $-6{,}28$ points (Newey et West, trois retards).

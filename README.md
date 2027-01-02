@@ -1,12 +1,14 @@
 # Le modèle de Gordon apporte-t-il de l'information à la BRVM ?
 
+> **Contrôles complémentaires.** Les sections 4 et 9 partagent les dix places entre les ex æquo. Gordon devance la cote sept années sur douze pour les dix meilleurs rendements et évite davantage le dernier tiers les douze années. À exposition mensuelle identique, la cote liquide rapporte 16,98 % par an après commissions, contre 17,70 % pour Gordon.
+
 > **Mise à jour du 30 décembre 2026.** Le portefeuille avec marge est maintenant comparé d'abord à la cote liquide, c'est-à-dire tous les titres échangés au moins cinq séances dans le mois, valorisés ou non : 17,70 % par an contre 18,99 %, un écart non significatif, avec une perte maximale de 34,28 % contre 52,00 %. L'univers éligible reste en second (15,86 %). Les valorisations et le classement ne changent pas. Nouveau script : `verification/contre_cote_liquide.py`. [Version précédente](https://github.com/OumarDicko/gordon-brvm/tree/3b489ec).
 
 > **Mise à jour du 29 décembre 2026.** 50 dates de publication corrigées et 110 ajoutées (`donnees/dates_verifiees.csv`, 896 documents, avec la source de chaque date). Tous les calculs, le texte, les tableaux et les figures sont refaits. Le portefeuille avec marge rapporte 17,70 % par an au lieu de 17,52 %, l'univers 15,86 % au lieu de 15,94 %. Les conclusions ne changent pas. [Version précédente](https://github.com/OumarDicko/gordon-brvm/tree/838247e).
 
 Code et données du papier SANKORE (Oumar Dicko, décembre 2026). Le papier applique le modèle de Gordon de la même façon aux sociétés de la BRVM qui versent un dividende, de 2015 à 2026, et mesure l'information qu'il apporte sur leurs rendements futurs.
 
-[Article, 13 pages](<papier/Le modèle de Gordon apporte-t-il de l information à la BRVM.pdf>) · [Annexes techniques, 10 pages](<papier/Le modèle de Gordon apporte-t-il de l information à la BRVM - Annexes.pdf>) · [D'où vient chaque chiffre](verification/LISEZMOI.md)
+[Article, 14 pages](<papier/Le modèle de Gordon apporte-t-il de l information à la BRVM.pdf>) · [Annexes techniques, 11 pages](<papier/Le modèle de Gordon apporte-t-il de l information à la BRVM - Annexes.pdf>) · [D'où vient chaque chiffre](verification/LISEZMOI.md)
 
 Le classement est jugé sur le rendement du mois suivant. Le portefeuille principal achète un titre quand Gordon l'estime plus de 10 % au-dessus de son cours, avec 10 % du capital au plus par titre, et le vend quand le cours rejoint la valeur. Les achats et les ventes se décident chaque fin de mois, et les poids sont remis à égalité chaque trimestre. Les dix premiers titres servent de comparaison.
 
@@ -57,6 +59,8 @@ python verification/parts_et_betas.py          # part distribuée et bêta médi
 python verification/complements_v28.py
 python verification/portefeuille_marge.py      # portefeuille avec marge (section 5)
 python verification/mois_suivant.py            # tests du mois suivant (sections 4, 6 et 7)
+python verification/fortes_hausses.py         # dix places partagées et signes annuels
+python verification/exposition_comparable.py  # témoin à exposition mensuelle identique
 python verification/ventes_sans_gain.py        # cinq groupes, ventes et changements de valeur
 python verification/controles_marge.py         # risque, retraits, frais, exécution, impact
 python verification/contre_cote_liquide.py    # portefeuille contre la cote liquide : risque, années, retraits, impact, exécution (section 5)

@@ -7,9 +7,11 @@ M=[str(m) for m in pd.period_range('2015-01','2026-10',freq='M')]; nx=lambda m,h
 def nw(x,L=3):
     x=np.asarray(x,float);x=x[~np.isnan(x)];e=x-x.mean();n=len(e);g=[(e[l:]*e[:n-l]).sum()/n for l in range(L+1)];return x.mean()/np.sqrt((g[0]+2*sum((1-l/(L+1))*g[l] for l in range(1,L+1)))/n)
 SIG={'E':lambda b:b.eps/b.cours,'Ed':lambda b:b.eps/b.cours*b.payout,'ER':lambda b:b.eps/b.cours/(b.beta*b.rp),'G':lambda b:b.potentiel,'d':lambda b:b.payout,'R':lambda b:1/(b.beta*b.rp),'dR':lambda b:b.payout/(b.beta*b.rp)}
+from fortes_hausses import places
 def crit(r,c):
+    pts=places(r)
     n=len(r);hi=r.rank(ascending=False,method='min');lo=r.rank(method='min')
-    return dict(bat=(r[c]>r.median()).mean(),hbat=(r>r.median()).mean(),bon=(hi[c]<=n/3).mean(),hbon=(hi<=n/3).mean(),mal=(lo[c]<=n/3).mean(),hmal=(lo<=n/3).mean(),top=(hi[c]<=10).mean(),htop=(hi<=10).mean())
+    return dict(bat=(r[c]>r.median()).mean(),hbat=(r>r.median()).mean(),bon=(hi[c]<=n/3).mean(),hbon=(hi<=n/3).mean(),mal=(lo[c]<=n/3).mean(),hmal=(lo<=n/3).mean(),top=pts[c].mean(),htop=pts.mean())
 def mensuel(choix):
     q={}
     for m in M:
